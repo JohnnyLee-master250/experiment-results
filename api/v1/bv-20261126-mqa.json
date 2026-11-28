@@ -1,6 +1,6 @@
 {
   "dataset": "MQA",
-  "updated_at": "2026-11-28T23:43:21.051827+00:00",
+  "updated_at": "2026-11-28T23:48:45.356221+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -32237,9 +32237,21 @@
       "method": "V1-no-arch",
       "model": "gpt-6.2-astra",
       "status": "running",
-      "native_attempts": 0,
+      "native_attempts": 1,
       "valid_rounds": 0,
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "outcome": "unclassified",
+          "timing": null,
+          "pytorch": null,
+          "correct_trials": 0,
+          "total_trials": 5,
+          "native_outcome": "failed",
+          "job_id": "01a2248b-b81c-7d64-aa75-776ece1814c2",
+          "job_status": "failed"
+        }
+      ],
       "budget": 51,
       "formal": null,
       "sample_count": 100,
@@ -32255,22 +32267,32 @@
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/kernel-bridge/V1-no-arch/workspaces/20261128T233711040779Z-v1-r1-no-arch-gpt-6.2-astra-high-deepgemm-mqa-h800-sq2048-sk8192-h32-d64-fp8",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/kernel-bridge/V1-no-arch",
-      "native_state": "ready",
+      "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 325.96062954701483,
-        "net_duration_seconds": 285.7222657036036,
-        "probe_duration_seconds": 40.23836384341121,
-        "main_tokens": 2439982,
+        "duration_seconds": 667.434144385159,
+        "net_duration_seconds": 604.158967377618,
+        "probe_duration_seconds": 63.27517700754106,
+        "main_tokens": 4245191,
         "reviewer_tokens": 397865,
-        "probe_tokens": 26957,
+        "probe_tokens": 40700,
         "main_native": {
-          "totalTokens": 2439982,
-          "inputTokens": 2431140,
-          "cachedInputTokens": 2347392,
-          "outputTokens": 8842,
-          "reasoningOutputTokens": 401
+          "totalTokens": 4245191,
+          "inputTokens": 4232833,
+          "cachedInputTokens": 4138624,
+          "outputTokens": 12358,
+          "reasoningOutputTokens": 609
         }
+      },
+      "device_request": {
+        "card": "uYtpx",
+        "position": 1,
+        "ticket": 1230,
+        "status": "running",
+        "cell_id": "bv26--V1-no-arch--MQA--gpt-astra",
+        "operation": "eval",
+        "queued_at": 1795909551.1674824,
+        "acquired_at": 1795909698.4366152
       }
     },
     {
