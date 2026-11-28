@@ -3,7 +3,7 @@
   "suite": "gdn-prefill-sm100",
   "title": "GDN prefill",
   "workload": "FP16 | S2048 QK16 V32 D128",
-  "updated_at": "2026-11-28T21:03:21.277462+00:00",
+  "updated_at": "2026-11-28T21:08:19.851211+00:00",
   "runs": [
     {
       "id": "bv26--B1--GDN--gpt-astra",
@@ -33920,7 +33920,7 @@
       "method": "V1-no-arch",
       "method_version": "V1-no-arch",
       "status": "running",
-      "phase": "profiling",
+      "phase": "queued",
       "native_stage": "l3_search",
       "native_attempts": 1,
       "reported_attempts": 1,
@@ -33939,13 +33939,13 @@
       "verified_at": null,
       "device_request": {
         "card": "RXVG3",
-        "position": 1,
-        "ticket": 889,
-        "status": "running",
+        "position": 3,
+        "ticket": 893,
+        "status": "queued",
         "cell_id": "bv26--V1-no-arch--GDN--gpt-astra",
-        "operation": "msprof",
-        "queued_at": 1795899723.0228415,
-        "acquired_at": 1795899794.024376
+        "operation": "eval",
+        "queued_at": 1795900005.753758,
+        "acquired_at": null
       },
       "source_id": "bv-20261126-local-001",
       "search": [
@@ -34186,18 +34186,18 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 996.2586102336645,
-        "net_duration_seconds": 953.8100190144032,
+        "duration_seconds": 1171.549653770402,
+        "net_duration_seconds": 1129.1010625511408,
         "probe_duration_seconds": 42.44859121926129,
-        "main_tokens": 3424232,
-        "reviewer_tokens": 244732,
+        "main_tokens": 4588195,
+        "reviewer_tokens": 431925,
         "probe_tokens": 26924,
         "main_native": {
-          "totalTokens": 3424232,
-          "inputTokens": 3413480,
-          "cachedInputTokens": 3334144,
-          "outputTokens": 10752,
-          "reasoningOutputTokens": 592
+          "totalTokens": 4588195,
+          "inputTokens": 4574305,
+          "cachedInputTokens": 4485248,
+          "outputTokens": 13890,
+          "reasoningOutputTokens": 1256
         }
       },
       "search_best_round": 1,
@@ -34938,7 +34938,7 @@
         "method": "V1-no-arch",
         "method_version": "V1-no-arch",
         "status": "running",
-        "phase": "profiling",
+        "phase": "queued",
         "native_stage": "l3_search",
         "native_attempts": 1,
         "reported_attempts": 1,
@@ -34957,13 +34957,13 @@
         "verified_at": null,
         "device_request": {
           "card": "RXVG3",
-          "position": 1,
-          "ticket": 889,
-          "status": "running",
+          "position": 3,
+          "ticket": 893,
+          "status": "queued",
           "cell_id": "bv26--V1-no-arch--GDN--gpt-astra",
-          "operation": "msprof",
-          "queued_at": 1795899723.0228415,
-          "acquired_at": 1795899794.024376
+          "operation": "eval",
+          "queued_at": 1795900005.753758,
+          "acquired_at": null
         },
         "source_id": "bv-20261126-local-001"
       },
@@ -68386,33 +68386,33 @@
         "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch/workspaces/20261128T204638021225Z-v1-r1-no-arch-gpt-6.2-astra-high-gdn-prefill-sm100-single-s2048-qk16-v32-d128-fp16",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3",
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch",
-        "native_state": "profiling",
+        "native_state": "ready",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 996.2586102336645,
-          "net_duration_seconds": 953.8100190144032,
+          "duration_seconds": 1171.549653770402,
+          "net_duration_seconds": 1129.1010625511408,
           "probe_duration_seconds": 42.44859121926129,
-          "main_tokens": 3424232,
-          "reviewer_tokens": 244732,
+          "main_tokens": 4588195,
+          "reviewer_tokens": 431925,
           "probe_tokens": 26924,
           "main_native": {
-            "totalTokens": 3424232,
-            "inputTokens": 3413480,
-            "cachedInputTokens": 3334144,
-            "outputTokens": 10752,
-            "reasoningOutputTokens": 592
+            "totalTokens": 4588195,
+            "inputTokens": 4574305,
+            "cachedInputTokens": 4485248,
+            "outputTokens": 13890,
+            "reasoningOutputTokens": 1256
           }
         },
         "pytorch_p50_ms": 180.9872817993164,
         "device_request": {
           "card": "RXVG3",
-          "position": 1,
-          "ticket": 889,
-          "status": "running",
+          "position": 3,
+          "ticket": 893,
+          "status": "queued",
           "cell_id": "bv26--V1-no-arch--GDN--gpt-astra",
-          "operation": "msprof",
-          "queued_at": 1795899723.0228415,
-          "acquired_at": 1795899794.024376
+          "operation": "eval",
+          "queued_at": 1795900005.753758,
+          "acquired_at": null
         }
       },
       {
