@@ -3,7 +3,7 @@
   "suite": "deepgemm-mega-mhc-sm100",
   "title": "Mega mHC",
   "workload": "BF16 | M64 H4096 HC4",
-  "updated_at": "2026-11-28T23:23:44.963737+00:00",
+  "updated_at": "2026-11-28T23:28:21.347449+00:00",
   "runs": [
     {
       "id": "bv26--B1--Mega--gpt-astra",
@@ -33610,7 +33610,7 @@
       "status": "running",
       "phase": "queued",
       "native_stage": "l3_search",
-      "native_attempts": 0,
+      "native_attempts": 1,
       "reported_attempts": 0,
       "valid_rounds": 0,
       "budget": 51,
@@ -33627,16 +33627,26 @@
       "verified_at": null,
       "device_request": {
         "card": "uYtpx",
-        "position": 2,
-        "ticket": 1222,
+        "position": 3,
+        "ticket": 1225,
         "status": "queued",
         "cell_id": "bv26--V1-no-arch--Mega--gpt-astra",
         "operation": "eval",
-        "queued_at": 1795908053.8773158,
+        "queued_at": 1795908394.3504434,
         "acquired_at": null
       },
       "source_id": "bv-20261126-local-001",
-      "search": [],
+      "search": [
+        {
+          "round": 1,
+          "role": "candidate",
+          "status": "unclassified",
+          "outcome": "unclassified",
+          "timing": null,
+          "pytorch": null,
+          "job_id": "01a2247a-0fd7-7ebd-a430-0f554d7ce3b6"
+        }
+      ],
       "formal": null,
       "formal_pytorch": null,
       "selected_round": null,
@@ -33644,24 +33654,24 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 352.6772482059896,
-        "net_duration_seconds": 304.99409737996757,
-        "probe_duration_seconds": 47.68315082602203,
-        "main_tokens": 3121965,
+        "duration_seconds": 755.2090051583946,
+        "net_duration_seconds": 697.6505811698735,
+        "probe_duration_seconds": 57.5584239885211,
+        "main_tokens": 4360688,
         "reviewer_tokens": 457019,
         "probe_tokens": 27256,
         "main_native": {
-          "totalTokens": 3121965,
-          "inputTokens": 3109336,
-          "cachedInputTokens": 3026560,
-          "outputTokens": 12629,
-          "reasoningOutputTokens": 411
+          "totalTokens": 4360688,
+          "inputTokens": 4347399,
+          "cachedInputTokens": 4253568,
+          "outputTokens": 13289,
+          "reasoningOutputTokens": 458
         }
       },
       "search_best_round": null,
       "search_best_ms": null,
       "valid_measurements": 0,
-      "excluded_records": 0
+      "excluded_records": 1
     }
   ],
   "slots": [
@@ -34398,7 +34408,7 @@
         "status": "running",
         "phase": "queued",
         "native_stage": "l3_search",
-        "native_attempts": 0,
+        "native_attempts": 1,
         "reported_attempts": 0,
         "valid_rounds": 0,
         "budget": 51,
@@ -34415,12 +34425,12 @@
         "verified_at": null,
         "device_request": {
           "card": "uYtpx",
-          "position": 2,
-          "ticket": 1222,
+          "position": 3,
+          "ticket": 1225,
           "status": "queued",
           "cell_id": "bv26--V1-no-arch--Mega--gpt-astra",
           "operation": "eval",
-          "queued_at": 1795908053.8773158,
+          "queued_at": 1795908394.3504434,
           "acquired_at": null
         },
         "source_id": "bv-20261126-local-001"
@@ -67331,9 +67341,21 @@
         "method": "V1-no-arch",
         "model": "gpt-6.2-astra",
         "status": "running",
-        "native_attempts": 0,
+        "native_attempts": 1,
         "valid_rounds": 0,
-        "attempts": [],
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "unclassified",
+            "timing": null,
+            "pytorch": null,
+            "correct_trials": 0,
+            "total_trials": 5,
+            "native_outcome": "failed",
+            "job_id": "01a2247a-0fd7-7ebd-a430-0f554d7ce3b6",
+            "job_status": "failed"
+          }
+        ],
         "budget": 51,
         "formal": null,
         "sample_count": 100,
@@ -67352,28 +67374,28 @@
         "native_state": "ready",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 352.6772482059896,
-          "net_duration_seconds": 304.99409737996757,
-          "probe_duration_seconds": 47.68315082602203,
-          "main_tokens": 3121965,
+          "duration_seconds": 755.2090051583946,
+          "net_duration_seconds": 697.6505811698735,
+          "probe_duration_seconds": 57.5584239885211,
+          "main_tokens": 4360688,
           "reviewer_tokens": 457019,
           "probe_tokens": 27256,
           "main_native": {
-            "totalTokens": 3121965,
-            "inputTokens": 3109336,
-            "cachedInputTokens": 3026560,
-            "outputTokens": 12629,
-            "reasoningOutputTokens": 411
+            "totalTokens": 4360688,
+            "inputTokens": 4347399,
+            "cachedInputTokens": 4253568,
+            "outputTokens": 13289,
+            "reasoningOutputTokens": 458
           }
         },
         "device_request": {
           "card": "uYtpx",
-          "position": 2,
-          "ticket": 1222,
+          "position": 3,
+          "ticket": 1225,
           "status": "queued",
           "cell_id": "bv26--V1-no-arch--Mega--gpt-astra",
           "operation": "eval",
-          "queued_at": 1795908053.8773158,
+          "queued_at": 1795908394.3504434,
           "acquired_at": null
         }
       },
