@@ -3,7 +3,7 @@
   "suite": "deepgemm-mqa-h800",
   "title": "MQA",
   "workload": "FP8 | SQ2048 SK8192 H32 D64",
-  "updated_at": "2026-11-28T23:38:19.811336+00:00",
+  "updated_at": "2026-11-28T23:43:21.051827+00:00",
   "runs": [
     {
       "id": "bv26--B1--MQA--gpt-astra",
@@ -32967,7 +32967,7 @@
       "method_version": "V1-no-arch",
       "status": "running",
       "phase": "ready",
-      "native_stage": "l1_overview",
+      "native_stage": "l3_search",
       "native_attempts": 0,
       "reported_attempts": 0,
       "valid_rounds": 0,
@@ -32993,18 +32993,18 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 40.59423444978893,
-        "net_duration_seconds": 0.3744310885667801,
-        "probe_duration_seconds": 40.21980336122215,
-        "main_tokens": 382033,
-        "reviewer_tokens": 0,
+        "duration_seconds": 325.96062954701483,
+        "net_duration_seconds": 285.7222657036036,
+        "probe_duration_seconds": 40.23836384341121,
+        "main_tokens": 2439982,
+        "reviewer_tokens": 397865,
         "probe_tokens": 26957,
         "main_native": {
-          "totalTokens": 382033,
-          "inputTokens": 381040,
-          "cachedInputTokens": 339328,
-          "outputTokens": 993,
-          "reasoningOutputTokens": 0
+          "totalTokens": 2439982,
+          "inputTokens": 2431140,
+          "cachedInputTokens": 2347392,
+          "outputTokens": 8842,
+          "reasoningOutputTokens": 401
         }
       },
       "search_best_round": null,
@@ -33746,7 +33746,7 @@
         "method_version": "V1-no-arch",
         "status": "running",
         "phase": "ready",
-        "native_stage": "l1_overview",
+        "native_stage": "l3_search",
         "native_attempts": 0,
         "reported_attempts": 0,
         "valid_rounds": 0,
@@ -66076,7 +66076,7 @@
         "card": "uYtpx",
         "environment_id": "2a8b976225f54aa7a6d48c694b832bbd",
         "run_id": "05d47c745419911d",
-        "stage": "l1_overview",
+        "stage": "l3_search",
         "started_at": "2026-11-28T23:37:11.040779+00:00",
         "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/kernel-bridge/V1-no-arch/workspaces/20261128T233711040779Z-v1-r1-no-arch-gpt-6.2-astra-high-deepgemm-mqa-h800-sq2048-sk8192-h32-d64-fp8",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx",
@@ -66084,18 +66084,18 @@
         "native_state": "ready",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 40.59423444978893,
-          "net_duration_seconds": 0.3744310885667801,
-          "probe_duration_seconds": 40.21980336122215,
-          "main_tokens": 382033,
-          "reviewer_tokens": 0,
+          "duration_seconds": 325.96062954701483,
+          "net_duration_seconds": 285.7222657036036,
+          "probe_duration_seconds": 40.23836384341121,
+          "main_tokens": 2439982,
+          "reviewer_tokens": 397865,
           "probe_tokens": 26957,
           "main_native": {
-            "totalTokens": 382033,
-            "inputTokens": 381040,
-            "cachedInputTokens": 339328,
-            "outputTokens": 993,
-            "reasoningOutputTokens": 0
+            "totalTokens": 2439982,
+            "inputTokens": 2431140,
+            "cachedInputTokens": 2347392,
+            "outputTokens": 8842,
+            "reasoningOutputTokens": 401
           }
         }
       },
