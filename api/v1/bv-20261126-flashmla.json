@@ -1,6 +1,6 @@
 {
   "dataset": "FlashMLA",
-  "updated_at": "2026-11-28T22:03:20.996330+00:00",
+  "updated_at": "2026-11-28T22:08:20.680582+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -2835,29 +2835,39 @@
       "card": "imkdG",
       "environment_id": "41a832c5c8be46e6a39fcd54e51992f9",
       "run_id": "3cb9de833a2cac7f",
-      "stage": "reviewing",
+      "stage": "ready",
       "started_at": "2026-11-28T10:40:02.442959+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/baselines-910C/B1/workspaces/20261128T104002442959Z-gpt-high-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/baselines-910C/B1",
-      "native_state": "reviewing",
+      "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 40958.03794732317,
-        "net_duration_seconds": 40595.016630446946,
+        "duration_seconds": 41072.193868080154,
+        "net_duration_seconds": 40709.17255120393,
         "probe_duration_seconds": 212.8553442582488,
-        "main_tokens": 102337533,
-        "reviewer_tokens": 700129,
+        "main_tokens": 104713808,
+        "reviewer_tokens": 1055595,
         "probe_tokens": 108024,
         "main_native": {
-          "totalTokens": 102337533,
-          "inputTokens": 102257703,
-          "cachedInputTokens": 101828352,
-          "outputTokens": 79830,
-          "reasoningOutputTokens": 18007
+          "totalTokens": 104713808,
+          "inputTokens": 104632612,
+          "cachedInputTokens": 104200064,
+          "outputTokens": 81196,
+          "reasoningOutputTokens": 18407
         }
       },
-      "pytorch_p50_ms": 2335.03271484375
+      "pytorch_p50_ms": 2335.03271484375,
+      "device_request": {
+        "card": "imkdG",
+        "position": 2,
+        "ticket": 281,
+        "status": "queued",
+        "cell_id": "bv26--B1--FlashMLA--gpt-astra",
+        "operation": "eval",
+        "queued_at": 1795903491.3828447,
+        "acquired_at": null
+      }
     },
     {
       "dataset": "FlashMLA",
@@ -8791,7 +8801,7 @@
       "method": "B3",
       "model": "gpt-6.2-astra",
       "status": "running",
-      "native_attempts": 30,
+      "native_attempts": 31,
       "valid_rounds": 27,
       "attempts": [
         {
@@ -11988,6 +11998,18 @@
           "job_id": "01a22423-cf86-74cd-8e6b-62d893824c5f",
           "job_status": "succeeded",
           "native_number": 30
+        },
+        {
+          "number": 32,
+          "outcome": "unclassified",
+          "timing": null,
+          "pytorch": null,
+          "correct_trials": 0,
+          "total_trials": 5,
+          "native_outcome": "failed",
+          "job_id": "01a2242f-e99d-74f4-b018-fbb826065e11",
+          "job_status": "failed",
+          "native_number": 31
         }
       ],
       "budget": 51,
@@ -12008,29 +12030,29 @@
       "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 45650.489396044984,
-        "net_duration_seconds": 45254.73642724526,
-        "probe_duration_seconds": 291.6741543803364,
-        "main_tokens": 108290240,
+        "duration_seconds": 46148.42146331258,
+        "net_duration_seconds": 45742.637860655384,
+        "probe_duration_seconds": 301.70478823781013,
+        "main_tokens": 108652803,
         "reviewer_tokens": 299762,
         "probe_tokens": 135941,
         "main_native": {
-          "totalTokens": 108290240,
-          "inputTokens": 108218388,
-          "cachedInputTokens": 107697408,
-          "outputTokens": 71852,
-          "reasoningOutputTokens": 14378
+          "totalTokens": 108652803,
+          "inputTokens": 108580366,
+          "cachedInputTokens": 108056960,
+          "outputTokens": 72437,
+          "reasoningOutputTokens": 14453
         }
       },
       "pytorch_p50_ms": 2336.4964599609375,
       "device_request": {
         "card": "imkdG",
-        "position": 2,
-        "ticket": 279,
+        "position": 3,
+        "ticket": 282,
         "status": "queued",
         "cell_id": "bv26--B3--FlashMLA--gpt-astra",
         "operation": "eval",
-        "queued_at": 1795903073.2075272,
+        "queued_at": 1795903564.914853,
         "acquired_at": null
       }
     },
