@@ -1,6 +1,6 @@
 {
   "dataset": "GQA",
-  "updated_at": "2026-11-28T19:03:03.221296+00:00",
+  "updated_at": "2026-11-28T19:08:45.058934+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -29391,7 +29391,7 @@
       "method": "V1",
       "model": "deepseek-flash",
       "status": "running",
-      "native_attempts": 38,
+      "native_attempts": 39,
       "valid_rounds": 29,
       "attempts": [
         {
@@ -32016,6 +32016,17 @@
           "native_outcome": "failed",
           "job_id": "01a2237b-e7c0-753f-87b5-f254c9833d26",
           "job_status": "failed"
+        },
+        {
+          "number": 39,
+          "outcome": "unclassified",
+          "timing": null,
+          "pytorch": null,
+          "correct_trials": 0,
+          "total_trials": 5,
+          "native_outcome": "failed",
+          "job_id": "01a2238a-6edf-7293-8e0a-5fa796e4c41e",
+          "job_status": "failed"
         }
       ],
       "budget": 51,
@@ -32036,7 +32047,7 @@
       "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 43503.76532190852,
+        "duration_seconds": 44212.36329248734,
         "net_duration_seconds": null,
         "probe_duration_seconds": null,
         "main_tokens": 511725695,
@@ -32053,12 +32064,12 @@
       "pytorch_p50_ms": 4.696759939193726,
       "device_request": {
         "card": "8MZlZ",
-        "position": 2,
-        "ticket": 231,
+        "position": 4,
+        "ticket": 236,
         "status": "queued",
         "cell_id": "bv26--V1--GQA--deepseek",
         "operation": "eval",
-        "queued_at": 1795891983.4617932,
+        "queued_at": 1795892692.5432825,
         "acquired_at": null
       }
     },
@@ -32307,33 +32318,33 @@
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch/workspaces/20261128T184338676189Z-v1-r1-no-arch-gpt-6.2-astra-high-flashinfer-gqa-decode-a100-single-q32-kv4-d128-l32768-fp16",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch",
-      "native_state": "profiling",
+      "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 1101.7239579930902,
-        "net_duration_seconds": 1020.0599116962403,
+        "duration_seconds": 1422.2749183997512,
+        "net_duration_seconds": 1340.6108721029013,
         "probe_duration_seconds": 81.66404629684985,
-        "main_tokens": 5059208,
-        "reviewer_tokens": 261667,
+        "main_tokens": 7086694,
+        "reviewer_tokens": 430254,
         "probe_tokens": 41099,
         "main_native": {
-          "totalTokens": 5059208,
-          "inputTokens": 5045805,
-          "cachedInputTokens": 4938368,
-          "outputTokens": 13403,
-          "reasoningOutputTokens": 444
+          "totalTokens": 7086694,
+          "inputTokens": 7071110,
+          "cachedInputTokens": 6949248,
+          "outputTokens": 15584,
+          "reasoningOutputTokens": 614
         }
       },
       "pytorch_p50_ms": 6.492150068283081,
       "device_request": {
         "card": "RXVG3",
         "position": 1,
-        "ticket": 858,
+        "ticket": 861,
         "status": "running",
         "cell_id": "bv26--V1-no-arch--GQA--gpt-astra",
-        "operation": "msprof",
-        "queued_at": 1795892273.7374184,
-        "acquired_at": 1795892520.141557
+        "operation": "eval",
+        "queued_at": 1795892711.3533459,
+        "acquired_at": 1795892840.9215333
       }
     },
     {
