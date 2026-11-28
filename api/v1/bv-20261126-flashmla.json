@@ -1,13 +1,13 @@
 {
   "dataset": "FlashMLA",
-  "updated_at": "2026-11-28T20:03:19.793517+00:00",
+  "updated_at": "2026-11-28T20:08:24.046481+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
       "dataset": "FlashMLA",
       "method": "B1",
       "model": "gpt-6.2-astra",
-      "status": "paused",
+      "status": "running",
       "native_attempts": 18,
       "valid_rounds": 19,
       "attempts": [
@@ -2246,21 +2246,31 @@
       "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 31452.23101174459,
-        "net_duration_seconds": 31337.393523504958,
-        "probe_duration_seconds": 114.83748823963106,
-        "main_tokens": 69661367,
+        "duration_seconds": 34066.838130518794,
+        "net_duration_seconds": 33741.65993971232,
+        "probe_duration_seconds": 175.01221818849444,
+        "main_tokens": 71049444,
         "reviewer_tokens": 486961,
-        "probe_tokens": 54250,
+        "probe_tokens": 81268,
         "main_native": {
-          "totalTokens": 69661367,
-          "inputTokens": 69597034,
-          "cachedInputTokens": 69390848,
-          "outputTokens": 64333,
+          "totalTokens": 71049444,
+          "inputTokens": 70983503,
+          "cachedInputTokens": 70581120,
+          "outputTokens": 65941,
           "reasoningOutputTokens": 15883
         }
       },
-      "pytorch_p50_ms": 2335.03271484375
+      "pytorch_p50_ms": 2335.03271484375,
+      "device_request": {
+        "card": "imkdG",
+        "position": 2,
+        "ticket": 256,
+        "status": "queued",
+        "cell_id": "bv26--B1--FlashMLA--gpt-astra",
+        "operation": "msprof",
+        "queued_at": 1795896493.0467832,
+        "acquired_at": null
+      }
     },
     {
       "dataset": "FlashMLA",
@@ -8193,7 +8203,7 @@
       "dataset": "FlashMLA",
       "method": "B3",
       "model": "gpt-6.2-astra",
-      "status": "paused",
+      "status": "running",
       "native_attempts": 23,
       "valid_rounds": 20,
       "attempts": [
@@ -10584,29 +10594,39 @@
       "card": "imkdG",
       "environment_id": "41a832c5c8be46e6a39fcd54e51992f9",
       "run_id": "3cc75958767015c9",
-      "stage": "ready",
+      "stage": "evaluating",
       "started_at": "2026-11-28T09:16:44.177606+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/baselines-910C/B3/workspaces/20261128T091644177606Z-gpt-high-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/baselines-910C/B3",
-      "native_state": "ready",
+      "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 38060.25649527274,
-        "net_duration_seconds": 37853.36466510221,
-        "probe_duration_seconds": 206.8918301705271,
-        "main_tokens": 82407900,
+        "duration_seconds": 39035.486765349284,
+        "net_duration_seconds": 38682.65137240064,
+        "probe_duration_seconds": 248.7565785292536,
+        "main_tokens": 84200870,
         "reviewer_tokens": 299762,
-        "probe_tokens": 95020,
+        "probe_tokens": 121833,
         "main_native": {
-          "totalTokens": 82407900,
-          "inputTokens": 82345750,
-          "cachedInputTokens": 82087808,
-          "outputTokens": 62150,
+          "totalTokens": 84200870,
+          "inputTokens": 84136784,
+          "cachedInputTokens": 83654784,
+          "outputTokens": 64086,
           "reasoningOutputTokens": 13791
         }
       },
-      "pytorch_p50_ms": 2336.4964599609375
+      "pytorch_p50_ms": 2336.4964599609375,
+      "device_request": {
+        "card": "imkdG",
+        "position": 1,
+        "ticket": 255,
+        "status": "running",
+        "cell_id": "bv26--B3--FlashMLA--gpt-astra",
+        "operation": "eval",
+        "queued_at": 1795896439.4853637,
+        "acquired_at": 1795896439.4858882
+      }
     },
     {
       "dataset": "FlashMLA",
