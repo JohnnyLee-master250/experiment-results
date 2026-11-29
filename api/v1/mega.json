@@ -3,7 +3,7 @@
   "suite": "deepgemm-mega-mhc-sm100",
   "title": "Mega mHC",
   "workload": "BF16 | M64 H4096 HC4",
-  "updated_at": "2026-11-29T05:48:48.218806+00:00",
+  "updated_at": "2026-11-29T05:54:03.230894+00:00",
   "runs": [
     {
       "id": "bv26--B1--Mega--gpt-astra",
@@ -33608,7 +33608,7 @@
       "method": "V1-no-arch",
       "method_version": "V1-no-arch",
       "status": "running",
-      "phase": "ready",
+      "phase": "queued",
       "native_stage": "l3_search",
       "native_attempts": 49,
       "reported_attempts": 46,
@@ -33625,7 +33625,16 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": null,
+      "device_request": {
+        "card": "uYtpx",
+        "position": 2,
+        "ticket": 1374,
+        "status": "queued",
+        "cell_id": "bv26--V1-no-arch--Mega--gpt-astra",
+        "operation": "eval",
+        "queued_at": 1795931339.2292607,
+        "acquired_at": null
+      },
       "source_id": "bv-20261126-local-001",
       "search": [
         {
@@ -39250,15 +39259,15 @@
         "duration_seconds": 23700.694319251925,
         "net_duration_seconds": 23181.725958880037,
         "probe_duration_seconds": 518.9683603718877,
-        "main_tokens": 82383727,
+        "main_tokens": 83571773,
         "reviewer_tokens": 2339240,
         "probe_tokens": 260417,
         "main_native": {
-          "totalTokens": 82383727,
-          "inputTokens": 82336782,
-          "cachedInputTokens": 82161920,
-          "outputTokens": 46945,
-          "reasoningOutputTokens": 6101
+          "totalTokens": 83571773,
+          "inputTokens": 83524073,
+          "cachedInputTokens": 83348736,
+          "outputTokens": 47700,
+          "reasoningOutputTokens": 6117
         }
       },
       "search_best_round": 48,
@@ -39999,7 +40008,7 @@
         "method": "V1-no-arch",
         "method_version": "V1-no-arch",
         "status": "running",
-        "phase": "ready",
+        "phase": "queued",
         "native_stage": "l3_search",
         "native_attempts": 49,
         "reported_attempts": 46,
@@ -40016,7 +40025,16 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": null,
+        "device_request": {
+          "card": "uYtpx",
+          "position": 2,
+          "ticket": 1374,
+          "status": "queued",
+          "cell_id": "bv26--V1-no-arch--Mega--gpt-astra",
+          "operation": "eval",
+          "queued_at": 1795931339.2292607,
+          "acquired_at": null
+        },
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -78424,18 +78442,28 @@
           "duration_seconds": 23700.694319251925,
           "net_duration_seconds": 23181.725958880037,
           "probe_duration_seconds": 518.9683603718877,
-          "main_tokens": 82383727,
+          "main_tokens": 83571773,
           "reviewer_tokens": 2339240,
           "probe_tokens": 260417,
           "main_native": {
-            "totalTokens": 82383727,
-            "inputTokens": 82336782,
-            "cachedInputTokens": 82161920,
-            "outputTokens": 46945,
-            "reasoningOutputTokens": 6101
+            "totalTokens": 83571773,
+            "inputTokens": 83524073,
+            "cachedInputTokens": 83348736,
+            "outputTokens": 47700,
+            "reasoningOutputTokens": 6117
           }
         },
-        "pytorch_p50_ms": 0.6609199941158295
+        "pytorch_p50_ms": 0.6609199941158295,
+        "device_request": {
+          "card": "uYtpx",
+          "position": 2,
+          "ticket": 1374,
+          "status": "queued",
+          "cell_id": "bv26--V1-no-arch--Mega--gpt-astra",
+          "operation": "eval",
+          "queued_at": 1795931339.2292607,
+          "acquired_at": null
+        }
       },
       {
         "dataset": "Mega",
