@@ -41,9 +41,9 @@ let betaControlsRendering=0;
 let betaBannerIntroduced=false;
 const betaAlignedSources=new Map();
 // Shared colours for model groupings and existing dashboard accents.
-const betaSeries={orange:'#f4780c',red:'#ce2e40',rose:'#eb6aad',violet:'#9a5bda',green:'#349f3a',teal:'#18abbe',blue:'#0171c2',gold:'#cdb500',umber:'#85591e',neutral:'#526c89'};
+const betaSeries={orange:'#f4780c',red:'#ce2e40',rose:'#eb6aad',violet:'#9a5bda',green:'#349f3a',teal:'#18abbe',blue:'#306fdb',gold:'#cdb500',umber:'#85591e',neutral:'#647b98'};
 // Colours still written as literals by the shared chart engine are remapped here.
-const betaPalette={'#0072b2':betaSeries.blue,'#e69a00':betaSeries.blue,'#d55e00':betaSeries.orange,'#cc79a7':betaSeries.rose,'#009e73':betaSeries.green,'#e69f00':betaSeries.gold,'#6f61a6':betaSeries.violet,'#8a56d6':betaSeries.neutral};
+const betaPalette={'#526c89':betaSeries.neutral,'#0171c2':betaSeries.blue,'#0072b2':betaSeries.blue,'#e69a00':betaSeries.blue,'#d55e00':betaSeries.orange,'#cc79a7':betaSeries.rose,'#009e73':betaSeries.green,'#e69f00':betaSeries.gold,'#6f61a6':betaSeries.violet,'#8a56d6':betaSeries.neutral};
 Object.assign(COLORS,{B1:betaSeries.gold,B2:betaSeries.orange,B3:betaSeries.rose,V1:betaSeries.red,'V1-no-arch':betaSeries.violet,V0:betaSeries.green});
 Object.assign(REVISION_COLORS,{'B1-r2':betaSeries.umber,'B2-r2':betaSeries.red,'B3-r2':betaSeries.violet,'V0-r3':betaSeries.teal});
 // Grouped by task, colour names the model; its revised batch takes the neighbouring hue.
@@ -51,9 +51,9 @@ Object.assign(MODEL_COLORS,{'Astra 6.2':betaSeries.blue,'Sol 6.2':betaSeries.gre
 Object.assign(REVISION_MODEL_COLORS,{'Astra 6.2':betaSeries.violet,'Sol 6.2':betaSeries.teal,'DeepSeek':betaSeries.red});
 // Method buttons and their curves share one colour across result views.
 const curveMethodColors={
- B1:'#ab5509', B2:'#4b8107', B3:'#7457cb',
- V1:'#bf364c', 'V1-no-arch':'#087e8f',
- KL:betaSeries.blue, CannBot:'#0a8465'
+ B1:'#e46c12', B2:'#639c19', B3:'#9062e9',
+ V1:'#e54c67', 'V1-no-arch':'#079aae',
+ KL:betaSeries.blue, CannBot:'#079a73'
 };
 comparisonColor=function(run,scope=category){
  const label=methodLabel(run),method=run.baseMethod||run.method;
@@ -63,16 +63,6 @@ comparisonColor=function(run,scope=category){
  }
  return curveMethodColors[label]||curveMethodColors[method]||betaSeries.neutral;
 };
-// Button fills use brighter companions to the chart colors.
-const buttonFills={
- [curveMethodColors.B1]: '#e46c12', [curveMethodColors.B2]: '#639c19',
- [curveMethodColors.B3]: '#9062e9', [curveMethodColors.V1]: '#e54c67',
- [curveMethodColors['V1-no-arch']]: '#079aae', [curveMethodColors.CannBot]: '#079a73',
- [betaSeries.blue]: '#306fdb', [betaSeries.neutral]: '#647b98'
-};
-function betaSeriesFill(color){
- return buttonFills[color] || color || betaSeries.neutral;
-}
 function betaTintCharts(){
  $$('#beta-results-view svg [stroke],#beta-results-view svg [fill]').forEach(el=>{for(const attr of ['stroke','fill']){const c=el.getAttribute(attr)?.toLowerCase();if(betaPalette[c])el.setAttribute(attr,betaPalette[c]);}});
 }
@@ -288,7 +278,7 @@ function betaDecorateControls(){
   if(label.classList.contains('chip')&&input.dataset.alignedRun)for(const node of label.childNodes)if(node.nodeType===Node.TEXT_NODE&&node.nodeValue.includes('Aligned KL'))node.nodeValue=node.nodeValue.replace('Aligned KL','KL');
   const info=betaControlInfo(label);label.classList.toggle('beta-running',!!info?.ids.some(id=>running.has(id)));
   if(!label.style.getPropertyValue('--color'))label.style.setProperty('--color',label.classList.contains('kl-reference-toggle')?(input.dataset.matchedKind==='same'?'#D55E00':input.dataset.matchedKind==='reduced'?'#6F61A6':'#CC79A7'):'#526c89');
-  const raw=label.style.getPropertyValue('--color').trim().toLowerCase(),color=betaPalette[raw]||raw;label.style.setProperty('--color',color);label.style.setProperty('--series-fill',betaSeriesFill(color));label.style.removeProperty('color');
+  const raw=label.style.getPropertyValue('--color').trim().toLowerCase(),color=betaPalette[raw]||raw;label.style.setProperty('--color',color);label.style.setProperty('--series-fill',color);label.style.removeProperty('color');
  });
  betaSyncSelectChoices();
 }
@@ -844,7 +834,7 @@ if(typeof document!=='undefined')(()=>{
    const rows=state.catalog.filter(r=>groupName(r)===name);
    const group=document.createElement('section');group.className='comparison-model';group.innerHTML=`<header><h3>${esc(name)}</h3><button class="comparison-group-toggle" data-bar-toggle></button></header><div class="comparison-pills"></div>`;
    const toggle=group.querySelector('[data-bar-toggle]');toggle._rows=rows;toggle.setAttribute('aria-label',name+' 全部曲线');toggle.onclick=()=>{const on=rows.some(r=>!state.selected.has(r.key));rows.forEach(r=>on?state.selected.add(r.key):state.selected.delete(r.key));syncControls();paint();};
-   for(const r of rows){const b=document.createElement('button');b.type='button';b.className='comparison-toggle';b.dataset.comparisonSeries=r.key;b.textContent=state.group==='model'?(r.generation?r.methodLabel:ComparisonModel.display(r)):shortModel(r);b.title=r.label+' / '+r.effort;b.style.setProperty('--color',color(r));b.style.setProperty('--series-fill',betaSeriesFill(color(r)));b.onclick=()=>{if(state.selected.has(r.key)){state.selected.delete(r.key);b.classList.add('hover-muted');}else state.selected.add(r.key);syncControls();paint();};b.onpointerleave=()=>b.classList.remove('hover-muted');group.lastElementChild.append(b);}
+   for(const r of rows){const b=document.createElement('button');b.type='button';b.className='comparison-toggle';b.dataset.comparisonSeries=r.key;b.textContent=state.group==='model'?(r.generation?r.methodLabel:ComparisonModel.display(r)):shortModel(r);b.title=r.label+' / '+r.effort;b.style.setProperty('--color',color(r));b.style.setProperty('--series-fill',color(r));b.onclick=()=>{if(state.selected.has(r.key)){state.selected.delete(r.key);b.classList.add('hover-muted');}else state.selected.add(r.key);syncControls();paint();};b.onpointerleave=()=>b.classList.remove('hover-muted');group.lastElementChild.append(b);}
    groups.append(group);
   }syncControls();betaScheduleSliders();
  }

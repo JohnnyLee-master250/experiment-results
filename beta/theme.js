@@ -19,6 +19,8 @@
   button.addEventListener('click', async () => {
     if (active) return;
     active = true;
+    button.classList.toggle('theme-hover-held', button.matches(':hover') && matchMedia('(hover: hover)').matches);
+    button.classList.add('theme-switching');
     const dark = root.dataset.theme !== 'dark';
     const change = () => {
       apply(dark);
@@ -49,6 +51,12 @@
         } finally { wash.remove(); }
       }
     } catch { change(); }
-    finally { root.classList.remove('theme-revealing'); active = false; }
+    finally {
+      root.classList.remove('theme-revealing');
+      requestAnimationFrame(() => {
+        button.classList.remove('theme-switching','theme-hover-held');
+        active = false;
+      });
+    }
   });
 })();

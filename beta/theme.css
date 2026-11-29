@@ -116,9 +116,9 @@
 .beta :is(.exports button,.plot-options>button,.axis-controls>button,.workspace-row button,.dialog-head button,#sample-csv,.sample-button,.comparison-group-toggle):enabled:hover,
 .beta .comparison-group-toggle:enabled:is([aria-pressed=true],[aria-pressed=mixed]) { color: white; background: var(--action-blue); filter: none; }
 .beta .beta-nav-status #theme-toggle { color: var(--action-ink); background: var(--action-wash); }
-.beta .beta-nav-status #theme-toggle:hover { color: white; background: var(--action-blue); }
+.beta .beta-nav-status #theme-toggle:is(:hover,.theme-hover-held) { color: white; background: var(--action-blue); }
 [data-theme=dark] .beta .beta-nav-status #theme-toggle { color: #ffab60; background: #382213; }
-[data-theme=dark] .beta .beta-nav-status #theme-toggle:hover { color: #ffc58c; background: #52301a; }
+[data-theme=dark] .beta .beta-nav-status #theme-toggle:is(:hover,.theme-hover-held) { color: #ffc58c; background: #52301a; }
 .beta :is(.beta-pill,.comparison-toggle) {
   color: white !important;
   background: color-mix(in srgb, var(--series-fill,#526c89) 40%, #35383e);
@@ -164,3 +164,7 @@
 .beta .comparison-toggle[aria-pressed=true] {
   text-shadow: 0 1px 2px rgb(0 0 0 / 38%);
 }
+.beta .beta-nav-status #theme-toggle.theme-switching,
+#theme-toggle.theme-switching g { transition: none; }
+.theme-revealing::view-transition { pointer-events: none; }
+.theme-wash { mask-image: radial-gradient(circle at var(--theme-origin), transparent 17px, black 22px); }
