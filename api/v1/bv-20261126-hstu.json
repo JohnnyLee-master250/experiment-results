@@ -1,6 +1,6 @@
 {
   "dataset": "HSTU",
-  "updated_at": "2026-11-29T07:23:26.417204+00:00",
+  "updated_at": "2026-11-29T07:28:27.178950+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -9766,8 +9766,8 @@
       "method": "V1-no-arch",
       "model": "gpt-6.2-astra",
       "status": "running",
-      "native_attempts": 1,
-      "valid_rounds": 1,
+      "native_attempts": 2,
+      "valid_rounds": 2,
       "attempts": [
         {
           "number": 1,
@@ -9849,6 +9849,52 @@
           "native_outcome": "passed",
           "job_id": "01a22614-0ab2-75f4-ab57-cf3c754b5f02",
           "job_status": "succeeded"
+        },
+        {
+          "number": 2,
+          "outcome": "passed",
+          "timing": {
+            "p50_ms": 810.5588684082031,
+            "samples_ms": [
+              812.1517333984375,
+              810.9421997070312,
+              808.8917236328125,
+              812.794189453125,
+              811.8525390625,
+              807.6497192382812,
+              809.9446411132812,
+              813.4255981445312,
+              809.1025390625,
+              809.0286254882812,
+              810.27197265625,
+              811.6978149414062,
+              809.3317260742188,
+              813.2656860351562,
+              810.8457641601562,
+              807.8628540039062,
+              811.3526000976562,
+              811.8175659179688,
+              810.1810302734375,
+              810.0078735351562,
+              812.119384765625,
+              810.9193115234375,
+              808.8809204101562,
+              812.793212890625,
+              811.8505249023438,
+              807.6588134765625,
+              809.9827880859375,
+              813.4169311523438,
+              809.1729125976562,
+              809.0379028320312
+            ],
+            "sample_count": 30
+          },
+          "pytorch": null,
+          "correct_trials": 5,
+          "total_trials": 5,
+          "native_outcome": "passed",
+          "job_id": "01a2262a-ef18-7be5-95d6-81dfff4eed86",
+          "job_status": "succeeded"
         }
       ],
       "budget": 51,
@@ -9869,30 +9915,30 @@
       "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 1957.4507738929242,
-        "net_duration_seconds": 1891.4157214462757,
-        "probe_duration_seconds": 66.03505244664848,
-        "main_tokens": 6668800,
+        "duration_seconds": 2470.338575767353,
+        "net_duration_seconds": 2404.2837395854294,
+        "probe_duration_seconds": 66.05483618192375,
+        "main_tokens": 7454775,
         "reviewer_tokens": 674016,
         "probe_tokens": 27157,
         "main_native": {
-          "totalTokens": 6668800,
-          "inputTokens": 6652883,
-          "cachedInputTokens": 6549376,
-          "outputTokens": 15917,
-          "reasoningOutputTokens": 1088
+          "totalTokens": 7454775,
+          "inputTokens": 7437515,
+          "cachedInputTokens": 7328640,
+          "outputTokens": 17260,
+          "reasoningOutputTokens": 1172
         }
       },
       "pytorch_p50_ms": 4683.0166015625,
       "device_request": {
         "card": "LxrgZ",
         "position": 1,
-        "ticket": 252,
+        "ticket": 253,
         "status": "running",
         "cell_id": "bv26--V1-no-arch--HSTU--gpt-astra",
         "operation": "eval",
-        "queued_at": 1795936672.0280905,
-        "acquired_at": 1795936672.0286298
+        "queued_at": 1795937184.914208,
+        "acquired_at": 1795937184.9147239
       }
     },
     {
