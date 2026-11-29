@@ -10252,7 +10252,7 @@
       "method": "V1-no-arch",
       "method_version": "V1-no-arch",
       "status": "running",
-      "phase": "probe_failed",
+      "phase": "evaluating",
       "native_stage": "l3_search",
       "native_attempts": 5,
       "reported_attempts": 4,
@@ -10269,7 +10269,16 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": null,
+      "device_request": {
+        "card": "LxrgZ",
+        "position": 1,
+        "ticket": 256,
+        "status": "running",
+        "cell_id": "bv26--V1-no-arch--HSTU--gpt-astra",
+        "operation": "eval",
+        "queued_at": 1795938668.2806582,
+        "acquired_at": 1795938668.2812328
+      },
       "source_id": "bv-20261126-local-001",
       "search": [
         {
@@ -10525,18 +10534,18 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 3616.432479510084,
-        "net_duration_seconds": 3540.8181146466836,
-        "probe_duration_seconds": 75.61375686340034,
-        "main_tokens": 10615461,
+        "duration_seconds": 3953.7138635255396,
+        "net_duration_seconds": 3596.8374871955916,
+        "probe_duration_seconds": 123.41411278396845,
+        "main_tokens": 11484316,
         "reviewer_tokens": 674016,
-        "probe_tokens": 27157,
+        "probe_tokens": 54161,
         "main_native": {
-          "totalTokens": 10615461,
-          "inputTokens": 10594552,
-          "cachedInputTokens": 10480896,
-          "outputTokens": 20909,
-          "reasoningOutputTokens": 1798
+          "totalTokens": 11484316,
+          "inputTokens": 11461442,
+          "cachedInputTokens": 11255040,
+          "outputTokens": 22874,
+          "reasoningOutputTokens": 1823
         }
       },
       "search_best_round": 3,
@@ -10977,7 +10986,7 @@
       "excluded_records": 0
     }
   ],
-  "updated_at": "2026-11-29T07:49:08.159298+00:00",
+  "updated_at": "2026-11-29T07:53:24.853714+00:00",
   "bv_20261126": {
     "api": "bv-20261126-hstu.json",
     "slots": [
@@ -11364,7 +11373,7 @@
         "method": "V1-no-arch",
         "method_version": "V1-no-arch",
         "status": "running",
-        "phase": "probe_failed",
+        "phase": "evaluating",
         "native_stage": "l3_search",
         "native_attempts": 5,
         "reported_attempts": 4,
@@ -11381,7 +11390,16 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": null,
+        "device_request": {
+          "card": "LxrgZ",
+          "position": 1,
+          "ticket": 256,
+          "status": "running",
+          "cell_id": "bv26--V1-no-arch--HSTU--gpt-astra",
+          "operation": "eval",
+          "queued_at": 1795938668.2806582,
+          "acquired_at": 1795938668.2812328
+        },
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -21460,24 +21478,34 @@
         "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/kernel-bridge/V1-no-arch/workspaces/20261129T064514605160Z-v1-r1-no-arch-gpt-6.2-astra-high-hstu-silu-forward-sm90-b512-h4-d128-max4096-bf16-jagged-silu",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ",
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/kernel-bridge/V1-no-arch",
-        "native_state": "probe_failed",
+        "native_state": "evaluating",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 3616.432479510084,
-          "net_duration_seconds": 3540.8181146466836,
-          "probe_duration_seconds": 75.61375686340034,
-          "main_tokens": 10615461,
+          "duration_seconds": 3953.7138635255396,
+          "net_duration_seconds": 3596.8374871955916,
+          "probe_duration_seconds": 123.41411278396845,
+          "main_tokens": 11484316,
           "reviewer_tokens": 674016,
-          "probe_tokens": 27157,
+          "probe_tokens": 54161,
           "main_native": {
-            "totalTokens": 10615461,
-            "inputTokens": 10594552,
-            "cachedInputTokens": 10480896,
-            "outputTokens": 20909,
-            "reasoningOutputTokens": 1798
+            "totalTokens": 11484316,
+            "inputTokens": 11461442,
+            "cachedInputTokens": 11255040,
+            "outputTokens": 22874,
+            "reasoningOutputTokens": 1823
           }
         },
-        "pytorch_p50_ms": 4683.0166015625
+        "pytorch_p50_ms": 4683.0166015625,
+        "device_request": {
+          "card": "LxrgZ",
+          "position": 1,
+          "ticket": 256,
+          "status": "running",
+          "cell_id": "bv26--V1-no-arch--HSTU--gpt-astra",
+          "operation": "eval",
+          "queued_at": 1795938668.2806582,
+          "acquired_at": 1795938668.2812328
+        }
       },
       {
         "dataset": "HSTU",
