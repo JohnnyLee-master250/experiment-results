@@ -1,6 +1,6 @@
 {
   "dataset": "HSTU",
-  "updated_at": "2026-11-29T22:03:27.195686+00:00",
+  "updated_at": "2026-11-29T22:08:25.748782+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -9730,8 +9730,8 @@
       "method": "V1",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 50,
-      "valid_rounds": 44,
+      "native_attempts": 51,
+      "valid_rounds": 45,
       "attempts": [
         {
           "number": 1,
@@ -11857,6 +11857,52 @@
           "native_outcome": "passed",
           "job_id": "01a2294a-88da-7011-817f-3b938f78a8e3",
           "job_status": "succeeded"
+        },
+        {
+          "number": 51,
+          "outcome": "passed",
+          "timing": {
+            "p50_ms": 77.32129669189453,
+            "samples_ms": [
+              77.33776092529297,
+              77.31997680664062,
+              77.277099609375,
+              77.30722045898438,
+              77.30120086669922,
+              77.304443359375,
+              77.27175903320312,
+              77.38480377197266,
+              77.57113647460938,
+              77.41517639160156,
+              77.30635833740234,
+              77.36244201660156,
+              77.34269714355469,
+              77.36530303955078,
+              77.34992218017578,
+              77.34449768066406,
+              77.31842041015625,
+              77.30593872070312,
+              77.28404235839844,
+              77.32482147216797,
+              77.33165740966797,
+              77.32261657714844,
+              77.27252197265625,
+              77.31124114990234,
+              77.30036163330078,
+              77.31314086914062,
+              77.27633666992188,
+              77.39112091064453,
+              77.58450317382812,
+              77.41618347167969
+            ],
+            "sample_count": 30
+          },
+          "pytorch": null,
+          "correct_trials": 5,
+          "total_trials": 5,
+          "native_outcome": "passed",
+          "job_id": "01a22951-b427-7360-98f2-c88bb2729f21",
+          "job_status": "succeeded"
         }
       ],
       "budget": 51,
@@ -11874,33 +11920,33 @@
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/kernel-bridge/V1/workspaces/20261129T143257535456Z-v1-r1-gpt-6.2-sol-medium-hstu-silu-forward-sm90-b512-h4-d128-max4096-bf16-jagged-silu",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/kernel-bridge/V1",
-      "native_state": "evaluating",
+      "native_state": "finishing",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 26768.474774885923,
-        "net_duration_seconds": 26328.84140491672,
-        "probe_duration_seconds": 439.63336996920407,
-        "main_tokens": 156743377,
+        "duration_seconds": 27247.61408157833,
+        "net_duration_seconds": 26785.563391482458,
+        "probe_duration_seconds": 462.0506900958717,
+        "main_tokens": 159503382,
         "reviewer_tokens": 5195234,
-        "probe_tokens": 192803,
+        "probe_tokens": 206467,
         "main_native": {
-          "totalTokens": 156743377,
-          "inputTokens": 156620843,
-          "cachedInputTokens": 156186624,
-          "outputTokens": 122534,
-          "reasoningOutputTokens": 28746
+          "totalTokens": 159503382,
+          "inputTokens": 159380288,
+          "cachedInputTokens": 158943488,
+          "outputTokens": 123094,
+          "reasoningOutputTokens": 28788
         }
       },
       "pytorch_p50_ms": 4704.913818359375,
       "device_request": {
         "card": "LxrgZ",
         "position": 1,
-        "ticket": 363,
+        "ticket": 364,
         "status": "running",
         "cell_id": "bv26--V1--HSTU--gpt-sol",
-        "operation": "eval",
-        "queued_at": 1795989545.6962173,
-        "acquired_at": 1795989545.6967874
+        "operation": "finish",
+        "queued_at": 1795990024.8299484,
+        "acquired_at": 1795990024.8305008
       }
     },
     {
