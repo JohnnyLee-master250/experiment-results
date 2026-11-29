@@ -1,6 +1,6 @@
 {
   "dataset": "HSTU",
-  "updated_at": "2026-11-29T17:38:24.726652+00:00",
+  "updated_at": "2026-11-29T17:43:23.977446+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -9730,8 +9730,8 @@
       "method": "V1",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 19,
-      "valid_rounds": 17,
+      "native_attempts": 20,
+      "valid_rounds": 18,
       "attempts": [
         {
           "number": 1,
@@ -10571,6 +10571,52 @@
           "native_outcome": "passed",
           "job_id": "01a22854-f0a4-75d2-b978-45440d35aecb",
           "job_status": "succeeded"
+        },
+        {
+          "number": 20,
+          "outcome": "passed",
+          "timing": {
+            "p50_ms": 127.13238906860352,
+            "samples_ms": [
+              127.14118194580078,
+              127.15038299560547,
+              127.13057708740234,
+              127.15614318847656,
+              127.20411682128906,
+              127.05375671386719,
+              126.728759765625,
+              127.10051727294922,
+              127.17769622802734,
+              127.09774017333984,
+              127.07129669189453,
+              127.10005950927734,
+              127.08841705322266,
+              127.17204284667969,
+              127.1558837890625,
+              127.15821838378906,
+              127.23249816894531,
+              127.21643829345703,
+              127.0930404663086,
+              127.12715911865234,
+              127.13420104980469,
+              127.14263916015625,
+              127.14595794677734,
+              127.14568328857422,
+              127.15837860107422,
+              127.05497741699219,
+              126.77761840820312,
+              127.12561798095703,
+              127.12197875976562,
+              127.11238098144531
+            ],
+            "sample_count": 30
+          },
+          "pytorch": null,
+          "correct_trials": 5,
+          "total_trials": 5,
+          "native_outcome": "passed",
+          "job_id": "01a2285c-4a0a-7354-b11e-1ed1a0bdcf93",
+          "job_status": "succeeded"
         }
       ],
       "budget": 51,
@@ -10588,33 +10634,33 @@
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/kernel-bridge/V1/workspaces/20261129T143257535456Z-v1-r1-gpt-6.2-sol-medium-hstu-silu-forward-sm90-b512-h4-d128-max4096-bf16-jagged-silu",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/kernel-bridge/V1",
-      "native_state": "evaluating",
+      "native_state": "profiling",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 10685.115226378664,
-        "net_duration_seconds": 10537.772946130484,
-        "probe_duration_seconds": 147.34228024818003,
-        "main_tokens": 48407404,
+        "duration_seconds": 11340.744727911428,
+        "net_duration_seconds": 11193.316532326862,
+        "probe_duration_seconds": 147.4281955845654,
+        "main_tokens": 50792881,
         "reviewer_tokens": 1446667,
         "probe_tokens": 68426,
         "main_native": {
-          "totalTokens": 48407404,
-          "inputTokens": 48336826,
-          "cachedInputTokens": 48060288,
-          "outputTokens": 70578,
-          "reasoningOutputTokens": 17164
+          "totalTokens": 50792881,
+          "inputTokens": 50721468,
+          "cachedInputTokens": 50441600,
+          "outputTokens": 71413,
+          "reasoningOutputTokens": 17267
         }
       },
       "pytorch_p50_ms": 4704.913818359375,
       "device_request": {
         "card": "LxrgZ",
         "position": 1,
-        "ticket": 327,
+        "ticket": 329,
         "status": "running",
         "cell_id": "bv26--V1--HSTU--gpt-sol",
-        "operation": "eval",
-        "queued_at": 1795973462.558573,
-        "acquired_at": 1795973462.5591218
+        "operation": "msprof",
+        "queued_at": 1795974118.014481,
+        "acquired_at": 1795974118.0150514
       }
     },
     {
