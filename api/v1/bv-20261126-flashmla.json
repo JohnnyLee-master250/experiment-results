@@ -1,6 +1,6 @@
 {
   "dataset": "FlashMLA",
-  "updated_at": "2026-11-29T02:48:20.069804+00:00",
+  "updated_at": "2026-11-29T02:53:50.416145+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -4391,18 +4391,28 @@
         "duration_seconds": 58090.35107027553,
         "net_duration_seconds": 57497.352571333235,
         "probe_duration_seconds": 442.83252632431686,
-        "main_tokens": 131780505,
+        "main_tokens": 132562761,
         "reviewer_tokens": 1444655,
         "probe_tokens": 202523,
         "main_native": {
-          "totalTokens": 131780505,
-          "inputTokens": 131670885,
-          "cachedInputTokens": 131140608,
-          "outputTokens": 109620,
-          "reasoningOutputTokens": 22355
+          "totalTokens": 132562761,
+          "inputTokens": 132452155,
+          "cachedInputTokens": 131918208,
+          "outputTokens": 110606,
+          "reasoningOutputTokens": 22814
         }
       },
-      "pytorch_p50_ms": 2335.03271484375
+      "pytorch_p50_ms": 2335.03271484375,
+      "device_request": {
+        "card": "imkdG",
+        "position": 2,
+        "ticket": 338,
+        "status": "queued",
+        "cell_id": "bv26--B1--FlashMLA--gpt-astra",
+        "operation": "eval",
+        "queued_at": 1795920524.9187486,
+        "acquired_at": null
+      }
     },
     {
       "dataset": "FlashMLA",
@@ -15324,38 +15334,38 @@
       "card": "imkdG",
       "environment_id": "41a832c5c8be46e6a39fcd54e51992f9",
       "run_id": "3cc75958767015c9",
-      "stage": "ready",
+      "stage": "evaluating",
       "started_at": "2026-11-28T09:16:44.177606+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/baselines-910C/B3/workspaces/20261128T091644177606Z-gpt-high-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/baselines-910C/B3",
-      "native_state": "ready",
+      "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 62729.790648344904,
-        "net_duration_seconds": 62188.14508319047,
+        "duration_seconds": 63297.5266717691,
+        "net_duration_seconds": 62755.881106614666,
         "probe_duration_seconds": 437.5667507350445,
-        "main_tokens": 133025260,
+        "main_tokens": 133546560,
         "reviewer_tokens": 1196482,
         "probe_tokens": 190666,
         "main_native": {
-          "totalTokens": 133025260,
-          "inputTokens": 132929189,
-          "cachedInputTokens": 132342784,
-          "outputTokens": 96071,
+          "totalTokens": 133546560,
+          "inputTokens": 133450364,
+          "cachedInputTokens": 132863488,
+          "outputTokens": 96196,
           "reasoningOutputTokens": 20118
         }
       },
       "pytorch_p50_ms": 2336.4964599609375,
       "device_request": {
         "card": "imkdG",
-        "position": 2,
+        "position": 1,
         "ticket": 337,
-        "status": "queued",
+        "status": "running",
         "cell_id": "bv26--B3--FlashMLA--gpt-astra",
         "operation": "eval",
         "queued_at": 1795920137.5444753,
-        "acquired_at": null
+        "acquired_at": 1795920701.1568494
       }
     },
     {
