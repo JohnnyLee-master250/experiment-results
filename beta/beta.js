@@ -748,7 +748,8 @@ function generationData(current,kl,archive){
     const model=models[r.model_id]||currentSlot||(legacyKL?{'Astra':'Astra 6','Sol 6.1':'Sol 6.1'}[r.model]:null);
     if(!model||!(/^[BV][0-9]/.test(r.method)||r.method==='KL'))continue;
     const version=ComparisonModel.version(r),key=[model,r.effort,version].join('|');
-    const series={key,model,effort:r.effort,version,method:r.method,generation,label:model+' · '+version};
+    const methodLabel=version.replace(/^(B\d+)-r\d+$/,'$1');
+    const series={key,model,effort:r.effort,version,methodLabel,method:r.method,generation,label:model+' · '+methodLabel};
     catalog.set(key,series);datasets.get(dataset.id).runs.push({...r,key});
    }
   }
@@ -833,12 +834,13 @@ if(typeof document!=='undefined')(()=>{
  function controls(){
   baseline.replaceChildren(...state.catalog.map(r=>new Option(r.label,r.key)));baseline.value=state.baseline;
   const groups=host.querySelector('#comparison-series');groups.replaceChildren();
-  const names=[...new Set(state.catalog.map(r=>state.group==='model'?r.model:r.version))];
+  const groupName=r=>state.group==='model'?r.model:(r.methodLabel||r.version);
+  const names=[...new Set(state.catalog.map(groupName))];
   for(const name of names){
-   const rows=state.catalog.filter(r=>(state.group==='model'?r.model:r.version)===name);
+   const rows=state.catalog.filter(r=>groupName(r)===name);
    const group=document.createElement('section');group.className='comparison-model';group.innerHTML=`<header><h3>${esc(name)}</h3><button class="comparison-group-toggle" data-bar-toggle></button></header><div class="comparison-pills"></div>`;
    const toggle=group.querySelector('[data-bar-toggle]');toggle._rows=rows;toggle.setAttribute('aria-label',name+' 全部曲线');toggle.onclick=()=>{const on=rows.some(r=>!state.selected.has(r.key));rows.forEach(r=>on?state.selected.add(r.key):state.selected.delete(r.key));syncControls();paint();};
-   for(const r of rows){const b=document.createElement('button');b.type='button';b.className='comparison-toggle';b.dataset.comparisonSeries=r.key;b.textContent=state.group==='model'?(r.generation?r.version:ComparisonModel.display(r)):shortModel(r);b.title=r.label+' / '+r.effort;b.style.setProperty('--color',color(r));b.style.setProperty('--pill-text',betaThemeText(color(r)));b.onclick=()=>{if(state.selected.has(r.key)){state.selected.delete(r.key);b.classList.add('hover-muted');}else state.selected.add(r.key);syncControls();paint();};b.onpointerleave=()=>b.classList.remove('hover-muted');group.lastElementChild.append(b);}
+   for(const r of rows){const b=document.createElement('button');b.type='button';b.className='comparison-toggle';b.dataset.comparisonSeries=r.key;b.textContent=state.group==='model'?(r.generation?r.methodLabel:ComparisonModel.display(r)):shortModel(r);b.title=r.label+' / '+r.effort;b.style.setProperty('--color',color(r));b.style.setProperty('--pill-text',betaThemeText(color(r)));b.onclick=()=>{if(state.selected.has(r.key)){state.selected.delete(r.key);b.classList.add('hover-muted');}else state.selected.add(r.key);syncControls();paint();};b.onpointerleave=()=>b.classList.remove('hover-muted');group.lastElementChild.append(b);}
    groups.append(group);
   }syncControls();betaScheduleSliders();
  }
