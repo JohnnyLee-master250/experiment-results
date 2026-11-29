@@ -3,7 +3,7 @@
   "suite": "gdn-prefill-sm100",
   "title": "GDN prefill",
   "workload": "FP16 | S2048 QK16 V32 D128",
-  "updated_at": "2026-11-29T00:18:20.255191+00:00",
+  "updated_at": "2026-11-29T00:23:21.142332+00:00",
   "runs": [
     {
       "id": "bv26--B1--GDN--gpt-astra",
@@ -33920,7 +33920,7 @@
       "method": "V1-no-arch",
       "method_version": "V1-no-arch",
       "status": "running",
-      "phase": "reviewing",
+      "phase": "evaluating",
       "native_stage": "l3_search",
       "native_attempts": 34,
       "reported_attempts": 33,
@@ -33937,7 +33937,16 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": null,
+      "device_request": {
+        "card": "RXVG3",
+        "position": 1,
+        "ticket": 999,
+        "status": "running",
+        "cell_id": "bv26--V1-no-arch--GDN--gpt-astra",
+        "operation": "eval",
+        "queued_at": 1795911547.9263499,
+        "acquired_at": 1795911733.7554252
+      },
       "source_id": "bv-20261126-local-001",
       "search": [
         {
@@ -37994,18 +38003,18 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 12642.946856893599,
-        "net_duration_seconds": 12379.126824095845,
+        "duration_seconds": 12935.859382750466,
+        "net_duration_seconds": 12672.039349952713,
         "probe_duration_seconds": 263.8200327977538,
-        "main_tokens": 33824925,
-        "reviewer_tokens": 1870563,
+        "main_tokens": 34693765,
+        "reviewer_tokens": 2268201,
         "probe_tokens": 135347,
         "main_native": {
-          "totalTokens": 33824925,
-          "inputTokens": 33775853,
-          "cachedInputTokens": 33648512,
-          "outputTokens": 49072,
-          "reasoningOutputTokens": 14200
+          "totalTokens": 34693765,
+          "inputTokens": 34644061,
+          "cachedInputTokens": 34515200,
+          "outputTokens": 49704,
+          "reasoningOutputTokens": 14245
         }
       },
       "search_best_round": 34,
@@ -38746,7 +38755,7 @@
         "method": "V1-no-arch",
         "method_version": "V1-no-arch",
         "status": "running",
-        "phase": "reviewing",
+        "phase": "evaluating",
         "native_stage": "l3_search",
         "native_attempts": 34,
         "reported_attempts": 33,
@@ -38763,7 +38772,16 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": null,
+        "device_request": {
+          "card": "RXVG3",
+          "position": 1,
+          "ticket": 999,
+          "status": "running",
+          "cell_id": "bv26--V1-no-arch--GDN--gpt-astra",
+          "operation": "eval",
+          "queued_at": 1795911547.9263499,
+          "acquired_at": 1795911733.7554252
+        },
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -75908,24 +75926,34 @@
         "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch/workspaces/20261128T204638021225Z-v1-r1-no-arch-gpt-6.2-astra-high-gdn-prefill-sm100-single-s2048-qk16-v32-d128-fp16",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3",
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch",
-        "native_state": "reviewing",
+        "native_state": "evaluating",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 12642.946856893599,
-          "net_duration_seconds": 12379.126824095845,
+          "duration_seconds": 12935.859382750466,
+          "net_duration_seconds": 12672.039349952713,
           "probe_duration_seconds": 263.8200327977538,
-          "main_tokens": 33824925,
-          "reviewer_tokens": 1870563,
+          "main_tokens": 34693765,
+          "reviewer_tokens": 2268201,
           "probe_tokens": 135347,
           "main_native": {
-            "totalTokens": 33824925,
-            "inputTokens": 33775853,
-            "cachedInputTokens": 33648512,
-            "outputTokens": 49072,
-            "reasoningOutputTokens": 14200
+            "totalTokens": 34693765,
+            "inputTokens": 34644061,
+            "cachedInputTokens": 34515200,
+            "outputTokens": 49704,
+            "reasoningOutputTokens": 14245
           }
         },
-        "pytorch_p50_ms": 180.9872817993164
+        "pytorch_p50_ms": 180.9872817993164,
+        "device_request": {
+          "card": "RXVG3",
+          "position": 1,
+          "ticket": 999,
+          "status": "running",
+          "cell_id": "bv26--V1-no-arch--GDN--gpt-astra",
+          "operation": "eval",
+          "queued_at": 1795911547.9263499,
+          "acquired_at": 1795911733.7554252
+        }
       },
       {
         "dataset": "GDN",
