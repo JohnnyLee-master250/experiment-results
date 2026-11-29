@@ -63,23 +63,16 @@ comparisonColor=function(run,scope=category){
  }
  return curveMethodColors[label]||curveMethodColors[method]||betaSeries.neutral;
 };
-// Keep the chart hue while bringing the button fill up to the white-label contrast limit.
+// Button fills use brighter companions to the chart colors.
+const buttonFills={
+ [curveMethodColors.B1]: '#e46c12', [curveMethodColors.B2]: '#639c19',
+ [curveMethodColors.B3]: '#9062e9', [curveMethodColors.V1]: '#e54c67',
+ [curveMethodColors['V1-no-arch']]: '#079aae', [curveMethodColors.CannBot]: '#079a73',
+ [betaSeries.blue]: '#306fdb', [betaSeries.neutral]: '#647b98'
+};
 function betaSeriesFill(color){
- const hex=/^#([0-9a-f]{6})$/i.exec(color);
- if(!hex)return '#526c89';
- const channels=[0,2,4].map(i=>parseInt(hex[1].slice(i,i+2),16));
- const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
- const luminance=rgb=>rgb.reduce((sum,v,i)=>sum+[.2126,.7152,.0722][i]*linear(v/255),0);
- // Mix toward white by at most 15%. For bright hues, lower lightness until white reads clearly.
- let low=-1,high=.15;
- for(let i=0;i<10;i++){
-  const mix=(low+high)/2;
-  const rgb=channels.map(v=>Math.round(v+(mix<0?v:255-v)*mix));
-  if(luminance(rgb)<=.18)low=mix;else high=mix;
- }
- return 'rgb('+channels.map(v=>Math.round(v+(low<0?v:255-v)*low)).join(',')+')';
+ return buttonFills[color] || color || betaSeries.neutral;
 }
-
 function betaTintCharts(){
  $$('#beta-results-view svg [stroke],#beta-results-view svg [fill]').forEach(el=>{for(const attr of ['stroke','fill']){const c=el.getAttribute(attr)?.toLowerCase();if(betaPalette[c])el.setAttribute(attr,betaPalette[c]);}});
 }
