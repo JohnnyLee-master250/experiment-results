@@ -80,3 +80,31 @@
   .beta .beta-nav-status { gap: 6px; }
   .beta .beta-nav-inner { padding-inline: 18px; }
 }
+
+/* Keep the navigation readable over moving charts and queue entries. */
+.beta .beta-header {
+  --glass-tint: rgba(250, 251, 253, .72);
+  --glass-sheen: rgba(255, 255, 255, .32);
+  --glass-edge: rgba(68, 77, 94, .13);
+  background: var(--night-panel, #fafbfd);
+  border-bottom-color: var(--glass-edge);
+}
+[data-theme=dark] .beta .beta-header {
+  --glass-tint: rgba(23, 24, 27, .74);
+  --glass-sheen: rgba(226, 236, 255, .045);
+  --glass-edge: rgba(222, 230, 247, .12);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .beta .beta-header, .beta .beta-header:has(.beta-menu.open) {
+    background: linear-gradient(165deg, var(--glass-sheen), transparent 65%), var(--glass-tint);
+    -webkit-backdrop-filter: saturate(145%) blur(18px);
+    backdrop-filter: saturate(145%) blur(18px);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .beta .beta-header, .beta .beta-header:has(.beta-menu.open) {
+    background: var(--night-panel, #fafbfd);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
