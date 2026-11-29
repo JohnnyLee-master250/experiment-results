@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "captured_at": "2026-11-29T13:43:23.514747+00:00",
+  "captured_at": "2026-11-29T13:48:23.288157+00:00",
   "datasets": [
     "FA3",
     "GDN",
@@ -2194,7 +2194,7 @@
       "candidates_per_round": 3,
       "card_id": "B",
       "cost": {
-        "net_seconds": 1521.3954203843605,
+        "net_seconds": 4761.893308484694,
         "time_coverage": "unknown",
         "token_coverage": "unknown",
         "total_tokens": null
@@ -2480,23 +2480,29 @@
           "total_trials": 1
         },
         {
-          "accepted": false,
+          "accepted": true,
           "axes": null,
           "candidate": 2,
-          "correctness_passed": false,
-          "counted": false,
-          "evaluation_index": null,
+          "correct_trials": 1,
+          "correctness_passed": true,
+          "counted": true,
+          "evaluation_index": 12,
           "finished_at": null,
           "id": "r4-c2",
-          "outcome": "attribution_pending",
+          "latency_ms": 2.590549945831299,
+          "outcome": "passed",
+          "protocol": "cold_flush_queue_ahead_v1",
           "pytorch": null,
           "recorded_at": null,
+          "reference_ms": 455.22853088378906,
           "reused": false,
           "round": 4,
           "sequence": 2,
           "statistic": "p50",
-          "status": "attribution_pending",
-          "timing": null
+          "status": "passed",
+          "timing": null,
+          "timing_status": "summary_only",
+          "total_trials": 1
         }
       ],
       "external_source": true,
@@ -2509,16 +2515,16 @@
       "method_version": "CAKE",
       "model": "Sol 6.2",
       "model_id": "gpt-6.2-sol",
-      "net_seconds": 1521.3954203843605,
+      "net_seconds": 4761.893308484694,
       "phase": "running",
       "problem_id": "gdn-prefill-sm100",
       "queue_group": "hel19-upload-v1",
       "queue_position": null,
-      "reported_attempts": 3,
+      "reported_attempts": 4,
       "round_budget": 21,
-      "rounds_completed": 3,
+      "rounds_completed": 4,
       "source_coverage": {
-        "requested_device_attempts": 9,
+        "requested_device_attempts": 13,
         "retained_points": 12,
         "scope": "candidate_results",
         "with_samples": 0
@@ -2529,7 +2535,7 @@
       "time_coverage": "unknown",
       "token_coverage": "unknown",
       "total_tokens": null,
-      "valid_evaluations": 11,
+      "valid_evaluations": 12,
       "verification_id": null,
       "verified_at": null,
       "workspace_path": null
@@ -3768,6 +3774,56 @@
           "timing": null,
           "timing_status": "summary_only",
           "total_trials": 1
+        },
+        {
+          "accepted": true,
+          "axes": null,
+          "candidate": 1,
+          "correct_trials": 1,
+          "correctness_passed": true,
+          "counted": true,
+          "evaluation_index": 50,
+          "finished_at": null,
+          "id": "r17-c1",
+          "latency_ms": 26.021489143371582,
+          "outcome": "passed",
+          "protocol": "cold_flush_queue_ahead_v1",
+          "pytorch": null,
+          "recorded_at": null,
+          "reference_ms": 2449.55322265625,
+          "reused": false,
+          "round": 17,
+          "sequence": 1,
+          "statistic": "p50",
+          "status": "passed",
+          "timing": null,
+          "timing_status": "summary_only",
+          "total_trials": 1
+        },
+        {
+          "accepted": true,
+          "axes": null,
+          "candidate": 2,
+          "correct_trials": 1,
+          "correctness_passed": true,
+          "counted": true,
+          "evaluation_index": 51,
+          "finished_at": null,
+          "id": "r17-c2",
+          "latency_ms": 26.163740158081055,
+          "outcome": "passed",
+          "protocol": "cold_flush_queue_ahead_v1",
+          "pytorch": null,
+          "recorded_at": null,
+          "reference_ms": 2449.55322265625,
+          "reused": false,
+          "round": 17,
+          "sequence": 2,
+          "statistic": "p50",
+          "status": "passed",
+          "timing": null,
+          "timing_status": "summary_only",
+          "total_trials": 1
         }
       ],
       "external_source": true,
@@ -3789,7 +3845,7 @@
       "round_budget": 21,
       "rounds_completed": 16,
       "source_coverage": {
-        "retained_points": 49,
+        "retained_points": 51,
         "scope": "candidate_results",
         "with_samples": 0
       },
@@ -3799,7 +3855,7 @@
       "time_coverage": "missing",
       "token_coverage": "missing",
       "total_tokens": null,
-      "valid_evaluations": 49,
+      "valid_evaluations": 51,
       "verification_id": null,
       "verified_at": null,
       "workspace_path": null
@@ -80436,12 +80492,12 @@
       "workspace_path": null
     }
   ],
-  "updated_at": "2026-11-29T13:43:23.514747+00:00",
+  "updated_at": "2026-11-29T13:48:23.288157+00:00",
   "counts": {
     "tasks": 13,
     "running": 5,
     "complete": 0,
-    "evaluations": 616
+    "evaluations": 618
   },
   "slots": [
     {
