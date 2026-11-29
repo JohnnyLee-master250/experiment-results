@@ -3,7 +3,7 @@
   "suite": "sonny-mha-forward-rtx3090",
   "title": "FA forward",
   "workload": "FP16 | B16 S4096 H16 D128 | noncausal",
-  "updated_at": "2026-11-29T02:03:48.903061+00:00",
+  "updated_at": "2026-11-29T02:08:21.670215+00:00",
   "runs": [
     {
       "id": "bv26--B1--Sonny--gpt-astra",
@@ -12160,8 +12160,8 @@
       "method": "B2",
       "method_version": "B2",
       "status": "running",
-      "phase": "ready",
-      "native_stage": "ready",
+      "phase": "evaluating",
+      "native_stage": "evaluating",
       "native_attempts": 4,
       "reported_attempts": 4,
       "valid_rounds": 4,
@@ -12177,7 +12177,16 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": null,
+      "device_request": {
+        "card": "uYtpx",
+        "position": 1,
+        "ticket": 1286,
+        "status": "running",
+        "cell_id": "bv26--B2--Sonny--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1795917881.1945481,
+        "acquired_at": 1795918062.917331
+      },
       "source_id": "bv-20261126-local-001",
       "search": [
         {
@@ -12774,18 +12783,18 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 2565.5774867013097,
-        "net_duration_seconds": 2495.334316227585,
-        "probe_duration_seconds": 70.2431704737246,
-        "main_tokens": 8228658,
+        "duration_seconds": 2808.852101199329,
+        "net_duration_seconds": 2713.2900487817824,
+        "probe_duration_seconds": 95.56205241754651,
+        "main_tokens": 9068669,
         "reviewer_tokens": 457673,
-        "probe_tokens": 41297,
+        "probe_tokens": 55065,
         "main_native": {
-          "totalTokens": 8228658,
-          "inputTokens": 8211146,
-          "cachedInputTokens": 8106240,
-          "outputTokens": 17512,
-          "reasoningOutputTokens": 2474
+          "totalTokens": 9068669,
+          "inputTokens": 9049307,
+          "cachedInputTokens": 8940544,
+          "outputTokens": 19362,
+          "reasoningOutputTokens": 2846
         }
       },
       "search_best_round": 4,
@@ -49249,8 +49258,8 @@
         "method": "B2",
         "method_version": "B2",
         "status": "running",
-        "phase": "ready",
-        "native_stage": "ready",
+        "phase": "evaluating",
+        "native_stage": "evaluating",
         "native_attempts": 4,
         "reported_attempts": 4,
         "valid_rounds": 4,
@@ -49266,7 +49275,16 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": null,
+        "device_request": {
+          "card": "uYtpx",
+          "position": 1,
+          "ticket": 1286,
+          "status": "running",
+          "cell_id": "bv26--B2--Sonny--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1795917881.1945481,
+          "acquired_at": 1795918062.917331
+        },
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -62020,29 +62038,39 @@
         "card": "uYtpx",
         "environment_id": "2a8b976225f54aa7a6d48c694b832bbd",
         "run_id": "0f9e005246ef37a4",
-        "stage": "ready",
+        "stage": "evaluating",
         "started_at": "2026-11-29T01:20:54.100999+00:00",
         "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B2/workspaces/20261129T012054100999Z-gpt-medium-sonny-mha-forward-rtx3090-production-b16-s4096-h16-d128-fp16-noncausal",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx",
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B2",
-        "native_state": "ready",
+        "native_state": "evaluating",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 2565.5774867013097,
-          "net_duration_seconds": 2495.334316227585,
-          "probe_duration_seconds": 70.2431704737246,
-          "main_tokens": 8228658,
+          "duration_seconds": 2808.852101199329,
+          "net_duration_seconds": 2713.2900487817824,
+          "probe_duration_seconds": 95.56205241754651,
+          "main_tokens": 9068669,
           "reviewer_tokens": 457673,
-          "probe_tokens": 41297,
+          "probe_tokens": 55065,
           "main_native": {
-            "totalTokens": 8228658,
-            "inputTokens": 8211146,
-            "cachedInputTokens": 8106240,
-            "outputTokens": 17512,
-            "reasoningOutputTokens": 2474
+            "totalTokens": 9068669,
+            "inputTokens": 9049307,
+            "cachedInputTokens": 8940544,
+            "outputTokens": 19362,
+            "reasoningOutputTokens": 2846
           }
         },
-        "pytorch_p50_ms": 187.4606475830078
+        "pytorch_p50_ms": 187.4606475830078,
+        "device_request": {
+          "card": "uYtpx",
+          "position": 1,
+          "ticket": 1286,
+          "status": "running",
+          "cell_id": "bv26--B2--Sonny--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1795917881.1945481,
+          "acquired_at": 1795918062.917331
+        }
       },
       {
         "dataset": "Sonny",
