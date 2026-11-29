@@ -1,17 +1,97 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T12:43:23.134448+00:00",
-  "published_at": "2026-11-29T12:43:23.134448+00:00",
+  "updated_at": "2026-11-29T12:48:23.180873+00:00",
+  "published_at": "2026-11-29T12:48:23.180873+00:00",
   "refresh_seconds": 60,
   "counts": {
     "datasets": 10,
-    "runs_with_records": 89,
-    "saved_records": 4363,
-    "performance_samples": 340120
+    "runs_with_records": 90,
+    "saved_records": 4369,
+    "performance_samples": 340420
   },
   "update_cadence_minutes": 5,
   "next_update_estimated_at": null,
   "task_events": [
+    {
+      "id": "bv26--B3--Mega--gpt-sol:started:2026-11-29T12:47:47.471290+00:00",
+      "kind": "started",
+      "at": "2026-11-29T12:47:47.471290+00:00",
+      "time_basis": "recorded",
+      "reason": "",
+      "runs": [
+        {
+          "id": "bv26--B3--Mega--gpt-sol",
+          "dataset": "Mega",
+          "category": "bv",
+          "edition": "bv-20261126",
+          "model": "Sol 6.2",
+          "model_id": "gpt-6.2-sol",
+          "effort": "medium",
+          "method": "B3",
+          "method_version": "B3",
+          "status": "running",
+          "phase": "ready",
+          "native_stage": "ready",
+          "native_attempts": 0,
+          "reported_attempts": 0,
+          "valid_rounds": 0,
+          "budget": 51,
+          "card_id": "8MZlZ",
+          "environment_name": "DevEnvC_8MZlZ",
+          "queue_group": "bv-20261126-local-001",
+          "queue_position": 56,
+          "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3/workspaces/20261129T124747471290Z-gpt-medium-deepgemm-mega-mhc-sm100-m64-h4096-hc4-bf16",
+          "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3",
+          "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
+          "started_at": "2026-11-29T12:47:47.471290+00:00",
+          "finished_at": null,
+          "independently_complete": false,
+          "verified_at": null,
+          "device_request": null,
+          "source_id": "bv-20261126-local-001"
+        }
+      ]
+    },
+    {
+      "id": "bv26--B2--GDN--gpt-sol:completed:2026-11-29T12:46:57.903963+00:00",
+      "kind": "completed",
+      "at": "2026-11-29T12:46:57.903963+00:00",
+      "time_basis": "recorded",
+      "reason": "",
+      "runs": [
+        {
+          "id": "bv26--B2--GDN--gpt-sol",
+          "dataset": "GDN",
+          "category": "bv",
+          "edition": "bv-20261126",
+          "model": "Sol 6.2",
+          "model_id": "gpt-6.2-sol",
+          "effort": "medium",
+          "method": "B2",
+          "method_version": "B2",
+          "status": "complete",
+          "phase": "finished",
+          "native_stage": "finished",
+          "native_attempts": 51,
+          "reported_attempts": 48,
+          "valid_rounds": 48,
+          "budget": 51,
+          "card_id": "8MZlZ",
+          "environment_name": "DevEnvC_8MZlZ",
+          "queue_group": "bv-20261126-local-001",
+          "queue_position": 49,
+          "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B2/workspaces/20261129T080244524651Z-gpt-medium-gdn-prefill-sm100-single-s2048-qk16-v32-d128-fp16",
+          "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B2",
+          "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
+          "started_at": "2026-11-29T08:02:44.524651+00:00",
+          "finished_at": "2026-11-29T12:46:57.903963+00:00",
+          "independently_complete": true,
+          "verified_at": "2026-11-29T12:46:57.903963+00:00",
+          "device_request": null,
+          "source_id": "bv-20261126-local-001"
+        }
+      ]
+    },
     {
       "id": "bv26--B2--Mega--gpt-sol:started:2026-11-29T12:39:48.472714+00:00",
       "kind": "started",
@@ -32,7 +112,7 @@
           "status": "running",
           "phase": "queued",
           "native_stage": "ready",
-          "native_attempts": 0,
+          "native_attempts": 1,
           "reported_attempts": 0,
           "valid_rounds": 0,
           "budget": 51,
@@ -49,12 +129,12 @@
           "verified_at": null,
           "device_request": {
             "card": "uYtpx",
-            "position": 2,
-            "ticket": 1559,
+            "position": 3,
+            "ticket": 1562,
             "status": "queued",
             "cell_id": "bv26--B2--Mega--gpt-sol",
             "operation": "eval",
-            "queued_at": 1795956149.9534633,
+            "queued_at": 1795956349.2906759,
             "acquired_at": null
           },
           "source_id": "bv-20261126-local-001"
@@ -119,8 +199,8 @@
           "method": "B1",
           "method_version": "B1",
           "status": "running",
-          "phase": "queued",
-          "native_stage": "ready",
+          "phase": "evaluating",
+          "native_stage": "evaluating",
           "native_attempts": 1,
           "reported_attempts": 0,
           "valid_rounds": 0,
@@ -138,13 +218,13 @@
           "verified_at": null,
           "device_request": {
             "card": "uYtpx",
-            "position": 3,
+            "position": 1,
             "ticket": 1560,
-            "status": "queued",
+            "status": "running",
             "cell_id": "bv26--B1--Based--gpt-sol",
             "operation": "eval",
             "queued_at": 1795956173.1275175,
-            "acquired_at": null
+            "acquired_at": 1795956330.9823155
           },
           "source_id": "bv-20261126-local-001"
         }
@@ -210,9 +290,9 @@
           "status": "running",
           "phase": "evaluating",
           "native_stage": "evaluating",
-          "native_attempts": 5,
-          "reported_attempts": 4,
-          "valid_rounds": 4,
+          "native_attempts": 6,
+          "reported_attempts": 5,
+          "valid_rounds": 5,
           "budget": 51,
           "card_id": "RXVG3",
           "environment_name": "DevEnvC_RXVG3",
@@ -228,12 +308,12 @@
           "device_request": {
             "card": "RXVG3",
             "position": 1,
-            "ticket": 1236,
+            "ticket": 1239,
             "status": "running",
             "cell_id": "bv26--B3--Based--gpt-sol",
             "operation": "eval",
-            "queued_at": 1795955975.6420946,
-            "acquired_at": 1795956084.9644587
+            "queued_at": 1795956276.6951685,
+            "acquired_at": 1795956423.0175374
           },
           "source_id": "bv-20261126-local-001"
         }
@@ -297,11 +377,11 @@
           "method": "B2",
           "method_version": "B2",
           "status": "running",
-          "phase": "evaluating",
-          "native_stage": "evaluating",
-          "native_attempts": 30,
-          "reported_attempts": 27,
-          "valid_rounds": 27,
+          "phase": "queued",
+          "native_stage": "ready",
+          "native_attempts": 31,
+          "reported_attempts": 28,
+          "valid_rounds": 28,
           "budget": 51,
           "card_id": "uYtpx",
           "environment_name": "DevEnvC_uYtpx",
@@ -316,13 +396,13 @@
           "verified_at": null,
           "device_request": {
             "card": "uYtpx",
-            "position": 1,
-            "ticket": 1558,
-            "status": "running",
+            "position": 2,
+            "ticket": 1561,
+            "status": "queued",
             "cell_id": "bv26--B2--Based--gpt-sol",
             "operation": "eval",
-            "queued_at": 1795956123.3630986,
-            "acquired_at": 1795956129.4978895
+            "queued_at": 1795956315.6149259,
+            "acquired_at": null
           },
           "source_id": "bv-20261126-local-001"
         }
@@ -477,9 +557,9 @@
           "status": "running",
           "phase": "queued",
           "native_stage": "ready",
-          "native_attempts": 24,
-          "reported_attempts": 21,
-          "valid_rounds": 21,
+          "native_attempts": 25,
+          "reported_attempts": 22,
+          "valid_rounds": 22,
           "budget": 51,
           "card_id": "RXVG3",
           "environment_name": "DevEnvC_RXVG3",
@@ -495,11 +575,11 @@
           "device_request": {
             "card": "RXVG3",
             "position": 2,
-            "ticket": 1237,
+            "ticket": 1240,
             "status": "queued",
             "cell_id": "bv26--B1--GDN--gpt-sol",
             "operation": "eval",
-            "queued_at": 1795956090.8879714,
+            "queued_at": 1795956338.264311,
             "acquired_at": null
           },
           "source_id": "bv-20261126-local-001"
@@ -564,8 +644,8 @@
           "method": "B3",
           "method_version": "B3",
           "status": "running",
-          "phase": "queued",
-          "native_stage": "ready",
+          "phase": "evaluating",
+          "native_stage": "finishing",
           "native_attempts": 51,
           "reported_attempts": 49,
           "valid_rounds": 49,
@@ -583,13 +663,13 @@
           "verified_at": null,
           "device_request": {
             "card": "8MZlZ",
-            "position": 2,
+            "position": 1,
             "ticket": 424,
-            "status": "queued",
+            "status": "running",
             "cell_id": "bv26--B3--GDN--gpt-sol",
             "operation": "finish",
             "queued_at": 1795955858.025166,
-            "acquired_at": null
+            "acquired_at": 1795956418.192973
           },
           "source_id": "bv-20261126-local-001"
         }
@@ -632,7 +712,7 @@
           "verified_at": null,
           "device_request": {
             "card": "8MZlZ",
-            "position": 3,
+            "position": 2,
             "ticket": 425,
             "status": "queued",
             "cell_id": "bv26--B1--GQA--gpt-sol",
@@ -661,9 +741,9 @@
           "effort": "medium",
           "method": "B2",
           "method_version": "B2",
-          "status": "running",
-          "phase": "evaluating",
-          "native_stage": "finishing",
+          "status": "complete",
+          "phase": "finished",
+          "native_stage": "finished",
           "native_attempts": 51,
           "reported_attempts": 48,
           "valid_rounds": 48,
@@ -676,19 +756,10 @@
           "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B2",
           "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
           "started_at": "2026-11-29T08:02:44.524651+00:00",
-          "finished_at": null,
-          "independently_complete": false,
-          "verified_at": null,
-          "device_request": {
-            "card": "8MZlZ",
-            "position": 1,
-            "ticket": 423,
-            "status": "running",
-            "cell_id": "bv26--B2--GDN--gpt-sol",
-            "operation": "finish",
-            "queued_at": 1795955812.7542496,
-            "acquired_at": 1795955942.2271116
-          },
+          "finished_at": "2026-11-29T12:46:57.903963+00:00",
+          "independently_complete": true,
+          "verified_at": "2026-11-29T12:46:57.903963+00:00",
+          "device_request": null,
           "source_id": "bv-20261126-local-001"
         }
       ]
@@ -1120,11 +1191,11 @@
           "method": "CAKE",
           "budget": 21,
           "method_version": "CAKE",
-          "reported_attempts": 19,
+          "reported_attempts": 20,
           "current_apply": 0,
           "internal_round": 0,
           "round_budget": 21,
-          "rounds_completed": 19
+          "rounds_completed": 20
         }
       ],
       "reason": "",
@@ -1237,8 +1308,8 @@
           "method": "B1",
           "method_version": "B1",
           "status": "running",
-          "phase": "queued",
-          "native_stage": "pending_review",
+          "phase": "reviewing",
+          "native_stage": "reviewing",
           "native_attempts": 41,
           "reported_attempts": 40,
           "valid_rounds": 40,
@@ -1254,16 +1325,7 @@
           "finished_at": null,
           "independently_complete": false,
           "verified_at": null,
-          "device_request": {
-            "card": "RXVG3",
-            "position": 3,
-            "ticket": 1238,
-            "status": "queued",
-            "cell_id": "bv26--B1--Sonny--gpt-sol",
-            "operation": "msprof",
-            "queued_at": 1795956107.4765294,
-            "acquired_at": null
-          },
+          "device_request": null,
           "source_id": "bv-20261126-local-001"
         }
       ]
@@ -6807,11 +6869,11 @@
       "method": "CAKE",
       "budget": 21,
       "method_version": "CAKE",
-      "reported_attempts": 19,
+      "reported_attempts": 20,
       "current_apply": 0,
       "internal_round": 0,
       "round_budget": 21,
-      "rounds_completed": 19
+      "rounds_completed": 20
     },
     {
       "id": "bv26--B1--Mega--gpt-astra",
@@ -6967,7 +7029,7 @@
       "verified_at": null,
       "device_request": {
         "card": "8MZlZ",
-        "position": 3,
+        "position": 2,
         "ticket": 425,
         "status": "queued",
         "cell_id": "bv26--B1--GQA--gpt-sol",
@@ -7092,9 +7154,9 @@
       "status": "running",
       "phase": "queued",
       "native_stage": "ready",
-      "native_attempts": 24,
-      "reported_attempts": 21,
-      "valid_rounds": 21,
+      "native_attempts": 25,
+      "reported_attempts": 22,
+      "valid_rounds": 22,
       "budget": 51,
       "card_id": "RXVG3",
       "environment_name": "DevEnvC_RXVG3",
@@ -7110,11 +7172,11 @@
       "device_request": {
         "card": "RXVG3",
         "position": 2,
-        "ticket": 1237,
+        "ticket": 1240,
         "status": "queued",
         "cell_id": "bv26--B1--GDN--gpt-sol",
         "operation": "eval",
-        "queued_at": 1795956090.8879714,
+        "queued_at": 1795956338.264311,
         "acquired_at": null
       },
       "source_id": "bv-20261126-local-001"
@@ -7192,8 +7254,8 @@
       "method": "B1",
       "method_version": "B1",
       "status": "running",
-      "phase": "queued",
-      "native_stage": "pending_review",
+      "phase": "reviewing",
+      "native_stage": "reviewing",
       "native_attempts": 41,
       "reported_attempts": 40,
       "valid_rounds": 40,
@@ -7209,16 +7271,7 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": {
-        "card": "RXVG3",
-        "position": 3,
-        "ticket": 1238,
-        "status": "queued",
-        "cell_id": "bv26--B1--Sonny--gpt-sol",
-        "operation": "msprof",
-        "queued_at": 1795956107.4765294,
-        "acquired_at": null
-      },
+      "device_request": null,
       "source_id": "bv-20261126-local-001"
     },
     {
@@ -7263,8 +7316,8 @@
       "method": "B1",
       "method_version": "B1",
       "status": "running",
-      "phase": "queued",
-      "native_stage": "ready",
+      "phase": "evaluating",
+      "native_stage": "evaluating",
       "native_attempts": 1,
       "reported_attempts": 0,
       "valid_rounds": 0,
@@ -7282,13 +7335,13 @@
       "verified_at": null,
       "device_request": {
         "card": "uYtpx",
-        "position": 3,
+        "position": 1,
         "ticket": 1560,
-        "status": "queued",
+        "status": "running",
         "cell_id": "bv26--B1--Based--gpt-sol",
         "operation": "eval",
         "queued_at": 1795956173.1275175,
-        "acquired_at": null
+        "acquired_at": 1795956330.9823155
       },
       "source_id": "bv-20261126-local-001"
     },
@@ -7336,7 +7389,7 @@
       "status": "running",
       "phase": "queued",
       "native_stage": "ready",
-      "native_attempts": 0,
+      "native_attempts": 1,
       "reported_attempts": 0,
       "valid_rounds": 0,
       "budget": 51,
@@ -7353,12 +7406,12 @@
       "verified_at": null,
       "device_request": {
         "card": "uYtpx",
-        "position": 2,
-        "ticket": 1559,
+        "position": 3,
+        "ticket": 1562,
         "status": "queued",
         "cell_id": "bv26--B2--Mega--gpt-sol",
         "operation": "eval",
-        "queued_at": 1795956149.9534633,
+        "queued_at": 1795956349.2906759,
         "acquired_at": null
       },
       "source_id": "bv-20261126-local-001"
@@ -7590,9 +7643,9 @@
       "effort": "medium",
       "method": "B2",
       "method_version": "B2",
-      "status": "running",
-      "phase": "evaluating",
-      "native_stage": "finishing",
+      "status": "complete",
+      "phase": "finished",
+      "native_stage": "finished",
       "native_attempts": 51,
       "reported_attempts": 48,
       "valid_rounds": 48,
@@ -7605,19 +7658,10 @@
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B2",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
       "started_at": "2026-11-29T08:02:44.524651+00:00",
-      "finished_at": null,
-      "independently_complete": false,
-      "verified_at": null,
-      "device_request": {
-        "card": "8MZlZ",
-        "position": 1,
-        "ticket": 423,
-        "status": "running",
-        "cell_id": "bv26--B2--GDN--gpt-sol",
-        "operation": "finish",
-        "queued_at": 1795955812.7542496,
-        "acquired_at": 1795955942.2271116
-      },
+      "finished_at": "2026-11-29T12:46:57.903963+00:00",
+      "independently_complete": true,
+      "verified_at": "2026-11-29T12:46:57.903963+00:00",
+      "device_request": null,
       "source_id": "bv-20261126-local-001"
     },
     {
@@ -7786,11 +7830,11 @@
       "method": "B2",
       "method_version": "B2",
       "status": "running",
-      "phase": "evaluating",
-      "native_stage": "evaluating",
-      "native_attempts": 30,
-      "reported_attempts": 27,
-      "valid_rounds": 27,
+      "phase": "queued",
+      "native_stage": "ready",
+      "native_attempts": 31,
+      "reported_attempts": 28,
+      "valid_rounds": 28,
       "budget": 51,
       "card_id": "uYtpx",
       "environment_name": "DevEnvC_uYtpx",
@@ -7805,13 +7849,13 @@
       "verified_at": null,
       "device_request": {
         "card": "uYtpx",
-        "position": 1,
-        "ticket": 1558,
-        "status": "running",
+        "position": 2,
+        "ticket": 1561,
+        "status": "queued",
         "cell_id": "bv26--B2--Based--gpt-sol",
         "operation": "eval",
-        "queued_at": 1795956123.3630986,
-        "acquired_at": 1795956129.4978895
+        "queued_at": 1795956315.6149259,
+        "acquired_at": null
       },
       "source_id": "bv-20261126-local-001"
     },
@@ -7843,6 +7887,37 @@
       "finished_at": "2026-11-28T13:47:54.317582+00:00",
       "independently_complete": true,
       "verified_at": "2026-11-28T13:47:54.317582+00:00",
+      "device_request": null,
+      "source_id": "bv-20261126-local-001"
+    },
+    {
+      "id": "bv26--B3--Mega--gpt-sol",
+      "dataset": "Mega",
+      "category": "bv",
+      "edition": "bv-20261126",
+      "model": "Sol 6.2",
+      "model_id": "gpt-6.2-sol",
+      "effort": "medium",
+      "method": "B3",
+      "method_version": "B3",
+      "status": "running",
+      "phase": "ready",
+      "native_stage": "ready",
+      "native_attempts": 0,
+      "reported_attempts": 0,
+      "valid_rounds": 0,
+      "budget": 51,
+      "card_id": "8MZlZ",
+      "environment_name": "DevEnvC_8MZlZ",
+      "queue_group": "bv-20261126-local-001",
+      "queue_position": 56,
+      "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3/workspaces/20261129T124747471290Z-gpt-medium-deepgemm-mega-mhc-sm100-m64-h4096-hc4-bf16",
+      "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3",
+      "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
+      "started_at": "2026-11-29T12:47:47.471290+00:00",
+      "finished_at": null,
+      "independently_complete": false,
+      "verified_at": null,
       "device_request": null,
       "source_id": "bv-20261126-local-001"
     },
@@ -8083,8 +8158,8 @@
       "method": "B3",
       "method_version": "B3",
       "status": "running",
-      "phase": "queued",
-      "native_stage": "ready",
+      "phase": "evaluating",
+      "native_stage": "finishing",
       "native_attempts": 51,
       "reported_attempts": 49,
       "valid_rounds": 49,
@@ -8102,13 +8177,13 @@
       "verified_at": null,
       "device_request": {
         "card": "8MZlZ",
-        "position": 2,
+        "position": 1,
         "ticket": 424,
-        "status": "queued",
+        "status": "running",
         "cell_id": "bv26--B3--GDN--gpt-sol",
         "operation": "finish",
         "queued_at": 1795955858.025166,
-        "acquired_at": null
+        "acquired_at": 1795956418.192973
       },
       "source_id": "bv-20261126-local-001"
     },
@@ -8280,9 +8355,9 @@
       "status": "running",
       "phase": "evaluating",
       "native_stage": "evaluating",
-      "native_attempts": 5,
-      "reported_attempts": 4,
-      "valid_rounds": 4,
+      "native_attempts": 6,
+      "reported_attempts": 5,
+      "valid_rounds": 5,
       "budget": 51,
       "card_id": "RXVG3",
       "environment_name": "DevEnvC_RXVG3",
@@ -8298,12 +8373,12 @@
       "device_request": {
         "card": "RXVG3",
         "position": 1,
-        "ticket": 1236,
+        "ticket": 1239,
         "status": "running",
         "cell_id": "bv26--B3--Based--gpt-sol",
         "operation": "eval",
-        "queued_at": 1795955975.6420946,
-        "acquired_at": 1795956084.9644587
+        "queued_at": 1795956276.6951685,
+        "acquired_at": 1795956423.0175374
       },
       "source_id": "bv-20261126-local-001"
     },
@@ -9386,49 +9461,49 @@
       "title": "FA forward",
       "suite": "sonny-mha-forward-rtx3090",
       "url": "sonny.json",
-      "updated_at": "2026-11-29T12:43:23.134448+00:00"
+      "updated_at": "2026-11-29T12:48:23.180873+00:00"
     },
     {
       "id": "GQA",
       "title": "GQA decode",
       "suite": "flashinfer-gqa-decode-a100",
       "url": "gqa.json",
-      "updated_at": "2026-11-29T12:43:23.134448+00:00"
+      "updated_at": "2026-11-29T12:48:23.180873+00:00"
     },
     {
       "id": "FA3",
       "title": "FA3 backward",
       "suite": "fa3-backward-sm90",
       "url": "fa3.json",
-      "updated_at": "2026-11-29T12:43:23.134448+00:00"
+      "updated_at": "2026-11-29T12:48:23.180873+00:00"
     },
     {
       "id": "GDN",
       "title": "GDN prefill",
       "suite": "gdn-prefill-sm100",
       "url": "gdn.json",
-      "updated_at": "2026-11-29T12:43:23.134448+00:00"
+      "updated_at": "2026-11-29T12:48:23.180873+00:00"
     },
     {
       "id": "Based",
       "title": "Based",
       "suite": "thunderkittens-based-h100",
       "url": "based.json",
-      "updated_at": "2026-11-29T12:43:23.134448+00:00"
+      "updated_at": "2026-11-29T12:48:23.180873+00:00"
     },
     {
       "id": "Mega",
       "title": "Mega mHC",
       "suite": "deepgemm-mega-mhc-sm100",
       "url": "mega.json",
-      "updated_at": "2026-11-29T12:43:23.134448+00:00"
+      "updated_at": "2026-11-29T12:48:23.180873+00:00"
     },
     {
       "id": "MQA",
       "title": "MQA",
       "suite": "deepgemm-mqa-h800",
       "url": "mqa.json",
-      "updated_at": "2026-11-29T12:43:23.134448+00:00"
+      "updated_at": "2026-11-29T12:48:23.180873+00:00"
     },
     {
       "id": "FlashMLA",
@@ -9438,21 +9513,21 @@
       "categories": [
         "kl"
       ],
-      "updated_at": "2026-11-29T12:43:23.134448+00:00"
+      "updated_at": "2026-11-29T12:48:23.180873+00:00"
     },
     {
       "id": "HSTU",
       "title": "HSTU",
       "suite": "hstu-silu-forward-sm90",
       "url": "hstu.json",
-      "updated_at": "2026-11-29T12:43:23.134448+00:00"
+      "updated_at": "2026-11-29T12:48:23.180873+00:00"
     },
     {
       "id": "FlashKDA",
       "title": "FlashKDA",
       "suite": "flashkda-forward-sm90",
       "url": "flashkda.json",
-      "updated_at": "2026-11-29T12:43:23.134448+00:00"
+      "updated_at": "2026-11-29T12:48:23.180873+00:00"
     }
   ],
   "running_runs": [
@@ -9486,7 +9561,7 @@
       "verified_at": null,
       "device_request": {
         "card": "8MZlZ",
-        "position": 3,
+        "position": 2,
         "ticket": 425,
         "status": "queued",
         "cell_id": "bv26--B1--GQA--gpt-sol",
@@ -9549,9 +9624,9 @@
       "status": "running",
       "phase": "queued",
       "native_stage": "ready",
-      "native_attempts": 24,
-      "reported_attempts": 21,
-      "valid_rounds": 21,
+      "native_attempts": 25,
+      "reported_attempts": 22,
+      "valid_rounds": 22,
       "budget": 51,
       "card_id": "RXVG3",
       "environment_name": "DevEnvC_RXVG3",
@@ -9567,11 +9642,11 @@
       "device_request": {
         "card": "RXVG3",
         "position": 2,
-        "ticket": 1237,
+        "ticket": 1240,
         "status": "queued",
         "cell_id": "bv26--B1--GDN--gpt-sol",
         "operation": "eval",
-        "queued_at": 1795956090.8879714,
+        "queued_at": 1795956338.264311,
         "acquired_at": null
       },
       "source_id": "bv-20261126-local-001"
@@ -9587,8 +9662,8 @@
       "method": "B1",
       "method_version": "B1",
       "status": "running",
-      "phase": "queued",
-      "native_stage": "pending_review",
+      "phase": "reviewing",
+      "native_stage": "reviewing",
       "native_attempts": 41,
       "reported_attempts": 40,
       "valid_rounds": 40,
@@ -9604,16 +9679,7 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": {
-        "card": "RXVG3",
-        "position": 3,
-        "ticket": 1238,
-        "status": "queued",
-        "cell_id": "bv26--B1--Sonny--gpt-sol",
-        "operation": "msprof",
-        "queued_at": 1795956107.4765294,
-        "acquired_at": null
-      },
+      "device_request": null,
       "source_id": "bv-20261126-local-001"
     },
     {
@@ -9627,8 +9693,8 @@
       "method": "B1",
       "method_version": "B1",
       "status": "running",
-      "phase": "queued",
-      "native_stage": "ready",
+      "phase": "evaluating",
+      "native_stage": "evaluating",
       "native_attempts": 1,
       "reported_attempts": 0,
       "valid_rounds": 0,
@@ -9646,13 +9712,13 @@
       "verified_at": null,
       "device_request": {
         "card": "uYtpx",
-        "position": 3,
+        "position": 1,
         "ticket": 1560,
-        "status": "queued",
+        "status": "running",
         "cell_id": "bv26--B1--Based--gpt-sol",
         "operation": "eval",
         "queued_at": 1795956173.1275175,
-        "acquired_at": null
+        "acquired_at": 1795956330.9823155
       },
       "source_id": "bv-20261126-local-001"
     },
@@ -9669,7 +9735,7 @@
       "status": "running",
       "phase": "queued",
       "native_stage": "ready",
-      "native_attempts": 0,
+      "native_attempts": 1,
       "reported_attempts": 0,
       "valid_rounds": 0,
       "budget": 51,
@@ -9686,53 +9752,13 @@
       "verified_at": null,
       "device_request": {
         "card": "uYtpx",
-        "position": 2,
-        "ticket": 1559,
+        "position": 3,
+        "ticket": 1562,
         "status": "queued",
         "cell_id": "bv26--B2--Mega--gpt-sol",
         "operation": "eval",
-        "queued_at": 1795956149.9534633,
+        "queued_at": 1795956349.2906759,
         "acquired_at": null
-      },
-      "source_id": "bv-20261126-local-001"
-    },
-    {
-      "id": "bv26--B2--GDN--gpt-sol",
-      "dataset": "GDN",
-      "category": "bv",
-      "edition": "bv-20261126",
-      "model": "Sol 6.2",
-      "model_id": "gpt-6.2-sol",
-      "effort": "medium",
-      "method": "B2",
-      "method_version": "B2",
-      "status": "running",
-      "phase": "evaluating",
-      "native_stage": "finishing",
-      "native_attempts": 51,
-      "reported_attempts": 48,
-      "valid_rounds": 48,
-      "budget": 51,
-      "card_id": "8MZlZ",
-      "environment_name": "DevEnvC_8MZlZ",
-      "queue_group": "bv-20261126-local-001",
-      "queue_position": 49,
-      "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B2/workspaces/20261129T080244524651Z-gpt-medium-gdn-prefill-sm100-single-s2048-qk16-v32-d128-fp16",
-      "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B2",
-      "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
-      "started_at": "2026-11-29T08:02:44.524651+00:00",
-      "finished_at": null,
-      "independently_complete": false,
-      "verified_at": null,
-      "device_request": {
-        "card": "8MZlZ",
-        "position": 1,
-        "ticket": 423,
-        "status": "running",
-        "cell_id": "bv26--B2--GDN--gpt-sol",
-        "operation": "finish",
-        "queued_at": 1795955812.7542496,
-        "acquired_at": 1795955942.2271116
       },
       "source_id": "bv-20261126-local-001"
     },
@@ -9747,11 +9773,11 @@
       "method": "B2",
       "method_version": "B2",
       "status": "running",
-      "phase": "evaluating",
-      "native_stage": "evaluating",
-      "native_attempts": 30,
-      "reported_attempts": 27,
-      "valid_rounds": 27,
+      "phase": "queued",
+      "native_stage": "ready",
+      "native_attempts": 31,
+      "reported_attempts": 28,
+      "valid_rounds": 28,
       "budget": 51,
       "card_id": "uYtpx",
       "environment_name": "DevEnvC_uYtpx",
@@ -9766,14 +9792,45 @@
       "verified_at": null,
       "device_request": {
         "card": "uYtpx",
-        "position": 1,
-        "ticket": 1558,
-        "status": "running",
+        "position": 2,
+        "ticket": 1561,
+        "status": "queued",
         "cell_id": "bv26--B2--Based--gpt-sol",
         "operation": "eval",
-        "queued_at": 1795956123.3630986,
-        "acquired_at": 1795956129.4978895
+        "queued_at": 1795956315.6149259,
+        "acquired_at": null
       },
+      "source_id": "bv-20261126-local-001"
+    },
+    {
+      "id": "bv26--B3--Mega--gpt-sol",
+      "dataset": "Mega",
+      "category": "bv",
+      "edition": "bv-20261126",
+      "model": "Sol 6.2",
+      "model_id": "gpt-6.2-sol",
+      "effort": "medium",
+      "method": "B3",
+      "method_version": "B3",
+      "status": "running",
+      "phase": "ready",
+      "native_stage": "ready",
+      "native_attempts": 0,
+      "reported_attempts": 0,
+      "valid_rounds": 0,
+      "budget": 51,
+      "card_id": "8MZlZ",
+      "environment_name": "DevEnvC_8MZlZ",
+      "queue_group": "bv-20261126-local-001",
+      "queue_position": 56,
+      "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3/workspaces/20261129T124747471290Z-gpt-medium-deepgemm-mega-mhc-sm100-m64-h4096-hc4-bf16",
+      "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3",
+      "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
+      "started_at": "2026-11-29T12:47:47.471290+00:00",
+      "finished_at": null,
+      "independently_complete": false,
+      "verified_at": null,
+      "device_request": null,
       "source_id": "bv-20261126-local-001"
     },
     {
@@ -9827,8 +9884,8 @@
       "method": "B3",
       "method_version": "B3",
       "status": "running",
-      "phase": "queued",
-      "native_stage": "ready",
+      "phase": "evaluating",
+      "native_stage": "finishing",
       "native_attempts": 51,
       "reported_attempts": 49,
       "valid_rounds": 49,
@@ -9846,13 +9903,13 @@
       "verified_at": null,
       "device_request": {
         "card": "8MZlZ",
-        "position": 2,
+        "position": 1,
         "ticket": 424,
-        "status": "queued",
+        "status": "running",
         "cell_id": "bv26--B3--GDN--gpt-sol",
         "operation": "finish",
         "queued_at": 1795955858.025166,
-        "acquired_at": null
+        "acquired_at": 1795956418.192973
       },
       "source_id": "bv-20261126-local-001"
     },
@@ -9869,9 +9926,9 @@
       "status": "running",
       "phase": "evaluating",
       "native_stage": "evaluating",
-      "native_attempts": 5,
-      "reported_attempts": 4,
-      "valid_rounds": 4,
+      "native_attempts": 6,
+      "reported_attempts": 5,
+      "valid_rounds": 5,
       "budget": 51,
       "card_id": "RXVG3",
       "environment_name": "DevEnvC_RXVG3",
@@ -9887,12 +9944,12 @@
       "device_request": {
         "card": "RXVG3",
         "position": 1,
-        "ticket": 1236,
+        "ticket": 1239,
         "status": "running",
         "cell_id": "bv26--B3--Based--gpt-sol",
         "operation": "eval",
-        "queued_at": 1795955975.6420946,
-        "acquired_at": 1795956084.9644587
+        "queued_at": 1795956276.6951685,
+        "acquired_at": 1795956423.0175374
       },
       "source_id": "bv-20261126-local-001"
     },
@@ -10163,7 +10220,7 @@
         "verified_at": null,
         "device_request": {
           "card": "8MZlZ",
-          "position": 3,
+          "position": 2,
           "ticket": 425,
           "status": "queued",
           "cell_id": "bv26--B1--GQA--gpt-sol",
@@ -10288,9 +10345,9 @@
         "status": "running",
         "phase": "queued",
         "native_stage": "ready",
-        "native_attempts": 24,
-        "reported_attempts": 21,
-        "valid_rounds": 21,
+        "native_attempts": 25,
+        "reported_attempts": 22,
+        "valid_rounds": 22,
         "budget": 51,
         "card_id": "RXVG3",
         "environment_name": "DevEnvC_RXVG3",
@@ -10306,11 +10363,11 @@
         "device_request": {
           "card": "RXVG3",
           "position": 2,
-          "ticket": 1237,
+          "ticket": 1240,
           "status": "queued",
           "cell_id": "bv26--B1--GDN--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795956090.8879714,
+          "queued_at": 1795956338.264311,
           "acquired_at": null
         },
         "source_id": "bv-20261126-local-001"
@@ -10388,8 +10445,8 @@
         "method": "B1",
         "method_version": "B1",
         "status": "running",
-        "phase": "queued",
-        "native_stage": "pending_review",
+        "phase": "reviewing",
+        "native_stage": "reviewing",
         "native_attempts": 41,
         "reported_attempts": 40,
         "valid_rounds": 40,
@@ -10405,16 +10462,7 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": {
-          "card": "RXVG3",
-          "position": 3,
-          "ticket": 1238,
-          "status": "queued",
-          "cell_id": "bv26--B1--Sonny--gpt-sol",
-          "operation": "msprof",
-          "queued_at": 1795956107.4765294,
-          "acquired_at": null
-        },
+        "device_request": null,
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -10459,8 +10507,8 @@
         "method": "B1",
         "method_version": "B1",
         "status": "running",
-        "phase": "queued",
-        "native_stage": "ready",
+        "phase": "evaluating",
+        "native_stage": "evaluating",
         "native_attempts": 1,
         "reported_attempts": 0,
         "valid_rounds": 0,
@@ -10478,13 +10526,13 @@
         "verified_at": null,
         "device_request": {
           "card": "uYtpx",
-          "position": 3,
+          "position": 1,
           "ticket": 1560,
-          "status": "queued",
+          "status": "running",
           "cell_id": "bv26--B1--Based--gpt-sol",
           "operation": "eval",
           "queued_at": 1795956173.1275175,
-          "acquired_at": null
+          "acquired_at": 1795956330.9823155
         },
         "source_id": "bv-20261126-local-001"
       },
@@ -10532,7 +10580,7 @@
         "status": "running",
         "phase": "queued",
         "native_stage": "ready",
-        "native_attempts": 0,
+        "native_attempts": 1,
         "reported_attempts": 0,
         "valid_rounds": 0,
         "budget": 51,
@@ -10549,12 +10597,12 @@
         "verified_at": null,
         "device_request": {
           "card": "uYtpx",
-          "position": 2,
-          "ticket": 1559,
+          "position": 3,
+          "ticket": 1562,
           "status": "queued",
           "cell_id": "bv26--B2--Mega--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795956149.9534633,
+          "queued_at": 1795956349.2906759,
           "acquired_at": null
         },
         "source_id": "bv-20261126-local-001"
@@ -10786,9 +10834,9 @@
         "effort": "medium",
         "method": "B2",
         "method_version": "B2",
-        "status": "running",
-        "phase": "evaluating",
-        "native_stage": "finishing",
+        "status": "complete",
+        "phase": "finished",
+        "native_stage": "finished",
         "native_attempts": 51,
         "reported_attempts": 48,
         "valid_rounds": 48,
@@ -10801,19 +10849,10 @@
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B2",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
         "started_at": "2026-11-29T08:02:44.524651+00:00",
-        "finished_at": null,
-        "independently_complete": false,
-        "verified_at": null,
-        "device_request": {
-          "card": "8MZlZ",
-          "position": 1,
-          "ticket": 423,
-          "status": "running",
-          "cell_id": "bv26--B2--GDN--gpt-sol",
-          "operation": "finish",
-          "queued_at": 1795955812.7542496,
-          "acquired_at": 1795955942.2271116
-        },
+        "finished_at": "2026-11-29T12:46:57.903963+00:00",
+        "independently_complete": true,
+        "verified_at": "2026-11-29T12:46:57.903963+00:00",
+        "device_request": null,
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -10982,11 +11021,11 @@
         "method": "B2",
         "method_version": "B2",
         "status": "running",
-        "phase": "evaluating",
-        "native_stage": "evaluating",
-        "native_attempts": 30,
-        "reported_attempts": 27,
-        "valid_rounds": 27,
+        "phase": "queued",
+        "native_stage": "ready",
+        "native_attempts": 31,
+        "reported_attempts": 28,
+        "valid_rounds": 28,
         "budget": 51,
         "card_id": "uYtpx",
         "environment_name": "DevEnvC_uYtpx",
@@ -11001,13 +11040,13 @@
         "verified_at": null,
         "device_request": {
           "card": "uYtpx",
-          "position": 1,
-          "ticket": 1558,
-          "status": "running",
+          "position": 2,
+          "ticket": 1561,
+          "status": "queued",
           "cell_id": "bv26--B2--Based--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795956123.3630986,
-          "acquired_at": 1795956129.4978895
+          "queued_at": 1795956315.6149259,
+          "acquired_at": null
         },
         "source_id": "bv-20261126-local-001"
       },
@@ -11039,6 +11078,37 @@
         "finished_at": "2026-11-28T13:47:54.317582+00:00",
         "independently_complete": true,
         "verified_at": "2026-11-28T13:47:54.317582+00:00",
+        "device_request": null,
+        "source_id": "bv-20261126-local-001"
+      },
+      {
+        "id": "bv26--B3--Mega--gpt-sol",
+        "dataset": "Mega",
+        "category": "bv",
+        "edition": "bv-20261126",
+        "model": "Sol 6.2",
+        "model_id": "gpt-6.2-sol",
+        "effort": "medium",
+        "method": "B3",
+        "method_version": "B3",
+        "status": "running",
+        "phase": "ready",
+        "native_stage": "ready",
+        "native_attempts": 0,
+        "reported_attempts": 0,
+        "valid_rounds": 0,
+        "budget": 51,
+        "card_id": "8MZlZ",
+        "environment_name": "DevEnvC_8MZlZ",
+        "queue_group": "bv-20261126-local-001",
+        "queue_position": 56,
+        "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3/workspaces/20261129T124747471290Z-gpt-medium-deepgemm-mega-mhc-sm100-m64-h4096-hc4-bf16",
+        "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3",
+        "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
+        "started_at": "2026-11-29T12:47:47.471290+00:00",
+        "finished_at": null,
+        "independently_complete": false,
+        "verified_at": null,
         "device_request": null,
         "source_id": "bv-20261126-local-001"
       },
@@ -11279,8 +11349,8 @@
         "method": "B3",
         "method_version": "B3",
         "status": "running",
-        "phase": "queued",
-        "native_stage": "ready",
+        "phase": "evaluating",
+        "native_stage": "finishing",
         "native_attempts": 51,
         "reported_attempts": 49,
         "valid_rounds": 49,
@@ -11298,13 +11368,13 @@
         "verified_at": null,
         "device_request": {
           "card": "8MZlZ",
-          "position": 2,
+          "position": 1,
           "ticket": 424,
-          "status": "queued",
+          "status": "running",
           "cell_id": "bv26--B3--GDN--gpt-sol",
           "operation": "finish",
           "queued_at": 1795955858.025166,
-          "acquired_at": null
+          "acquired_at": 1795956418.192973
         },
         "source_id": "bv-20261126-local-001"
       },
@@ -11476,9 +11546,9 @@
         "status": "running",
         "phase": "evaluating",
         "native_stage": "evaluating",
-        "native_attempts": 5,
-        "reported_attempts": 4,
-        "valid_rounds": 4,
+        "native_attempts": 6,
+        "reported_attempts": 5,
+        "valid_rounds": 5,
         "budget": 51,
         "card_id": "RXVG3",
         "environment_name": "DevEnvC_RXVG3",
@@ -11494,12 +11564,12 @@
         "device_request": {
           "card": "RXVG3",
           "position": 1,
-          "ticket": 1236,
+          "ticket": 1239,
           "status": "running",
           "cell_id": "bv26--B3--Based--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795955975.6420946,
-          "acquired_at": 1795956084.9644587
+          "queued_at": 1795956276.6951685,
+          "acquired_at": 1795956423.0175374
         },
         "source_id": "bv-20261126-local-001"
       },
@@ -12578,37 +12648,6 @@
     ],
     "queue": [
       {
-        "id": "bv26--B3--Mega--gpt-sol",
-        "dataset": "Mega",
-        "category": "bv",
-        "edition": "bv-20261126",
-        "model": "Sol 6.2",
-        "model_id": "gpt-6.2-sol",
-        "effort": "medium",
-        "method": "B3",
-        "method_version": "B3",
-        "status": "waiting",
-        "phase": "waiting",
-        "native_stage": null,
-        "native_attempts": 0,
-        "reported_attempts": 0,
-        "valid_rounds": 0,
-        "budget": 51,
-        "card_id": null,
-        "environment_name": null,
-        "queue_group": "bv-20261126-local-001",
-        "queue_position": 56,
-        "workspace_path": null,
-        "method_path": null,
-        "worktree_path": null,
-        "started_at": null,
-        "finished_at": null,
-        "independently_complete": false,
-        "verified_at": null,
-        "device_request": null,
-        "source_id": "bv-20261126-local-001"
-      },
-      {
         "id": "bv26--B1--Mega--gpt-sol",
         "dataset": "Mega",
         "category": "bv",
@@ -13554,37 +13593,6 @@
       "environment_name": "共享队列",
       "runs": [
         {
-          "id": "bv26--B3--Mega--gpt-sol",
-          "dataset": "Mega",
-          "category": "bv",
-          "edition": "bv-20261126",
-          "model": "Sol 6.2",
-          "model_id": "gpt-6.2-sol",
-          "effort": "medium",
-          "method": "B3",
-          "method_version": "B3",
-          "status": "waiting",
-          "phase": "waiting",
-          "native_stage": null,
-          "native_attempts": 0,
-          "reported_attempts": 0,
-          "valid_rounds": 0,
-          "budget": 51,
-          "card_id": null,
-          "environment_name": null,
-          "queue_group": "bv-20261126-local-001",
-          "queue_position": 56,
-          "workspace_path": null,
-          "method_path": null,
-          "worktree_path": null,
-          "started_at": null,
-          "finished_at": null,
-          "independently_complete": false,
-          "verified_at": null,
-          "device_request": null,
-          "source_id": "bv-20261126-local-001"
-        },
-        {
           "id": "bv26--B1--Mega--gpt-sol",
           "dataset": "Mega",
           "category": "bv",
@@ -14518,37 +14526,6 @@
     }
   ],
   "waiting_runs": [
-    {
-      "id": "bv26--B3--Mega--gpt-sol",
-      "dataset": "Mega",
-      "category": "bv",
-      "edition": "bv-20261126",
-      "model": "Sol 6.2",
-      "model_id": "gpt-6.2-sol",
-      "effort": "medium",
-      "method": "B3",
-      "method_version": "B3",
-      "status": "waiting",
-      "phase": "waiting",
-      "native_stage": null,
-      "native_attempts": 0,
-      "reported_attempts": 0,
-      "valid_rounds": 0,
-      "budget": 51,
-      "card_id": null,
-      "environment_name": null,
-      "queue_group": "bv-20261126-local-001",
-      "queue_position": 56,
-      "workspace_path": null,
-      "method_path": null,
-      "worktree_path": null,
-      "started_at": null,
-      "finished_at": null,
-      "independently_complete": false,
-      "verified_at": null,
-      "device_request": null,
-      "source_id": "bv-20261126-local-001"
-    },
     {
       "id": "bv26--B1--Mega--gpt-sol",
       "dataset": "Mega",
@@ -17035,7 +17012,7 @@
   "frontend_version": "current-layout-20261127",
   "workspaces": {
     "schema_version": 1,
-    "updated_at": "2026-11-29T12:43:23.134448+00:00",
+    "updated_at": "2026-11-29T12:48:23.180873+00:00",
     "rows": [
       {
         "id": "upload-hel19-b1b64104145b4950d85fbd57",
@@ -17356,7 +17333,7 @@
         "verified_at": null,
         "device_request": {
           "card": "8MZlZ",
-          "position": 3,
+          "position": 2,
           "ticket": 425,
           "status": "queued",
           "cell_id": "bv26--B1--GQA--gpt-sol",
@@ -17481,9 +17458,9 @@
         "status": "running",
         "phase": "queued",
         "native_stage": "ready",
-        "native_attempts": 24,
-        "reported_attempts": 21,
-        "valid_rounds": 21,
+        "native_attempts": 25,
+        "reported_attempts": 22,
+        "valid_rounds": 22,
         "budget": 51,
         "card_id": "RXVG3",
         "environment_name": "DevEnvC_RXVG3",
@@ -17499,11 +17476,11 @@
         "device_request": {
           "card": "RXVG3",
           "position": 2,
-          "ticket": 1237,
+          "ticket": 1240,
           "status": "queued",
           "cell_id": "bv26--B1--GDN--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795956090.8879714,
+          "queued_at": 1795956338.264311,
           "acquired_at": null
         },
         "source_id": "bv-20261126-local-001"
@@ -17581,8 +17558,8 @@
         "method": "B1",
         "method_version": "B1",
         "status": "running",
-        "phase": "queued",
-        "native_stage": "pending_review",
+        "phase": "reviewing",
+        "native_stage": "reviewing",
         "native_attempts": 41,
         "reported_attempts": 40,
         "valid_rounds": 40,
@@ -17598,16 +17575,7 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": {
-          "card": "RXVG3",
-          "position": 3,
-          "ticket": 1238,
-          "status": "queued",
-          "cell_id": "bv26--B1--Sonny--gpt-sol",
-          "operation": "msprof",
-          "queued_at": 1795956107.4765294,
-          "acquired_at": null
-        },
+        "device_request": null,
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -17652,8 +17620,8 @@
         "method": "B1",
         "method_version": "B1",
         "status": "running",
-        "phase": "queued",
-        "native_stage": "ready",
+        "phase": "evaluating",
+        "native_stage": "evaluating",
         "native_attempts": 1,
         "reported_attempts": 0,
         "valid_rounds": 0,
@@ -17671,13 +17639,13 @@
         "verified_at": null,
         "device_request": {
           "card": "uYtpx",
-          "position": 3,
+          "position": 1,
           "ticket": 1560,
-          "status": "queued",
+          "status": "running",
           "cell_id": "bv26--B1--Based--gpt-sol",
           "operation": "eval",
           "queued_at": 1795956173.1275175,
-          "acquired_at": null
+          "acquired_at": 1795956330.9823155
         },
         "source_id": "bv-20261126-local-001"
       },
@@ -17725,7 +17693,7 @@
         "status": "running",
         "phase": "queued",
         "native_stage": "ready",
-        "native_attempts": 0,
+        "native_attempts": 1,
         "reported_attempts": 0,
         "valid_rounds": 0,
         "budget": 51,
@@ -17742,12 +17710,12 @@
         "verified_at": null,
         "device_request": {
           "card": "uYtpx",
-          "position": 2,
-          "ticket": 1559,
+          "position": 3,
+          "ticket": 1562,
           "status": "queued",
           "cell_id": "bv26--B2--Mega--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795956149.9534633,
+          "queued_at": 1795956349.2906759,
           "acquired_at": null
         },
         "source_id": "bv-20261126-local-001"
@@ -17979,9 +17947,9 @@
         "effort": "medium",
         "method": "B2",
         "method_version": "B2",
-        "status": "running",
-        "phase": "evaluating",
-        "native_stage": "finishing",
+        "status": "complete",
+        "phase": "finished",
+        "native_stage": "finished",
         "native_attempts": 51,
         "reported_attempts": 48,
         "valid_rounds": 48,
@@ -17994,19 +17962,10 @@
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B2",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
         "started_at": "2026-11-29T08:02:44.524651+00:00",
-        "finished_at": null,
-        "independently_complete": false,
-        "verified_at": null,
-        "device_request": {
-          "card": "8MZlZ",
-          "position": 1,
-          "ticket": 423,
-          "status": "running",
-          "cell_id": "bv26--B2--GDN--gpt-sol",
-          "operation": "finish",
-          "queued_at": 1795955812.7542496,
-          "acquired_at": 1795955942.2271116
-        },
+        "finished_at": "2026-11-29T12:46:57.903963+00:00",
+        "independently_complete": true,
+        "verified_at": "2026-11-29T12:46:57.903963+00:00",
+        "device_request": null,
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -18175,11 +18134,11 @@
         "method": "B2",
         "method_version": "B2",
         "status": "running",
-        "phase": "evaluating",
-        "native_stage": "evaluating",
-        "native_attempts": 30,
-        "reported_attempts": 27,
-        "valid_rounds": 27,
+        "phase": "queued",
+        "native_stage": "ready",
+        "native_attempts": 31,
+        "reported_attempts": 28,
+        "valid_rounds": 28,
         "budget": 51,
         "card_id": "uYtpx",
         "environment_name": "DevEnvC_uYtpx",
@@ -18194,13 +18153,13 @@
         "verified_at": null,
         "device_request": {
           "card": "uYtpx",
-          "position": 1,
-          "ticket": 1558,
-          "status": "running",
+          "position": 2,
+          "ticket": 1561,
+          "status": "queued",
           "cell_id": "bv26--B2--Based--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795956123.3630986,
-          "acquired_at": 1795956129.4978895
+          "queued_at": 1795956315.6149259,
+          "acquired_at": null
         },
         "source_id": "bv-20261126-local-001"
       },
@@ -18232,6 +18191,37 @@
         "finished_at": "2026-11-28T13:47:54.317582+00:00",
         "independently_complete": true,
         "verified_at": "2026-11-28T13:47:54.317582+00:00",
+        "device_request": null,
+        "source_id": "bv-20261126-local-001"
+      },
+      {
+        "id": "bv26--B3--Mega--gpt-sol",
+        "dataset": "Mega",
+        "category": "bv",
+        "edition": "bv-20261126",
+        "model": "Sol 6.2",
+        "model_id": "gpt-6.2-sol",
+        "effort": "medium",
+        "method": "B3",
+        "method_version": "B3",
+        "status": "running",
+        "phase": "ready",
+        "native_stage": "ready",
+        "native_attempts": 0,
+        "reported_attempts": 0,
+        "valid_rounds": 0,
+        "budget": 51,
+        "card_id": "8MZlZ",
+        "environment_name": "DevEnvC_8MZlZ",
+        "queue_group": "bv-20261126-local-001",
+        "queue_position": 56,
+        "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3/workspaces/20261129T124747471290Z-gpt-medium-deepgemm-mega-mhc-sm100-m64-h4096-hc4-bf16",
+        "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3",
+        "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
+        "started_at": "2026-11-29T12:47:47.471290+00:00",
+        "finished_at": null,
+        "independently_complete": false,
+        "verified_at": null,
         "device_request": null,
         "source_id": "bv-20261126-local-001"
       },
@@ -18472,8 +18462,8 @@
         "method": "B3",
         "method_version": "B3",
         "status": "running",
-        "phase": "queued",
-        "native_stage": "ready",
+        "phase": "evaluating",
+        "native_stage": "finishing",
         "native_attempts": 51,
         "reported_attempts": 49,
         "valid_rounds": 49,
@@ -18491,13 +18481,13 @@
         "verified_at": null,
         "device_request": {
           "card": "8MZlZ",
-          "position": 2,
+          "position": 1,
           "ticket": 424,
-          "status": "queued",
+          "status": "running",
           "cell_id": "bv26--B3--GDN--gpt-sol",
           "operation": "finish",
           "queued_at": 1795955858.025166,
-          "acquired_at": null
+          "acquired_at": 1795956418.192973
         },
         "source_id": "bv-20261126-local-001"
       },
@@ -18669,9 +18659,9 @@
         "status": "running",
         "phase": "evaluating",
         "native_stage": "evaluating",
-        "native_attempts": 5,
-        "reported_attempts": 4,
-        "valid_rounds": 4,
+        "native_attempts": 6,
+        "reported_attempts": 5,
+        "valid_rounds": 5,
         "budget": 51,
         "card_id": "RXVG3",
         "environment_name": "DevEnvC_RXVG3",
@@ -18687,12 +18677,12 @@
         "device_request": {
           "card": "RXVG3",
           "position": 1,
-          "ticket": 1236,
+          "ticket": 1239,
           "status": "running",
           "cell_id": "bv26--B3--Based--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795955975.6420946,
-          "acquired_at": 1795956084.9644587
+          "queued_at": 1795956276.6951685,
+          "acquired_at": 1795956423.0175374
         },
         "source_id": "bv-20261126-local-001"
       },
@@ -19790,7 +19780,7 @@
       "tasks": 10,
       "running": 3,
       "complete": 0,
-      "evaluations": 568
+      "evaluations": 570
     },
     "running_runs": [
       {
@@ -19859,15 +19849,15 @@
         "method": "CAKE",
         "budget": 21,
         "method_version": "CAKE",
-        "reported_attempts": 19,
+        "reported_attempts": 20,
         "current_apply": 0,
         "internal_round": 0,
         "round_budget": 21,
-        "rounds_completed": 19
+        "rounds_completed": 20
       }
     ],
     "paused": false,
-    "captured_at": "2026-11-29T12:43:23.134448+00:00",
+    "captured_at": "2026-11-29T12:48:23.180873+00:00",
     "windows_url": "cannbot-windows.json"
   },
   "collaborators": {
@@ -19930,6 +19920,7 @@
       "bv26--B3--HSTU--gpt-astra",
       "bv26--B3--MQA--gpt-astra",
       "bv26--B3--Mega--gpt-astra",
+      "bv26--B3--Mega--gpt-sol",
       "bv26--B3--Sonny--deepseek",
       "bv26--B3--Sonny--gpt-astra",
       "bv26--B3--Sonny--gpt-sol",
@@ -20064,61 +20055,51 @@
         {
           "card": "uYtpx",
           "position": 1,
-          "ticket": 1558,
+          "ticket": 1560,
           "status": "running",
-          "cell_id": "bv26--B2--Based--gpt-sol",
+          "cell_id": "bv26--B1--Based--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795956123.3630986,
-          "acquired_at": 1795956129.4978895
+          "queued_at": 1795956173.1275175,
+          "acquired_at": 1795956330.9823155
         },
         {
           "card": "uYtpx",
           "position": 2,
-          "ticket": 1559,
+          "ticket": 1561,
           "status": "queued",
-          "cell_id": "bv26--B2--Mega--gpt-sol",
+          "cell_id": "bv26--B2--Based--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795956149.9534633,
+          "queued_at": 1795956315.6149259,
           "acquired_at": null
         },
         {
           "card": "uYtpx",
           "position": 3,
-          "ticket": 1560,
+          "ticket": 1562,
           "status": "queued",
-          "cell_id": "bv26--B1--Based--gpt-sol",
+          "cell_id": "bv26--B2--Mega--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795956173.1275175,
+          "queued_at": 1795956349.2906759,
           "acquired_at": null
         },
         {
           "card": "RXVG3",
           "position": 1,
-          "ticket": 1236,
+          "ticket": 1239,
           "status": "running",
           "cell_id": "bv26--B3--Based--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795955975.6420946,
-          "acquired_at": 1795956084.9644587
+          "queued_at": 1795956276.6951685,
+          "acquired_at": 1795956423.0175374
         },
         {
           "card": "RXVG3",
           "position": 2,
-          "ticket": 1237,
+          "ticket": 1240,
           "status": "queued",
           "cell_id": "bv26--B1--GDN--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795956090.8879714,
-          "acquired_at": null
-        },
-        {
-          "card": "RXVG3",
-          "position": 3,
-          "ticket": 1238,
-          "status": "queued",
-          "cell_id": "bv26--B1--Sonny--gpt-sol",
-          "operation": "msprof",
-          "queued_at": 1795956107.4765294,
+          "queued_at": 1795956338.264311,
           "acquired_at": null
         },
         {
@@ -20164,26 +20145,16 @@
         {
           "card": "8MZlZ",
           "position": 1,
-          "ticket": 423,
+          "ticket": 424,
           "status": "running",
-          "cell_id": "bv26--B2--GDN--gpt-sol",
+          "cell_id": "bv26--B3--GDN--gpt-sol",
           "operation": "finish",
-          "queued_at": 1795955812.7542496,
-          "acquired_at": 1795955942.2271116
+          "queued_at": 1795955858.025166,
+          "acquired_at": 1795956418.192973
         },
         {
           "card": "8MZlZ",
           "position": 2,
-          "ticket": 424,
-          "status": "queued",
-          "cell_id": "bv26--B3--GDN--gpt-sol",
-          "operation": "finish",
-          "queued_at": 1795955858.025166,
-          "acquired_at": null
-        },
-        {
-          "card": "8MZlZ",
-          "position": 3,
           "ticket": 425,
           "status": "queued",
           "cell_id": "bv26--B1--GQA--gpt-sol",
@@ -20197,7 +20168,7 @@
     },
     "parallelism": 13,
     "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx",
-    "planned": 31,
+    "planned": 30,
     "running": 13,
     "unscheduled": 0
   },
@@ -20337,11 +20308,11 @@
       {
         "campaign": "hel19-project-cake",
         "dataset": "GQA",
-        "digest": "f1e3ba3ca350c3227692b585467ac583219dada3b6a0680b6318dec6eecbcec8",
+        "digest": "89f85bdcdc42bf294baafa522563b3b8b0c7517c1748cb7958bc8495d6467e83",
         "id": "upload-hel19-e0cdddb6571ab136a044254e",
         "key": "e0cdddb6571ab136a044254ee62cf13f64415e432d33faf366982d86c5c1d433",
         "method": "CAKE",
-        "revision": 86,
+        "revision": 89,
         "run": "cake-a9af6d5f1f1e46069abade4c",
         "suite": "flashinfer-gqa-decode-a100",
         "edition": "current",

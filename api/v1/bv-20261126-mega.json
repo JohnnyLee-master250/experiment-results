@@ -1,6 +1,6 @@
 {
   "dataset": "Mega",
-  "updated_at": "2026-11-29T12:43:23.134448+00:00",
+  "updated_at": "2026-11-29T12:48:23.180873+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -12069,9 +12069,21 @@
       "method": "B2",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 0,
+      "native_attempts": 1,
       "valid_rounds": 0,
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "outcome": "unclassified",
+          "timing": null,
+          "pytorch": null,
+          "correct_trials": 1,
+          "total_trials": 5,
+          "native_outcome": "failed",
+          "job_id": "01a22756-0a9e-72a5-ade4-472a6185c5b9",
+          "job_status": "failed"
+        }
+      ],
       "budget": 51,
       "formal": null,
       "sample_count": 100,
@@ -12090,28 +12102,28 @@
       "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 51.20433980599046,
-        "net_duration_seconds": 5.5854701809585094,
-        "probe_duration_seconds": 45.61886962503195,
-        "main_tokens": 677981,
+        "duration_seconds": 350.3059794269502,
+        "net_duration_seconds": 304.6796288974583,
+        "probe_duration_seconds": 45.6263505294919,
+        "main_tokens": 1671282,
         "reviewer_tokens": 0,
         "probe_tokens": 27334,
         "main_native": {
-          "totalTokens": 677981,
-          "inputTokens": 671833,
-          "cachedInputTokens": 602624,
-          "outputTokens": 6148,
-          "reasoningOutputTokens": 891
+          "totalTokens": 1671282,
+          "inputTokens": 1663797,
+          "cachedInputTokens": 1567360,
+          "outputTokens": 7485,
+          "reasoningOutputTokens": 1000
         }
       },
       "device_request": {
         "card": "uYtpx",
-        "position": 2,
-        "ticket": 1559,
+        "position": 3,
+        "ticket": 1562,
         "status": "queued",
         "cell_id": "bv26--B2--Mega--gpt-sol",
         "operation": "eval",
-        "queued_at": 1795956149.9534633,
+        "queued_at": 1795956349.2906759,
         "acquired_at": null
       }
     },
@@ -18202,7 +18214,7 @@
       "dataset": "Mega",
       "method": "B3",
       "model": "gpt-6.2-sol",
-      "status": "planned",
+      "status": "running",
       "native_attempts": 0,
       "valid_rounds": 0,
       "attempts": [],
@@ -18213,8 +18225,31 @@
       "id": "bv26--B3--Mega--gpt-sol",
       "effort": "medium",
       "schedule_index": 56,
-      "card": null,
-      "environment_id": null
+      "card": "8MZlZ",
+      "environment_id": "2f83e4075b2e4562b7b6af7cabd1d00f",
+      "run_id": "190e3f2f402e66d6",
+      "stage": "ready",
+      "started_at": "2026-11-29T12:47:47.471290+00:00",
+      "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3/workspaces/20261129T124747471290Z-gpt-medium-deepgemm-mega-mhc-sm100-m64-h4096-hc4-bf16",
+      "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
+      "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3",
+      "native_state": "ready",
+      "finished_at": null,
+      "cost": {
+        "duration_seconds": 0.18422945030033588,
+        "net_duration_seconds": 0.18422945030033588,
+        "probe_duration_seconds": 0.0,
+        "main_tokens": 186227,
+        "reviewer_tokens": 0,
+        "probe_tokens": 0,
+        "main_native": {
+          "totalTokens": 186227,
+          "inputTokens": 185740,
+          "cachedInputTokens": 170624,
+          "outputTokens": 487,
+          "reasoningOutputTokens": 0
+        }
+      }
     },
     {
       "dataset": "Mega",
