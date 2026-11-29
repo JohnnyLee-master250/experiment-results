@@ -3,7 +3,7 @@
   "suite": "gdn-prefill-sm100",
   "title": "GDN prefill",
   "workload": "FP16 | S2048 QK16 V32 D128",
-  "updated_at": "2026-11-29T13:23:23.770367+00:00",
+  "updated_at": "2026-11-29T13:28:23.109402+00:00",
   "runs": [
     {
       "id": "bv26--B1--GDN--gpt-astra",
@@ -6033,7 +6033,7 @@
       "method": "B1",
       "method_version": "B1",
       "status": "running",
-      "phase": "ready",
+      "phase": "queued",
       "native_stage": "ready",
       "native_attempts": 30,
       "reported_attempts": 27,
@@ -6050,7 +6050,16 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": null,
+      "device_request": {
+        "card": "RXVG3",
+        "position": 2,
+        "ticket": 1255,
+        "status": "queued",
+        "cell_id": "bv26--B1--GDN--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1795958617.5159256,
+        "acquired_at": null
+      },
       "source_id": "bv-20261126-local-001",
       "search": [
         {
@@ -9411,18 +9420,18 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 16857.674830898643,
-        "net_duration_seconds": 16728.87208445184,
+        "duration_seconds": 16930.677437338978,
+        "net_duration_seconds": 16801.874690892175,
         "probe_duration_seconds": 128.8027464468032,
-        "main_tokens": 56845123,
+        "main_tokens": 58102570,
         "reviewer_tokens": 296515,
         "probe_tokens": 41650,
         "main_native": {
-          "totalTokens": 56845123,
-          "inputTokens": 56750477,
-          "cachedInputTokens": 56419584,
-          "outputTokens": 94646,
-          "reasoningOutputTokens": 29865
+          "totalTokens": 58102570,
+          "inputTokens": 58004079,
+          "cachedInputTokens": 57668608,
+          "outputTokens": 98491,
+          "reasoningOutputTokens": 30606
         }
       },
       "search_best_round": 30,
@@ -55741,7 +55750,7 @@
         "method": "B1",
         "method_version": "B1",
         "status": "running",
-        "phase": "ready",
+        "phase": "queued",
         "native_stage": "ready",
         "native_attempts": 30,
         "reported_attempts": 27,
@@ -55758,7 +55767,16 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": null,
+        "device_request": {
+          "card": "RXVG3",
+          "position": 2,
+          "ticket": 1255,
+          "status": "queued",
+          "cell_id": "bv26--B1--GDN--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1795958617.5159256,
+          "acquired_at": null
+        },
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -65318,21 +65336,31 @@
         "native_state": "ready",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 16857.674830898643,
-          "net_duration_seconds": 16728.87208445184,
+          "duration_seconds": 16930.677437338978,
+          "net_duration_seconds": 16801.874690892175,
           "probe_duration_seconds": 128.8027464468032,
-          "main_tokens": 56845123,
+          "main_tokens": 58102570,
           "reviewer_tokens": 296515,
           "probe_tokens": 41650,
           "main_native": {
-            "totalTokens": 56845123,
-            "inputTokens": 56750477,
-            "cachedInputTokens": 56419584,
-            "outputTokens": 94646,
-            "reasoningOutputTokens": 29865
+            "totalTokens": 58102570,
+            "inputTokens": 58004079,
+            "cachedInputTokens": 57668608,
+            "outputTokens": 98491,
+            "reasoningOutputTokens": 30606
           }
         },
-        "pytorch_p50_ms": 182.8582305908203
+        "pytorch_p50_ms": 182.8582305908203,
+        "device_request": {
+          "card": "RXVG3",
+          "position": 2,
+          "ticket": 1255,
+          "status": "queued",
+          "cell_id": "bv26--B1--GDN--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1795958617.5159256,
+          "acquired_at": null
+        }
       },
       {
         "dataset": "GDN",
