@@ -3,7 +3,7 @@
   "suite": "thunderkittens-based-h100",
   "title": "Based",
   "workload": "BF16 | B16 H16 N1024 D16 DV64",
-  "updated_at": "2026-11-29T23:33:27.442584+00:00",
+  "updated_at": "2026-11-29T23:38:26.702023+00:00",
   "runs": [
     {
       "id": "bv26--B1--Based--gpt-astra",
@@ -55954,7 +55954,7 @@
       "status": "running",
       "phase": "evaluating",
       "native_stage": "l3_search",
-      "native_attempts": 36,
+      "native_attempts": 37,
       "reported_attempts": 35,
       "valid_rounds": 35,
       "budget": 51,
@@ -55972,12 +55972,12 @@
       "device_request": {
         "card": "uYtpx",
         "position": 1,
-        "ticket": 1856,
+        "ticket": 1859,
         "status": "running",
         "cell_id": "bv26--V1-no-arch--Based--gpt-sol",
         "operation": "eval",
-        "queued_at": 1795995046.2838006,
-        "acquired_at": 1795995173.5905325
+        "queued_at": 1795995250.2884064,
+        "acquired_at": 1795995422.83913
       },
       "source_id": "bv-20261126-local-001",
       "search": [
@@ -60264,6 +60264,15 @@
           },
           "pytorch": null,
           "job_id": "01a229a2-83a7-7b75-80dc-1da447c329ea"
+        },
+        {
+          "round": 37,
+          "role": "candidate",
+          "status": "unclassified",
+          "outcome": "unclassified",
+          "timing": null,
+          "pytorch": null,
+          "job_id": "01a229a7-92f9-7160-a963-48b2e0726214"
         }
       ],
       "formal": null,
@@ -60273,24 +60282,24 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 14506.369900736958,
-        "net_duration_seconds": 14182.15328385681,
-        "probe_duration_seconds": 324.21661688014865,
-        "main_tokens": 62964432,
+        "duration_seconds": 14755.62096267566,
+        "net_duration_seconds": 14431.252607639879,
+        "probe_duration_seconds": 324.36835503578186,
+        "main_tokens": 64804910,
         "reviewer_tokens": 3145220,
         "probe_tokens": 150852,
         "main_native": {
-          "totalTokens": 62964432,
-          "inputTokens": 62886932,
-          "cachedInputTokens": 62592768,
-          "outputTokens": 77500,
-          "reasoningOutputTokens": 15979
+          "totalTokens": 64804910,
+          "inputTokens": 64726277,
+          "cachedInputTokens": 64427136,
+          "outputTokens": 78633,
+          "reasoningOutputTokens": 16456
         }
       },
       "search_best_round": 36,
       "search_best_ms": 2.8929800987243652,
       "valid_measurements": 35,
-      "excluded_records": 1
+      "excluded_records": 2
     }
   ],
   "slots": [
@@ -60886,7 +60895,7 @@
         "status": "running",
         "phase": "evaluating",
         "native_stage": "l3_search",
-        "native_attempts": 36,
+        "native_attempts": 37,
         "reported_attempts": 35,
         "valid_rounds": 35,
         "budget": 51,
@@ -60904,12 +60913,12 @@
         "device_request": {
           "card": "uYtpx",
           "position": 1,
-          "ticket": 1856,
+          "ticket": 1859,
           "status": "running",
           "cell_id": "bv26--V1-no-arch--Based--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795995046.2838006,
-          "acquired_at": 1795995173.5905325
+          "queued_at": 1795995250.2884064,
+          "acquired_at": 1795995422.83913
         },
         "source_id": "bv-20261126-local-001"
       },
@@ -115519,7 +115528,7 @@
         "method": "V1-no-arch",
         "model": "gpt-6.2-sol",
         "status": "running",
-        "native_attempts": 36,
+        "native_attempts": 37,
         "valid_rounds": 35,
         "attempts": [
           {
@@ -119697,6 +119706,17 @@
             "native_outcome": "passed",
             "job_id": "01a229a2-83a7-7b75-80dc-1da447c329ea",
             "job_status": "succeeded"
+          },
+          {
+            "number": 37,
+            "outcome": "unclassified",
+            "timing": null,
+            "pytorch": null,
+            "correct_trials": 1,
+            "total_trials": 6,
+            "native_outcome": "failed",
+            "job_id": "01a229a7-92f9-7160-a963-48b2e0726214",
+            "job_status": "failed"
           }
         ],
         "budget": 51,
@@ -119717,30 +119737,30 @@
         "native_state": "evaluating",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 14506.369900736958,
-          "net_duration_seconds": 14182.15328385681,
-          "probe_duration_seconds": 324.21661688014865,
-          "main_tokens": 62964432,
+          "duration_seconds": 14755.62096267566,
+          "net_duration_seconds": 14431.252607639879,
+          "probe_duration_seconds": 324.36835503578186,
+          "main_tokens": 64804910,
           "reviewer_tokens": 3145220,
           "probe_tokens": 150852,
           "main_native": {
-            "totalTokens": 62964432,
-            "inputTokens": 62886932,
-            "cachedInputTokens": 62592768,
-            "outputTokens": 77500,
-            "reasoningOutputTokens": 15979
+            "totalTokens": 64804910,
+            "inputTokens": 64726277,
+            "cachedInputTokens": 64427136,
+            "outputTokens": 78633,
+            "reasoningOutputTokens": 16456
           }
         },
         "pytorch_p50_ms": 2230.8828125,
         "device_request": {
           "card": "uYtpx",
           "position": 1,
-          "ticket": 1856,
+          "ticket": 1859,
           "status": "running",
           "cell_id": "bv26--V1-no-arch--Based--gpt-sol",
           "operation": "eval",
-          "queued_at": 1795995046.2838006,
-          "acquired_at": 1795995173.5905325
+          "queued_at": 1795995250.2884064,
+          "acquired_at": 1795995422.83913
         }
       },
       {
