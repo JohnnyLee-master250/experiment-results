@@ -3,7 +3,7 @@
   "suite": "flashinfer-gqa-decode-a100",
   "title": "GQA decode",
   "workload": "FP16 | Q32 KV4 D128 L32768",
-  "updated_at": "2026-11-29T06:53:29.275064+00:00",
+  "updated_at": "2026-11-29T06:58:29.209549+00:00",
   "runs": [
     {
       "id": "bv26--B1--GQA--gpt-astra",
@@ -12160,8 +12160,8 @@
       "method": "B2",
       "method_version": "B2",
       "status": "running",
-      "phase": "queued",
-      "native_stage": "ready",
+      "phase": "evaluating",
+      "native_stage": "evaluating",
       "native_attempts": 4,
       "reported_attempts": 4,
       "valid_rounds": 4,
@@ -12179,13 +12179,13 @@
       "verified_at": null,
       "device_request": {
         "card": "uYtpx",
-        "position": 3,
+        "position": 1,
         "ticket": 1397,
-        "status": "queued",
+        "status": "running",
         "cell_id": "bv26--B2--GQA--gpt-sol",
         "operation": "eval",
         "queued_at": 1795935183.4014313,
-        "acquired_at": null
+        "acquired_at": 1795935444.209193
       },
       "source_id": "bv-20261126-local-001",
       "search": [
@@ -12783,17 +12783,17 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 2281.38482311368,
-        "net_duration_seconds": 2231.8619310334325,
+        "duration_seconds": 2590.773467881605,
+        "net_duration_seconds": 2541.2505758013576,
         "probe_duration_seconds": 49.5228920802474,
-        "main_tokens": 8250885,
+        "main_tokens": 9040458,
         "reviewer_tokens": 420123,
         "probe_tokens": 27653,
         "main_native": {
-          "totalTokens": 8250885,
-          "inputTokens": 8228716,
-          "cachedInputTokens": 8096640,
-          "outputTokens": 22169,
+          "totalTokens": 9040458,
+          "inputTokens": 9018086,
+          "cachedInputTokens": 8884608,
+          "outputTokens": 22372,
           "reasoningOutputTokens": 3126
         }
       },
@@ -18830,8 +18830,8 @@
       "method": "B3",
       "method_version": "B3",
       "status": "running",
-      "phase": "queued",
-      "native_stage": "pending_review",
+      "phase": "reviewing",
+      "native_stage": "reviewing",
       "native_attempts": 3,
       "reported_attempts": 1,
       "valid_rounds": 1,
@@ -18847,16 +18847,7 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": {
-        "card": "uYtpx",
-        "position": 2,
-        "ticket": 1396,
-        "status": "queued",
-        "cell_id": "bv26--B3--GQA--gpt-sol",
-        "operation": "msprof",
-        "queued_at": 1795935072.085602,
-        "acquired_at": null
-      },
+      "device_request": null,
       "source_id": "bv-20261126-local-001",
       "search": [
         {
@@ -19114,18 +19105,18 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 1175.6088480893523,
-        "net_duration_seconds": 1092.8853055983782,
+        "duration_seconds": 1593.899788705632,
+        "net_duration_seconds": 1511.176246214658,
         "probe_duration_seconds": 82.72354249097407,
-        "main_tokens": 4223988,
-        "reviewer_tokens": 0,
+        "main_tokens": 5470855,
+        "reviewer_tokens": null,
         "probe_tokens": 41862,
         "main_native": {
-          "totalTokens": 4223988,
-          "inputTokens": 4213815,
-          "cachedInputTokens": 4139008,
-          "outputTokens": 10173,
-          "reasoningOutputTokens": 1203
+          "totalTokens": 5470855,
+          "inputTokens": 5458929,
+          "cachedInputTokens": 5368960,
+          "outputTokens": 11926,
+          "reasoningOutputTokens": 1451
         }
       },
       "search_best_round": 3,
@@ -40650,8 +40641,8 @@
         "method": "B2",
         "method_version": "B2",
         "status": "running",
-        "phase": "queued",
-        "native_stage": "ready",
+        "phase": "evaluating",
+        "native_stage": "evaluating",
         "native_attempts": 4,
         "reported_attempts": 4,
         "valid_rounds": 4,
@@ -40669,13 +40660,13 @@
         "verified_at": null,
         "device_request": {
           "card": "uYtpx",
-          "position": 3,
+          "position": 1,
           "ticket": 1397,
-          "status": "queued",
+          "status": "running",
           "cell_id": "bv26--B2--GQA--gpt-sol",
           "operation": "eval",
           "queued_at": 1795935183.4014313,
-          "acquired_at": null
+          "acquired_at": 1795935444.209193
         },
         "source_id": "bv-20261126-local-001"
       },
@@ -40752,8 +40743,8 @@
         "method": "B3",
         "method_version": "B3",
         "status": "running",
-        "phase": "queued",
-        "native_stage": "pending_review",
+        "phase": "reviewing",
+        "native_stage": "reviewing",
         "native_attempts": 3,
         "reported_attempts": 1,
         "valid_rounds": 1,
@@ -40769,16 +40760,7 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": {
-          "card": "uYtpx",
-          "position": 2,
-          "ticket": 1396,
-          "status": "queued",
-          "cell_id": "bv26--B3--GQA--gpt-sol",
-          "operation": "msprof",
-          "queued_at": 1795935072.085602,
-          "acquired_at": null
-        },
+        "device_request": null,
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -53439,38 +53421,38 @@
         "card": "uYtpx",
         "environment_id": "2a8b976225f54aa7a6d48c694b832bbd",
         "run_id": "8284590758069c32",
-        "stage": "ready",
+        "stage": "evaluating",
         "started_at": "2026-11-29T06:14:13.470450+00:00",
         "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B2/workspaces/20261129T061413470450Z-gpt-medium-flashinfer-gqa-decode-a100-single-q32-kv4-d128-l32768-fp16",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx",
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B2",
-        "native_state": "ready",
+        "native_state": "evaluating",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 2281.38482311368,
-          "net_duration_seconds": 2231.8619310334325,
+          "duration_seconds": 2590.773467881605,
+          "net_duration_seconds": 2541.2505758013576,
           "probe_duration_seconds": 49.5228920802474,
-          "main_tokens": 8250885,
+          "main_tokens": 9040458,
           "reviewer_tokens": 420123,
           "probe_tokens": 27653,
           "main_native": {
-            "totalTokens": 8250885,
-            "inputTokens": 8228716,
-            "cachedInputTokens": 8096640,
-            "outputTokens": 22169,
+            "totalTokens": 9040458,
+            "inputTokens": 9018086,
+            "cachedInputTokens": 8884608,
+            "outputTokens": 22372,
             "reasoningOutputTokens": 3126
           }
         },
         "pytorch_p50_ms": 3.7588599920272827,
         "device_request": {
           "card": "uYtpx",
-          "position": 3,
+          "position": 1,
           "ticket": 1397,
-          "status": "queued",
+          "status": "running",
           "cell_id": "bv26--B2--GQA--gpt-sol",
           "operation": "eval",
           "queued_at": 1795935183.4014313,
-          "acquired_at": null
+          "acquired_at": 1795935444.209193
         }
       },
       {
@@ -59608,39 +59590,29 @@
         "card": "uYtpx",
         "environment_id": "2a8b976225f54aa7a6d48c694b832bbd",
         "run_id": "d317f3abf6fe087d",
-        "stage": "pending_review",
+        "stage": "reviewing",
         "started_at": "2026-11-29T06:31:19.351646+00:00",
         "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B3/workspaces/20261129T063119351646Z-gpt-medium-flashinfer-gqa-decode-a100-single-q32-kv4-d128-l32768-fp16",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx",
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B3",
-        "native_state": "pending_review",
+        "native_state": "reviewing",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 1175.6088480893523,
-          "net_duration_seconds": 1092.8853055983782,
+          "duration_seconds": 1593.899788705632,
+          "net_duration_seconds": 1511.176246214658,
           "probe_duration_seconds": 82.72354249097407,
-          "main_tokens": 4223988,
-          "reviewer_tokens": 0,
+          "main_tokens": 5470855,
+          "reviewer_tokens": null,
           "probe_tokens": 41862,
           "main_native": {
-            "totalTokens": 4223988,
-            "inputTokens": 4213815,
-            "cachedInputTokens": 4139008,
-            "outputTokens": 10173,
-            "reasoningOutputTokens": 1203
+            "totalTokens": 5470855,
+            "inputTokens": 5458929,
+            "cachedInputTokens": 5368960,
+            "outputTokens": 11926,
+            "reasoningOutputTokens": 1451
           }
         },
-        "pytorch_p50_ms": 4.6524999141693115,
-        "device_request": {
-          "card": "uYtpx",
-          "position": 2,
-          "ticket": 1396,
-          "status": "queued",
-          "cell_id": "bv26--B3--GQA--gpt-sol",
-          "operation": "msprof",
-          "queued_at": 1795935072.085602,
-          "acquired_at": null
-        }
+        "pytorch_p50_ms": 4.6524999141693115
       },
       {
         "dataset": "GQA",
