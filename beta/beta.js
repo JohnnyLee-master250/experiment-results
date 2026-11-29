@@ -753,6 +753,17 @@ function generationData(current,kl,archive){
    }
   }
  }
+ // Compare each archived baseline at its latest published revision across kernels.
+ const revisions=new Map(),latest=new Map();
+ for(const series of catalog.values()){
+  const match=series.generation==='old' && /^(B\d+)(?:-r(\d+))?$/.exec(series.version);
+  if(!match)continue;
+  const family=match[1],revision=Number(match[2]||1);
+  revisions.set(series.key,{family,revision});
+  latest.set(family,Math.max(latest.get(family)||0,revision));
+ }
+ for(const [key,{family,revision}] of revisions)if(revision<latest.get(family))catalog.delete(key);
+ for(const dataset of datasets.values())dataset.runs=dataset.runs.filter(run=>catalog.has(run.key));
  const modelOrder=['Astra 6.2','Sol 6.2','Astra 6','Sol 6.1'];
  return {datasets:[...datasets.values()],catalog:[...catalog.values()].sort((a,b)=>modelOrder.indexOf(a.model)-modelOrder.indexOf(b.model)||a.version.localeCompare(b.version,undefined,{numeric:true}))};
 }
@@ -808,7 +819,7 @@ if(typeof document!=='undefined')(()=>{
    let best=null,coverage=-1;
    for(const series of state.catalog){
     const count=state.datasets.filter(dataset=>generationMeasurement(dataset.runs.filter(r=>r.key===series.key),state.round).value!==null).length;
-    if(count>coverage||(count===coverage&&series.model==='Astra 6'&&series.version==='B2-r1')){best=series;coverage=count;}
+    if(count>coverage||(count===coverage&&series.model==='Astra 6'&&/^B2(?:-r\d+)?$/.test(series.version))){best=series;coverage=count;}
    }
    return best?.key;
   }
