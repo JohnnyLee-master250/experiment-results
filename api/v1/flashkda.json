@@ -15,8 +15,8 @@
       "method": "B1",
       "method_version": "B1",
       "status": "running",
-      "phase": "reviewing",
-      "native_stage": "reviewing",
+      "phase": "queued",
+      "native_stage": "ready",
       "native_attempts": 2,
       "reported_attempts": 1,
       "valid_rounds": 1,
@@ -32,7 +32,16 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": null,
+      "device_request": {
+        "card": "imkdG",
+        "position": 3,
+        "ticket": 373,
+        "status": "queued",
+        "cell_id": "bv26--B1--FlashKDA--gpt-astra",
+        "operation": "eval",
+        "queued_at": 1795935597.510144,
+        "acquired_at": null
+      },
       "source_id": "bv-20261126-local-001",
       "search": [
         {
@@ -281,18 +290,18 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 2916.920809403062,
-        "net_duration_seconds": 2872.216894749552,
+        "duration_seconds": 2992.5539822075516,
+        "net_duration_seconds": 2947.8500675540417,
         "probe_duration_seconds": 44.703914653509855,
-        "main_tokens": 4602920,
-        "reviewer_tokens": null,
+        "main_tokens": 5379774,
+        "reviewer_tokens": 267914,
         "probe_tokens": 26964,
         "main_native": {
-          "totalTokens": 4602920,
-          "inputTokens": 4589739,
-          "cachedInputTokens": 4524160,
-          "outputTokens": 13181,
-          "reasoningOutputTokens": 3805
+          "totalTokens": 5379774,
+          "inputTokens": 5364054,
+          "cachedInputTokens": 5293952,
+          "outputTokens": 15720,
+          "reasoningOutputTokens": 4765
         }
       },
       "search_best_round": 2,
@@ -7192,14 +7201,14 @@
         "duration_seconds": 8121.704463718459,
         "net_duration_seconds": 8036.697281319648,
         "probe_duration_seconds": 85.00718239881098,
-        "main_tokens": 16436512,
+        "main_tokens": 17011517,
         "reviewer_tokens": 376602,
         "probe_tokens": 54292,
         "main_native": {
-          "totalTokens": 16436512,
-          "inputTokens": 16414820,
-          "cachedInputTokens": 16321280,
-          "outputTokens": 21692,
+          "totalTokens": 17011517,
+          "inputTokens": 16989700,
+          "cachedInputTokens": 16895616,
+          "outputTokens": 21817,
           "reasoningOutputTokens": 4138
         }
       },
@@ -13921,7 +13930,7 @@
       "excluded_records": 0
     }
   ],
-  "updated_at": "2026-11-29T06:58:29.209549+00:00",
+  "updated_at": "2026-11-29T07:03:40.413765+00:00",
   "bv_20261126": {
     "api": "bv-20261126-flashkda.json",
     "slots": [
@@ -13936,8 +13945,8 @@
         "method": "B1",
         "method_version": "B1",
         "status": "running",
-        "phase": "reviewing",
-        "native_stage": "reviewing",
+        "phase": "queued",
+        "native_stage": "ready",
         "native_attempts": 2,
         "reported_attempts": 1,
         "valid_rounds": 1,
@@ -13953,7 +13962,16 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": null,
+        "device_request": {
+          "card": "imkdG",
+          "position": 3,
+          "ticket": 373,
+          "status": "queued",
+          "cell_id": "bv26--B1--FlashKDA--gpt-astra",
+          "operation": "eval",
+          "queued_at": 1795935597.510144,
+          "acquired_at": null
+        },
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -14652,29 +14670,39 @@
         "card": "imkdG",
         "environment_id": "41a832c5c8be46e6a39fcd54e51992f9",
         "run_id": "7f226bddf1528519",
-        "stage": "reviewing",
+        "stage": "ready",
         "started_at": "2026-11-29T06:09:04.458433+00:00",
         "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/baselines-910C/B1/workspaces/20261129T060904458433Z-gpt-high-flashkda-forward-sm90-b1-t8192-h96-d128-bf16-fp32-state",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG",
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/baselines-910C/B1",
-        "native_state": "reviewing",
+        "native_state": "ready",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 2916.920809403062,
-          "net_duration_seconds": 2872.216894749552,
+          "duration_seconds": 2992.5539822075516,
+          "net_duration_seconds": 2947.8500675540417,
           "probe_duration_seconds": 44.703914653509855,
-          "main_tokens": 4602920,
-          "reviewer_tokens": null,
+          "main_tokens": 5379774,
+          "reviewer_tokens": 267914,
           "probe_tokens": 26964,
           "main_native": {
-            "totalTokens": 4602920,
-            "inputTokens": 4589739,
-            "cachedInputTokens": 4524160,
-            "outputTokens": 13181,
-            "reasoningOutputTokens": 3805
+            "totalTokens": 5379774,
+            "inputTokens": 5364054,
+            "cachedInputTokens": 5293952,
+            "outputTokens": 15720,
+            "reasoningOutputTokens": 4765
           }
         },
-        "pytorch_p50_ms": 3718.705078125
+        "pytorch_p50_ms": 3718.705078125,
+        "device_request": {
+          "card": "imkdG",
+          "position": 3,
+          "ticket": 373,
+          "status": "queued",
+          "cell_id": "bv26--B1--FlashKDA--gpt-astra",
+          "operation": "eval",
+          "queued_at": 1795935597.510144,
+          "acquired_at": null
+        }
       },
       {
         "dataset": "FlashKDA",
@@ -21434,14 +21462,14 @@
           "duration_seconds": 8121.704463718459,
           "net_duration_seconds": 8036.697281319648,
           "probe_duration_seconds": 85.00718239881098,
-          "main_tokens": 16436512,
+          "main_tokens": 17011517,
           "reviewer_tokens": 376602,
           "probe_tokens": 54292,
           "main_native": {
-            "totalTokens": 16436512,
-            "inputTokens": 16414820,
-            "cachedInputTokens": 16321280,
-            "outputTokens": 21692,
+            "totalTokens": 17011517,
+            "inputTokens": 16989700,
+            "cachedInputTokens": 16895616,
+            "outputTokens": 21817,
             "reasoningOutputTokens": 4138
           }
         },
