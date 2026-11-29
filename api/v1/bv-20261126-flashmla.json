@@ -1,6 +1,6 @@
 {
   "dataset": "FlashMLA",
-  "updated_at": "2026-11-29T09:03:24.601038+00:00",
+  "updated_at": "2026-11-29T09:08:21.987698+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -23376,9 +23376,21 @@
       "method": "V1-no-arch",
       "model": "gpt-6.2-astra",
       "status": "running",
-      "native_attempts": 0,
+      "native_attempts": 1,
       "valid_rounds": 0,
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "outcome": "unclassified",
+          "timing": null,
+          "pytorch": null,
+          "correct_trials": 0,
+          "total_trials": 5,
+          "native_outcome": "failed",
+          "job_id": "01a2268e-6e1f-7cd5-b05e-d514d59aebe3",
+          "job_status": "failed"
+        }
+      ],
       "budget": 51,
       "formal": null,
       "sample_count": 100,
@@ -23397,29 +23409,19 @@
       "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 449.63387931138277,
-        "net_duration_seconds": 400.09244501776993,
-        "probe_duration_seconds": 49.54143429361284,
-        "main_tokens": 3060818,
+        "duration_seconds": 926.248538441956,
+        "net_duration_seconds": 876.6909748315811,
+        "probe_duration_seconds": 49.55756361037493,
+        "main_tokens": 4272991,
         "reviewer_tokens": 364370,
         "probe_tokens": 27067,
         "main_native": {
-          "totalTokens": 3060818,
-          "inputTokens": 3047400,
-          "cachedInputTokens": 2971904,
-          "outputTokens": 13418,
-          "reasoningOutputTokens": 1090
+          "totalTokens": 4272991,
+          "inputTokens": 4259071,
+          "cachedInputTokens": 4177024,
+          "outputTokens": 13920,
+          "reasoningOutputTokens": 1131
         }
-      },
-      "device_request": {
-        "card": "imkdG",
-        "position": 2,
-        "ticket": 393,
-        "status": "queued",
-        "cell_id": "bv26--V1-no-arch--FlashMLA--gpt-astra",
-        "operation": "eval",
-        "queued_at": 1795942937.2002957,
-        "acquired_at": null
       }
     },
     {
