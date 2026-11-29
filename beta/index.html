@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta name="frontend-version" content="current-layout-20261127"><script>
+<html lang="zh-CN"><head><script>try{document.documentElement.dataset.theme=localStorage.getItem("experiment-results.theme")==="dark"?"dark":"light"}catch{}</script><meta name="frontend-version" content="current-layout-20261127"><script>
 // Run links always open at the page top, including retained older hash URLs.
 if(new URL(location).searchParams.has('run')){const entry=new URL(location);entry.hash='';history.replaceState(null,'',entry);}
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.addEventListener('pageshow', () => {
   if (!location.hash) window.scrollTo({top: 0, left: 0, behavior: 'instant'});
 });
-</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f7f9"><title>实验结果</title><link rel="stylesheet" href="../style.css?v=current-layout-20261127"><meta name="beta-version" content="current-nav-20261127"><link rel="stylesheet" href="./beta.css?v=edition-20261129"></head>
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f7f9"><title>实验结果</title><link rel="stylesheet" href="../style.css?v=night-1"><meta name="beta-version" content="current-nav-20261127"><link rel="stylesheet" href="./beta.css?v=night-1"><link rel="stylesheet" href="./theme.css?v=1"><script src="./theme.js?v=1" defer></script></head>
 <body class="beta" data-api-base="../"><header class="beta-header" id="beta-header">
  <div class="beta-nav-inner">
   <div class="beta-home-status"><a data-edition-link href="../archive/beta/" aria-label="旧版实验结果">旧版</a><a class="beta-brand beta-home-status" id="beta-home-status" href="./" aria-label="队列首页"><span class="beta-status-label">Upd.</span></a></div>
@@ -18,7 +18,14 @@ window.addEventListener('pageshow', () => {
    <button data-beta-nav="queue" aria-controls="beta-menu-queue" aria-expanded="false">队列情况</button>
    <button data-beta-nav="workspaces" aria-controls="beta-menu-workspaces" aria-expanded="false">工作树路径</button>
   </nav>
-  <div class="beta-nav-status" id="beta-nav-status" aria-label="数据更新与下载"></div>
+  <div class="beta-nav-status" id="beta-nav-status" aria-label="数据更新与下载">
+   <button id="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="开启深色模式">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+     <g class="theme-moon"><path d="M19.9 14.3a8.45 8.45 0 0 1-10.2-10.2 8.5 8.5 0 1 0 10.2 10.2Z"/><path d="M17.6 3.35c.28 1.65.82 2.19 2.47 2.47-1.65.29-2.19.83-2.47 2.48-.29-1.65-.83-2.19-2.48-2.48 1.65-.28 2.19-.82 2.48-2.47Z" stroke-width="1.15"/></g>
+     <g class="theme-sun"><circle cx="12" cy="12" r="4.05"/><path d="M12 2.25v2.1m0 15.3v2.1M2.25 12h2.1m15.3 0h2.1M5.1 5.1l1.49 1.49m10.82 10.82 1.49 1.49M5.1 18.9l1.49-1.49M17.41 6.59l1.49-1.49"/></g>
+    </svg>
+   </button>
+  </div>
  </div>
  <div class="beta-menu-surface" id="beta-menu-surface">
  <div class="beta-menu" id="beta-menu-results" inert aria-hidden="true">
@@ -113,4 +120,4 @@ window.addEventListener('pageshow', () => {
   <details class="card cake-workspaces"><summary>实验工作区</summary><div id="cake-workspaces"></div></details>
  </div>
 </section>
-</main><dialog id="samples"><div class="dialog-head"><h3 id="sample-title">测量样本</h3><button id="close-samples" aria-label="关闭样本">关闭 ×</button></div><p id="sample-stats"></p><pre id="sample-values"></pre><button id="sample-csv">样本 CSV ↓</button></dialog><script src="../kl.js?v=current-five-20261128" defer></script><script src="../app.js?v=current-five-20261128" defer></script><script id="beta-navigation" type="application/json">{"schema_version": 1, "result_sections": [{"id": "bv", "label": "B/V", "status": "available"}, {"id": "aligned", "label": "V/Aligned KL", "status": "available"}, {"id": "kl", "label": "KL", "status": "available"}, {"id": "all", "label": "All", "status": "available"}], "method_revisions": [{"method": "B1", "label": "B1"}, {"method": "B2", "label": "B2"}, {"method": "B3", "label": "B3"}, {"method": "V1", "label": "V1"}, {"method": "V1-no-arch", "label": "V1-no-arch"}]}</script><script src="./beta.js?v=edition-20261129-b-label" defer></script><script src="../beta/edition-link.js?v=edition-20261129" defer></script></body></html>
+</main><dialog id="samples"><div class="dialog-head"><h3 id="sample-title">测量样本</h3><button id="close-samples" aria-label="关闭样本">关闭 ×</button></div><p id="sample-stats"></p><pre id="sample-values"></pre><button id="sample-csv">样本 CSV ↓</button></dialog><script src="../kl.js?v=current-five-20261128" defer></script><script src="../app.js?v=current-five-20261128" defer></script><script id="beta-navigation" type="application/json">{"schema_version": 1, "result_sections": [{"id": "bv", "label": "B/V", "status": "available"}, {"id": "aligned", "label": "V/Aligned KL", "status": "available"}, {"id": "kl", "label": "KL", "status": "available"}, {"id": "all", "label": "All", "status": "available"}], "method_revisions": [{"method": "B1", "label": "B1"}, {"method": "B2", "label": "B2"}, {"method": "B3", "label": "B3"}, {"method": "V1", "label": "V1"}, {"method": "V1-no-arch", "label": "V1-no-arch"}]}</script><script src="./beta.js?v=night-1" defer></script><script src="../beta/edition-link.js?v=edition-20261129" defer></script></body></html>

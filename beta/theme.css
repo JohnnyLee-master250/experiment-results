@@ -1,0 +1,82 @@
+/* Dark palette shared by the dashboard and the charts. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --night-amber: #433723;
+  --night-amber-ink: #edc47f;
+  --night-green-ink: #91dbb3;
+  --night-grid: #34363a;
+  --night-ink: #f4f4f5;
+  --night-label: #dadbdf;
+  --night-line: #3c3e43;
+  --night-link: #81baff;
+  --night-muted: #b1b3bb;
+  --night-page: #101112;
+  --night-panel: #1b1c1f;
+  --night-panel-550: rgba(27, 28, 31, 0.55);
+  --night-panel-651: rgba(27, 28, 31, 0.65098);
+  --night-panel-86: rgba(27, 28, 31, 0.0862745);
+  --night-panel-920: rgba(27, 28, 31, 0.92);
+  --night-quiet: #a1a4ae;
+  --night-rail: #323337;
+  --night-rose-ink: #ff9da8;
+  --night-selected: #f4f4f5;
+  --night-shadow-240: rgba(0, 0, 0, 0.24);
+  --night-shadow-333: rgba(0, 0, 0, 0.333333);
+  --night-strong-line: #555861;
+  --night-strong-line-31: rgba(85, 88, 97, 0.0313725);
+  --night-strong-line-35: rgba(85, 88, 97, 0.035);
+  --night-strong-line-380: rgba(85, 88, 97, 0.38);
+  --night-strong-line-45: rgba(85, 88, 97, 0.045);
+  --night-well: #242528;
+  --night-well-880: rgba(36, 37, 40, 0.88);
+}
+
+/* The control shares the toolbar's status row on both desktop and mobile. */
+.beta .beta-nav-status #theme-toggle {
+  order: 10; display: inline-grid; place-items: center; flex: none;
+  width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+  color: #35373a; background: transparent; cursor: pointer;
+}
+.beta .beta-nav-status #theme-toggle:hover { background: #ededf0; }
+#theme-toggle svg { width: 20px; height: 20px; overflow: visible; }
+#theme-toggle g { transform-origin: 12px 12px; transition: opacity .25s, transform .35s; }
+#theme-toggle .theme-sun, [data-theme=dark] #theme-toggle .theme-moon { opacity: 0; transform: scale(.66) rotate(-22deg); }
+[data-theme=dark] #theme-toggle .theme-sun { opacity: 1; transform: none; }
+[data-theme=dark] body.beta { background: var(--night-page); }
+[data-theme=dark] .beta-header { background: rgb(21 22 23 / 94%); }
+[data-theme=dark] .beta .beta-nav-status #theme-toggle { color: #eeeef0; }
+[data-theme=dark] .beta .beta-nav-status #theme-toggle:hover { background: var(--night-rail); }
+[data-theme=dark] .beta :is(.segments,.dataset-tabs,.beta-sliding-selection) > button:is(.selected,[aria-pressed=true],[aria-current=true]),
+[data-theme=dark] .beta .beta-log-more { color: #161719 !important; }
+[data-theme=dark] .beta :is(.comparison-toggle[aria-pressed=false],.beta-pill:not(:has(input:checked)):not(:has(input:indeterminate))) {
+  color: color-mix(in srgb, var(--color, var(--pill-color)) 42%, #fff);
+}
+[data-theme=dark] svg [stroke="#edf0f4"], [data-theme=dark] svg [stroke="#e7e8ec"],
+[data-theme=dark] svg [stroke="#dce2e8"], [data-theme=dark] svg [stroke="#c9cdd5"] { stroke: var(--night-grid); }
+[data-theme=dark] svg [fill="#f0f2f6"] { fill: var(--night-well); }
+[data-theme=dark] svg :is(circle,rect)[stroke="white"] { stroke: var(--night-panel); }
+[data-theme=dark] svg circle[fill="white"] { fill: var(--night-panel); }
+[data-theme=dark] .comparison-bars [data-generation="new"] { background-image: linear-gradient(90deg,rgba(79,158,113,.19),rgba(79,158,113,.09) 76%,transparent); }
+[data-theme=dark] .comparison-bars [data-generation="old"] { background-image: linear-gradient(90deg,rgba(178,144,66,.19),rgba(178,144,66,.09) 76%,transparent); }
+
+@property --theme-front { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.theme-revealing::view-transition-old(root), .theme-revealing::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
+.theme-revealing::view-transition-new(root) {
+  mask-image: radial-gradient(circle at var(--theme-origin), black max(0px,calc(var(--theme-front) - 60px)), transparent var(--theme-front));
+  animation: theme-bloom .65s cubic-bezier(.24,.64,.25,1) both;
+}
+@keyframes theme-bloom { from { --theme-front: 0px; } to { --theme-front: var(--theme-radius); } }
+.theme-wash { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #theme-toggle g { transition: none; } }
+
+:root[data-theme=dark] { --night-pill-ink: #090a0b; }
+[data-theme=dark] .beta-banner-intro { animation-name: night-banner-settle; }
+@keyframes night-banner-settle {
+  0%, 30% { background: #18364d; color: #e9f3fc; }
+  100% { background: var(--night-well); color: var(--night-label); }
+}
+@media (min-width:761px) and (max-width:1100px) {
+  .beta .beta-main-nav { gap: clamp(10px,2vw,24px); }
+  .beta .beta-nav-status { gap: 6px; }
+  .beta .beta-nav-inner { padding-inline: 18px; }
+}

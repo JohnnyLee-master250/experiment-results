@@ -67,7 +67,8 @@ comparisonColor=function(run,scope=category){
 function betaThemeText(color){
  const m=/^#([0-9a-f]{6})$/i.exec(color||'');if(!m)return '#fff';
  const [r,g,b]=[0,2,4].map(i=>{const v=parseInt(m[1].slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});
- return .2126*r+.7152*g+.0722*b>.42?'#1d1d1f':'#fff';
+ const luminance=.2126*r+.7152*g+.0722*b;
+ return luminance>.42?'#1d1d1f':luminance>.18?'var(--night-pill-ink,#fff)':'#fff';
 }
 function betaTintCharts(){
  $$('#beta-results-view svg [stroke],#beta-results-view svg [fill]').forEach(el=>{for(const attr of ['stroke','fill']){const c=el.getAttribute(attr)?.toLowerCase();if(betaPalette[c])el.setAttribute(attr,betaPalette[c]);}});
