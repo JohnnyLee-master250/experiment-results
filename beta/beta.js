@@ -63,13 +63,23 @@ comparisonColor=function(run,scope=category){
  }
  return curveMethodColors[label]||curveMethodColors[method]||betaSeries.neutral;
 };
-// White labels everywhere except on the one light fill (gold), which takes ink.
-function betaThemeText(color){
- const m=/^#([0-9a-f]{6})$/i.exec(color||'');if(!m)return '#fff';
- const [r,g,b]=[0,2,4].map(i=>{const v=parseInt(m[1].slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});
- const luminance=.2126*r+.7152*g+.0722*b;
- return luminance>.42?'#1d1d1f':luminance>.18?'var(--night-pill-ink,#fff)':'#fff';
+// Keep the chart hue while bringing the button fill up to the white-label contrast limit.
+function betaSeriesFill(color){
+ const hex=/^#([0-9a-f]{6})$/i.exec(color);
+ if(!hex)return '#526c89';
+ const channels=[0,2,4].map(i=>parseInt(hex[1].slice(i,i+2),16));
+ const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+ const luminance=rgb=>rgb.reduce((sum,v,i)=>sum+[.2126,.7152,.0722][i]*linear(v/255),0);
+ // Mix toward white by at most 15%. For bright hues, lower lightness until white reads clearly.
+ let low=-1,high=.15;
+ for(let i=0;i<10;i++){
+  const mix=(low+high)/2;
+  const rgb=channels.map(v=>Math.round(v+(mix<0?v:255-v)*mix));
+  if(luminance(rgb)<=.18)low=mix;else high=mix;
+ }
+ return 'rgb('+channels.map(v=>Math.round(v+(low<0?v:255-v)*low)).join(',')+')';
 }
+
 function betaTintCharts(){
  $$('#beta-results-view svg [stroke],#beta-results-view svg [fill]').forEach(el=>{for(const attr of ['stroke','fill']){const c=el.getAttribute(attr)?.toLowerCase();if(betaPalette[c])el.setAttribute(attr,betaPalette[c]);}});
 }
@@ -285,7 +295,7 @@ function betaDecorateControls(){
   if(label.classList.contains('chip')&&input.dataset.alignedRun)for(const node of label.childNodes)if(node.nodeType===Node.TEXT_NODE&&node.nodeValue.includes('Aligned KL'))node.nodeValue=node.nodeValue.replace('Aligned KL','KL');
   const info=betaControlInfo(label);label.classList.toggle('beta-running',!!info?.ids.some(id=>running.has(id)));
   if(!label.style.getPropertyValue('--color'))label.style.setProperty('--color',label.classList.contains('kl-reference-toggle')?(input.dataset.matchedKind==='same'?'#D55E00':input.dataset.matchedKind==='reduced'?'#6F61A6':'#CC79A7'):'#526c89');
-  const raw=label.style.getPropertyValue('--color').trim().toLowerCase(),color=betaPalette[raw]||raw;label.style.setProperty('--color',color);label.style.setProperty('--pill-text',betaThemeText(color));label.style.removeProperty('color');
+  const raw=label.style.getPropertyValue('--color').trim().toLowerCase(),color=betaPalette[raw]||raw;label.style.setProperty('--color',color);label.style.setProperty('--series-fill',betaSeriesFill(color));label.style.removeProperty('color');
  });
  betaSyncSelectChoices();
 }
@@ -841,7 +851,7 @@ if(typeof document!=='undefined')(()=>{
    const rows=state.catalog.filter(r=>groupName(r)===name);
    const group=document.createElement('section');group.className='comparison-model';group.innerHTML=`<header><h3>${esc(name)}</h3><button class="comparison-group-toggle" data-bar-toggle></button></header><div class="comparison-pills"></div>`;
    const toggle=group.querySelector('[data-bar-toggle]');toggle._rows=rows;toggle.setAttribute('aria-label',name+' 全部曲线');toggle.onclick=()=>{const on=rows.some(r=>!state.selected.has(r.key));rows.forEach(r=>on?state.selected.add(r.key):state.selected.delete(r.key));syncControls();paint();};
-   for(const r of rows){const b=document.createElement('button');b.type='button';b.className='comparison-toggle';b.dataset.comparisonSeries=r.key;b.textContent=state.group==='model'?(r.generation?r.methodLabel:ComparisonModel.display(r)):shortModel(r);b.title=r.label+' / '+r.effort;b.style.setProperty('--color',color(r));b.style.setProperty('--pill-text',betaThemeText(color(r)));b.onclick=()=>{if(state.selected.has(r.key)){state.selected.delete(r.key);b.classList.add('hover-muted');}else state.selected.add(r.key);syncControls();paint();};b.onpointerleave=()=>b.classList.remove('hover-muted');group.lastElementChild.append(b);}
+   for(const r of rows){const b=document.createElement('button');b.type='button';b.className='comparison-toggle';b.dataset.comparisonSeries=r.key;b.textContent=state.group==='model'?(r.generation?r.methodLabel:ComparisonModel.display(r)):shortModel(r);b.title=r.label+' / '+r.effort;b.style.setProperty('--color',color(r));b.style.setProperty('--series-fill',betaSeriesFill(color(r)));b.onclick=()=>{if(state.selected.has(r.key)){state.selected.delete(r.key);b.classList.add('hover-muted');}else state.selected.add(r.key);syncControls();paint();};b.onpointerleave=()=>b.classList.remove('hover-muted');group.lastElementChild.append(b);}
    groups.append(group);
   }syncControls();betaScheduleSliders();
  }
