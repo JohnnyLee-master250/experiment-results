@@ -10,8 +10,6 @@ let focusedRun=null,initialRun=new URL(location).searchParams.get('run');
 let eventLimit=12;
 function requestedBVEdition(){return 'all';}
 let bvEdition=requestedBVEdition();
-function methodLabel(run){if(run?.edition==='bv-20261126')return run.baseMethod||run.method;const label=run?.method_version||run?.method||'';return /^B[0-3]$/.test(label)?label+'-r1':label==='V0'?'V0-r2':label;}
-function methodDisplayLabel(run){const label=methodLabel(run);return ['Sol 6.2','DeepSeek'].includes(run?.model)&&/^B[0-3]-r\d+$/.test(label)?label.split('-r')[0]:label;}
 function isComparison(scope=category){return ['aligned','all','all-with-b01'].includes(scope);}
 function comparisonHasB(scope){return scope==='all'||scope==='all-with-b01';}
 const currentMethods=['B1','B2','B3','V1','V1-no-arch'];
@@ -19,7 +17,6 @@ function isVSeries(run){return ['V1','V1-no-arch'].includes(run.method);}
 function showBVRun(run){
  return currentMethods.includes(run.method)&&(run.edition==='bv-20261126'||run.external_source&&run.method_version===run.method);
 }
-function runCategory(run){return run?.method==='KL'||run?.category==='kl'?'kl':run?.method==='V0'||/^V0-r/.test(run?.method_version||'')?'aligned':'bv';}
 function runById(id){return [...(manifest?.running_runs||[]),...(manifest?.bv_revisions?.runs||[]),...(manifest?.campaign_runs||[])].find(r=>r.id===id);}
 function openRun(dataset,id,push=true){const r=runById(id);return isComparison(runCategory(r))?loadAligned(dataset,id,runCategory(r),push):loadDataset(dataset,true,id,push);}
 function seriesDash(run){return run?.edition?(run.method==='V0'?'10 3 2 3':'4 3'):(DASH[run?.model]||'');}
@@ -441,13 +438,7 @@ function renderNav(){
  $$('[data-dataset]').forEach(b=>b.onclick=()=>category==="kl"?loadKL(b.dataset.dataset):isComparison()?loadAligned(b.dataset.dataset,null,category):loadDataset(b.dataset.dataset,true));
 }
 function allRunningRuns(){
- return [...(manifest?.running_runs||[]),...(manifest?.kl?.running_runs||[]),...(manifest?.cannbot?.running_runs||[])];
-}
-function cakeRunningLink(run,card=false){
- const href='?'+new URLSearchParams({view:'cannbot',cake_dataset:run.dataset,cake_model:run.model});
- const label=esc(run.dataset)+' · '+esc(run.model)+' '+esc(run.effort)+' · CannBot';
- const progress=run.rounds_completed==null?'':` · ${esc(run.rounds_completed)}/${esc(run.round_budget)} 轮`;
- return `<a href="${esc(href)}"${card?' class="running-link"':''}>${card?'<span class="swatch"></span>':''}<strong>${label}</strong>${progress} <span aria-hidden="true">↗</span></a>`;
+ return manifestRunningRuns(manifest);
 }
 function renderRunning(){
  const runs=allRunningRuns();

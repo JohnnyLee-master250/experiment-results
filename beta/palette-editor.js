@@ -294,3 +294,33 @@
  menu.onclick=e=>{const link=e.target.closest('a');if(!link)return;e.preventDefault();show(false);history.replaceState(null,'',link.hash);jump(link.hash)};
  jump(location.hash);
 })();
+
+(() => {
+ const banner=document.querySelector('#beta-live-banner');
+ let loading=false,lastHTML=null;
+ async function refreshBanner(){
+   if(document.hidden||loading)return;
+   loading=true;
+   try{
+     const response=await fetch('./api/v1/index.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+     if(!response.ok)throw Error(response.status);
+     const runs=manifestRunningRuns(await response.json());
+     const html=runningBannerHTML(runs);
+     if(lastHTML!==html){
+       banner.innerHTML=html;
+       for(const link of banner.querySelectorAll('a'))link.href='./'+link.getAttribute('href');
+       lastHTML=html;
+     }
+     if(banner.hidden&&runs.length)banner.classList.add('beta-banner-intro');
+     banner.hidden=false;
+   }catch{
+     if(!lastHTML){
+       banner.innerHTML='运行状态暂不可用 <a href="./?view=queue">查看队列 ↗</a>';
+       banner.hidden=false;
+     }
+   }finally{loading=false}
+ }
+ refreshBanner();
+ setInterval(refreshBanner,60000);
+ document.addEventListener('visibilitychange',refreshBanner);
+})();
