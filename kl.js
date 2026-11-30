@@ -84,6 +84,12 @@ function klEpochs(points){
 }
 function klChart(target,points,label,maxX,selectable=false,axisTicks=new Map()){
  points=klEpochs(points);
+ let epoch,bestInEpoch=null;
+ for(const p of points){
+  if(epoch!==p.epoch){bestInEpoch=null;epoch=p.epoch;}
+  if(p.eligible!==false&&Number.isFinite(p.y)&&p.y>0)bestInEpoch=Math.min(bestInEpoch??p.y,p.y);
+  p.best=bestInEpoch;
+ }
  const el=$(target);configureRoundBrush(el,null);
  const values=points.filter(p=>Number.isFinite(p.y)&&p.y>0);
  if(axisMode!=='round'){
