@@ -820,7 +820,7 @@ if(typeof document!=='undefined')(()=>{
    }
    return best?.key;
   }
-  return state.catalog.find(r=>r.model==='Astra 6.2'&&r.version==='KL')?.key||state.catalog[0]?.key;}
+  return optimalKey;}
  function toggleState(button,rows){const n=rows.filter(r=>state.selected.has(r.key)).length;button.textContent=n===rows.length?'全部':n?'部分':'关闭';button.setAttribute('aria-pressed',n===rows.length?'true':n?'mixed':'false');}
  function syncControls(){
   host.querySelectorAll('[data-comparison-series]').forEach(b=>b.setAttribute('aria-pressed',String(state.selected.has(b.dataset.comparisonSeries))));
