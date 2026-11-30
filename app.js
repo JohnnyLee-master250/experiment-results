@@ -76,8 +76,21 @@ function date(v,short=false){if(!v)return '—';return new Intl.DateTimeFormat('
 function badge(s){return `<span class="badge ${esc(s)}">${esc(LABELS[s]||s)}</span>`;}
 function selected(){return data.runs.filter(r=>visible.has(r.id)&&r.method!=='B0');}
 function usable(r){return r.method!=='B0'&&(axisMode==='round'?(r.search.length>0||r.formal):r.search.some(p=>p.axes));}
-function value(p){return p.timing?.p50_ms??null;}
-function candidates(r){return r.search.filter(p=>p.timing&&p.role==='candidate');}
+function value(p){return p.status==='passed' && p.role!=='b0' && p.counted!==false ? p.timing?.p50_ms??null : null;}
+function pointStatus(p){
+ if(p.disposition==='discarded'||p.status==='discarded')return '已作废';
+ if(p.stage==='compile'||p.stage==='build')return '编译失败';
+ if(p.correctness_passed===false&&(p.stage==='validate'||p.stage==='correctness'))return '正确性失败';
+ if(p.stage==='performance'&&p.correctness_passed===true)return '正确，未过性能门槛';
+ return ({passed:'通过',failed:'候选失败',excluded:'不计入预算',unclassified:'归因待核实',infrastructure:'基础设施异常'})[p.status]||'缺少计时';
+}
+function emptyMeasurementMark(p,x,y,color){
+ const title='<title>'+esc('r'+p.round+' · '+(p.status==='passed'?'缺少有效计时':pointStatus(p)))+'</title>';
+ return p.correctness_passed===false&&(p.stage==='validate'||p.stage==='correctness')
+  ? '<path data-failed-round="'+p.round+'" d="M'+(x-3)+','+(y-3)+'l6 6m0 -6l-6 6" fill="none" stroke="'+color+'">'+title+'</path>'
+  : '<circle data-outcome-round="'+p.round+'" cx="'+x+'" cy="'+y+'" r="2.6" stroke="'+color+'" fill="none">'+title+'</circle>';
+}
+function candidates(r){return r.search.filter(p=>value(p)>0&&p.role==='candidate');}
 function series(r){
  let best=null;
  return r.search.map(p=>{if(p.timing&&value(p)>0)best=best==null?value(p):Math.min(best,value(p));return {...p,y:mode==='best'?best:value(p)};});
@@ -85,7 +98,7 @@ function series(r){
 function showNotice(s){$('#notice').hidden=!s;$('#notice').textContent=s;}
 function withModelSlots(data){
  if(!Array.isArray(data.slots)||!Array.isArray(data.runs))return data;
- const key=r=>JSON.stringify([r.dataset,r.model,r.method,r.method_version,r.edition]);
+ const key=r=>JSON.stringify([r.dataset,r.model,r.method,r.method_version,r.effort,r.method==='CAKE'?null:r.edition]);
  const occupied=new Set(data.runs.map(key));
  return {...data,runs:[...data.runs,...data.slots.filter(r=>!occupied.has(key(r)))]};
 }
@@ -551,23 +564,23 @@ function renderSummary(){
  $('#summary tbody').innerHTML=data.runs.filter(r=>r.method!=='B0').map(r=>{
   const best=r.search.find(p=>p.round===r.search_best_round),range=best?.timing?`${fmt(best.timing.p10_ms,4)}–${fmt(best.timing.p90_ms,4)}`:'—';
   const group=previous&&previous!==r.model?'group-line':'';previous=r.model;
-  return `<tr class="${group}" style="--color:${comparisonColor(r,'bv')}"><td><input class="row-check" type="checkbox" data-row="${r.id}" aria-label="显示 ${r.model} ${r.method}" ${visible.has(r.id)?'checked':''} ${usable(r)?'':'disabled'}></td><td><span class="model-label">${r.model}</span><span class="effort-label">${esc(r.effort)}</span></td><td><span class="swatch"></span> ${methodDisplayLabel(r)}</td><td>${badge(r.status)}</td><td>${r.reported_attempts} / ${r.budget}</td><td class="date">${date(r.finished_at)}</td><td class="num">${fmt(r.search_best_ms)}</td><td class="num">${range}</td><td class="num">${fmt(r.formal?.p50_ms)}</td><td class="num">${r.formal&&r.formal_pytorch?fmt(r.formal_pytorch.p50_ms/r.formal.p50_ms,3)+'×':'—'}</td></tr>`;
+  return `<tr class="${group}" style="--color:${comparisonColor(r,'bv')}"><td><input class="row-check" type="checkbox" data-row="${r.id}" aria-label="显示 ${r.model} ${r.method}" ${visible.has(r.id)?'checked':''} ${usable(r)?'':'disabled'}></td><td><span class="model-label">${r.model}</span><span class="effort-label">${esc(r.effort)}</span></td><td><span class="swatch"></span> ${methodDisplayLabel(r)}</td><td>${badge(r.status)}</td><td>${r.native_attempts??r.reported_attempts} / ${r.budget}</td><td class="date">${date(r.finished_at)}</td><td class="num">${fmt(r.search_best_ms)}</td><td class="num">${range}</td><td class="num">${fmt(r.formal?.p50_ms)}</td><td class="num">${r.formal&&r.formal_pytorch?fmt(r.formal_pytorch.p50_ms/r.formal.p50_ms,3)+'×':'—'}</td></tr>`;
  }).join('');
  $$('[data-row]').forEach(e=>e.onchange=()=>toggle(e.dataset.row,e.checked));
 
 }
 function roundRows(){
  const filter=$('#round-run').value,st=$('#round-status').value;
- return selected().filter(r=>filter==='all'||r.id===filter).flatMap(r=>r.search.filter(p=>st==='all'||p.status===st).map(p=>({r,p}))).sort((a,b)=>a.p.round-b.p.round||MODELS.indexOf(a.r.model)-MODELS.indexOf(b.r.model)||METHODS.indexOf(a.r.method)-METHODS.indexOf(b.r.method));
+ return selected().filter(r=>filter==='all'||r.id===filter).flatMap(r=>[...r.search,...(r.excluded_attempts||[]),...(r.formal?[{formal:true,round:'Final',role:'final',status:'passed',review:'independent',timing:r.formal,pytorch:r.formal_pytorch,axes:r.formal_axes,job_id:r.formal_job_id,stage:'final',finished_at:r.formal_finished_at}]:[])].filter(p=>st==='all'||p.status===st).map(p=>({r,p}))).sort((a,b)=>(a.p.formal?Infinity:a.p.round??a.p.native_number)-(b.p.formal?Infinity:b.p.round??b.p.native_number)||MODELS.indexOf(a.r.model)-MODELS.indexOf(b.r.model)||METHODS.indexOf(a.r.method)-METHODS.indexOf(b.r.method));
 }
 function renderRoundSelector(){const current=$('#round-run').value;$('#round-run').innerHTML='<option value="all">全部已选曲线</option>'+selected().map(r=>`<option value="${r.id}">${r.model} · ${methodDisplayLabel(r)}</option>`).join('');if(selected().some(r=>r.id===current))$('#round-run').value=current;}
 function renderRounds(){
  const rows=roundRows();$('#round-count').textContent=`${rows.length} 条`;
  $('#rounds tbody').innerHTML=rows.map(({r,p})=>{
-  const m=p.timing,status={passed:'通过',failed:'失败',excluded:'基础设施中断'}[p.status];
-  return `<tr><td>${r.model}</td><td>${methodDisplayLabel(r)}</td><td>${p.round}${p.role==='b0'?' · 初始':''}</td><td>${status||'—'}</td><td class="date">${{saved:'已保存',pending:'待完成',not_required:'不适用',historical:'历史记录'}[p.review]||'—'}</td><td class="num">${fmt(m?.p50_ms)}</td><td class="num">${fmt(m?.p10_ms)}</td><td class="num">${fmt(m?.p90_ms)}</td><td class="num">${m?`<button class="sample-button" data-sample="${r.id}|${p.round}" aria-label="${r.model} ${r.method} 第 ${p.round} 轮样本">${m.sample_count}</button>`:'—'}</td><td class="num">${fmt(p.pytorch?.p50_ms)}</td><td class="num">${m&&p.pytorch?fmt(p.pytorch.p50_ms/m.p50_ms,3)+'×':'—'}</td></tr>`;
+  const m=p.timing,status=pointStatus(p);
+  return `<tr><td>${r.model}</td><td>${methodDisplayLabel(r)}</td><td>${p.round??('原生 '+p.native_number)}${p.role==='b0'?' · 初始':''}</td><td>${status||'—'}</td><td class="date">${{saved:'已保存',pending:'待完成',not_required:'不适用',historical:'历史记录',independent:'独立终验'}[p.review]||'未见回执'}</td><td class="num">${fmt(m?.p50_ms)}</td><td class="num">${fmt(m?.p10_ms)}</td><td class="num">${fmt(m?.p90_ms)}</td><td class="num">${m?`<button class="sample-button" data-sample="${r.id}|${p.round}" aria-label="${r.model} ${r.method} 第 ${p.round} 轮样本">${m.sample_count}</button>`:'—'}</td><td class="num">${fmt(p.pytorch?.p50_ms)}</td><td class="num">${m&&p.pytorch?fmt(p.pytorch.p50_ms/m.p50_ms,3)+'×':'—'}</td></tr>`;
  }).join('')||'<tr><td colspan="11" class="empty">没有符合筛选条件的数据</td></tr>';
- $$('[data-sample]').forEach(b=>b.onclick=()=>{const[id,n]=b.dataset.sample.split('|'),r=data.runs.find(r=>r.id===id),p=r.search.find(p=>p.round===+n);openMeasurement(measurementInfo(r,{...p,y:value(p)},{color:comparisonColor(r,'bv')}));});
+ $$('[data-sample]').forEach(b=>b.onclick=()=>{const[id,n]=b.dataset.sample.split('|'),r=data.runs.find(r=>r.id===id),p=n==='Final'?{formal:true,timing:r.formal,status:'passed'}:r.search.find(p=>p.round===+n);openMeasurement(measurementInfo(r,{...p,y:value(p)},{color:comparisonColor(r,'bv')}));});
 }
 function renderAll(){if(!data)return;axisControls();renderControls();renderSummary();renderRoundSelector();renderRounds();renderCharts();}
 function ticks(lo,hi,count){
@@ -639,8 +652,8 @@ function renderChart(el,detail){
   for(const p of pts){
    if(p.timing&&scale.valid(value(p))){
     svg+=`<circle${measurementMarker(measurementInfo(r,{...p,y:value(p)}))} cx="${sx(p.round)}" cy="${sy(value(p))}" r="${detail?2.5:1.9}" fill="${col}" opacity="${mode==='raw'?'.72':'.34'}"/>`;
-   }else if(p.status==='failed'){
-    const yy=top+h-5;svg+=`<path d="M${sx(p.round)-2},${yy-2}l4 4m0 -4l-4 4" fill="none" stroke="${col}" opacity=".6"/>`;
+   }else{
+    svg+=emptyMeasurementMark(p,sx(p.round),top+h-5,col);
    }
   }
   if(r.formal&&scale.valid(r.formal.p50_ms))svg+=`<path${measurementMarker(measurementInfo(r,{formal:true,y:r.formal.p50_ms,timing:r.formal}))} class="formal-star" d="${star(sx(finalAt),sy(r.formal.p50_ms),detail?6:5)}" fill="${col}" stroke="white" stroke-width=".7"/>`;
@@ -685,9 +698,8 @@ function download(filename,content,type){
 }
 function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
 $('#csv').onclick=()=>{
- const head=['dataset','model','effort','method','round','role','status','review','p50_ms','p10_ms','p90_ms','samples','pytorch_p50_ms','pytorch_speedup','finished_at','elapsed_seconds','reported_tokens'];
- const rows=roundRows().map(({r,p})=>[data.id,r.model,r.effort,methodLabel(r),p.round,p.role,p.status,p.review,p.timing?.p50_ms,p.timing?.p10_ms,p.timing?.p90_ms,p.timing?.sample_count,p.pytorch?.p50_ms,p.timing&&p.pytorch?p.pytorch.p50_ms/p.timing.p50_ms:null,r.finished_at,p.axes?.elapsed_s,p.axes?.tokens]);
- selected().filter(r=>$('#round-run').value==='all'||$('#round-run').value===r.id).forEach(r=>{if(r.formal&&['all','passed'].includes($('#round-status').value))rows.push([data.id,r.model,r.effort,methodLabel(r),'Final','candidate','passed','independent',r.formal.p50_ms,r.formal.p10_ms,r.formal.p90_ms,r.formal.sample_count,r.formal_pytorch?.p50_ms,r.formal_pytorch?r.formal_pytorch.p50_ms/r.formal.p50_ms:null,r.finished_at,r.formal_axes?.elapsed_s,r.formal_axes?.tokens]);});
+ const head=['dataset','model','effort','method','round','role','status','review','p50_ms','p10_ms','p90_ms','sample_count','pytorch_p50_ms','pytorch_speedup','attempt_finished_at','elapsed_seconds','reported_tokens','run_id','job_id','native_attempt','selected_native_attempt','stage','counted','run_finished_at'];
+ const rows=roundRows().map(({r,p})=>[data.id,r.model,r.effort,methodLabel(r),p.round,p.role,p.status,p.review,p.timing?.p50_ms,p.timing?.p10_ms,p.timing?.p90_ms,p.timing?.sample_count,p.pytorch?.p50_ms,p.timing&&p.pytorch?p.pytorch.p50_ms/p.timing.p50_ms:null,p.finished_at,p.axes?.elapsed_s,p.axes?.tokens,r.id,p.job_id,p.native_number,r.selected_round,p.stage,p.formal?false:p.counted,r.finished_at]);
  download(`${data.id}-selected.csv`,'\ufeff'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
 };
 $('#json').onclick=()=>download(`${data.id}-complete.json`,JSON.stringify(data,null,2),'application/json');
@@ -870,7 +882,7 @@ function sampleBandSVG(points,x,y,color,scope,key,best=false){
 }
 function measurementInfo(run,point,extra={}){
  const kl=run.method==='KL'||run.baseMethod==='KL'||extra.kl;
- return {dataset:datasetId,run:run.id,model:run.model||run.name,effort:run.effort||'',method:kl?'KL':methodDisplayLabel(run),round:point.round,apply:point.apply,inner:point.inner_sequence,center:point.y??point.timing?.p50_ms??point.latency_ms,timing:point.timing||null,formal:!!point.formal,...extra};
+ return {dataset:datasetId,run:run.id,model:run.model||run.name,effort:run.effort||'',method:kl?'KL':methodDisplayLabel(run),round:point.round,apply:point.apply,inner:point.inner_sequence,center:point.y??point.timing?.p50_ms??point.latency_ms,timing:point.timing||null,protocol:point.protocol||run.timing_protocol||null,formal:!!point.formal,...extra};
 }
 function measurementLabel(info){if(info.pointLabel)return [info.model,info.method,info.pointLabel].join(' · ');return [info.model,info.method,info.formal?'Final':info.apply?`A${info.apply}${info.round?' · r'+info.round:''}${info.inner?' · #'+info.inner:''}`:'r'+info.round].filter(Boolean).join(' · ');}
 function measurementKey(info){return [info.dataset,info.run,info.formal?'formal':info.apply||'',info.pointKey??(info.inner||info.round||'delivered')].join('|');}
@@ -950,9 +962,9 @@ function openMeasurement(info){
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('click',e=>{if(e.target===dialog)close();});dialog._close=close;
  }
  const s=sampleStats(info.timing),centerLabel='P50';
- dialog.innerHTML=`<div class="measurement-sheet"><button class="measurement-close" aria-label="关闭测量详情">×</button><header><p>${esc(info.dataset+' · '+info.method)}</p><h2 id="measurement-title">${esc(info.model)}${info.effort?' <small>'+esc(info.effort)+'</small>':''} <span>${info.pointLabel?esc(info.pointLabel):info.formal?'Final':info.apply?'Apply '+info.apply+' · '+(info.round?'r'+info.round:info.inner?'#'+info.inner:'交付'):'r'+info.round}</span></h2><div class="measurement-metrics"><span><b>${fmt(info.center)}</b>ms · ${centerLabel}</span>${s?`<span><b>${s.n}</b>samples</span><span><b>${fmt(s.min)}–${fmt(s.max)}</b>最快–最慢 ms</span><span><b>${fmt(s.p10)}–${fmt(s.p90)}</b>P10–P90 ms</span>`:''}</div></header>${measurementPlots(info)}${s?'<button class="measurement-download">样本 CSV ↓</button>':''}</div>`;
+ dialog.innerHTML=`<div class="measurement-sheet"><button class="measurement-close" aria-label="关闭测量详情">×</button><header><p>${esc(info.dataset+' · '+info.method)}</p><h2 id="measurement-title">${esc(info.model)}${info.effort?' <small>'+esc(info.effort)+'</small>':''} <span>${info.pointLabel?esc(info.pointLabel):info.formal?'Final':info.apply?'Apply '+info.apply+' · '+(info.round?'r'+info.round:info.inner?'#'+info.inner:'交付'):'r'+info.round}</span></h2><div class="measurement-metrics"><span><b>${fmt(info.center)}</b>ms · ${centerLabel}</span>${info.protocol?`<span>${esc(info.protocol)}</span>`:""}${s?"":"<span>仅有摘要</span>"}${s?`<span><b>${s.n}</b>samples</span><span><b>${fmt(s.min)}–${fmt(s.max)}</b>最快–最慢 ms</span><span><b>${fmt(s.p10)}–${fmt(s.p90)}</b>P10–P90 ms</span>`:''}</div></header>${measurementPlots(info)}${s?'<button class="measurement-download">样本 CSV ↓</button>':''}</div>`;
  dialog.querySelector('.measurement-close').onclick=dialog._close;
- if(s)dialog.querySelector('.measurement-download').onclick=()=>{let group=1,end=s.groups[0];const rows=s.samples.map((v,i)=>{while(i>=end){end+=s.groups[group++];}return [i+1,group,v].join(',');});download(`${info.dataset}-${info.model}-${info.method}-${info.pointKey!=null?'eval'+info.pointKey:info.round||'apply'+info.apply}-samples.csv`,'sample,group,latency_ms\n'+rows.join('\n'),'text/csv');};
+ if(s)dialog.querySelector('.measurement-download').onclick=()=>{let group=1,end=s.groups[0];const rows=s.samples.map((v,i)=>{while(i>=end){end+=s.groups[group++];}return [i+1,group,v].join(',');});download(`${info.dataset}-${info.model}-${info.method}-${info.pointKey!=null?'eval'+info.pointKey:info.formal?'Final':info.round??('apply'+info.apply)}-samples.csv`,'sample,group,latency_ms\n'+rows.join('\n'),'text/csv');};
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;document.body.classList.add('measurement-modal-open');dialog.querySelector('.measurement-close').focus({preventScroll:true});
 }
 

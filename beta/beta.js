@@ -179,7 +179,9 @@ function betaBindQueueLinks(){
 function betaSync(){
  if(!manifest)return;
  betaMenus();betaQueueTable();betaShowView(betaView);
- $('#beta-completed-total').textContent=(manifest.workspaces?.rows||[]).filter(r=>r.status==='complete').length;
+ const workspaces=manifest.workspaces?.rows||[];
+ $('#beta-completed-total').textContent=workspaces.filter(r=>r.status==='complete'&&r.independently_complete===true).length;
+ const endedTotal=$('#beta-ended-total');if(endedTotal)endedTotal.textContent=workspaces.filter(r=>r.status==='ended').length;
  const betaRunningCount=allRunningRuns().length;
  $('#beta-running-total').textContent=betaRunningCount;
  // The pulse dot means live work; it stays out of the way when nothing is running.
@@ -664,7 +666,7 @@ const ComparisonModel=(()=>{
  const version=r=>r.method==='KL'?'KL':r.method_version||(/^B[0-3]$/.test(r.method)?r.method+'-r1':r.method==='V0'?'V0-r2':r.method);
  const key=r=>[r.model,r.effort||'',version(r)].join('|');
  const supported=r=>r.method==='KL'||r.method==='CAKE'||showBVRun(r);
- const points=r=>r.method==='CAKE'?(r.evaluations||[]).filter(p=>p.counted!==false&&Number.isInteger(p.evaluation_index)&&Number.isInteger(p.round)).map(p=>({round:p.round,latency:p.outcome==='passed'?p.latency_ms:null})):r.method==='KL'?(r.aligned?.points||[]).filter(p=>p.counted).map(p=>({round:p.round,latency:p.accepted&&p.status==='passed'?p.latency_ms:null})): (r.search||[]).map(p=>({round:p.round,latency:p.status==='passed'?p.timing?.p50_ms:null}));
+ const points=r=>r.method==='CAKE'?(r.evaluations||[]).filter(p=>p.counted!==false&&Number.isInteger(p.evaluation_index)&&Number.isInteger(p.round)).map(p=>({round:p.evaluation_index,latency:p.eligible!==false&&p.outcome==='passed'?p.latency_ms:null})):r.method==='KL'?(r.aligned?.points||[]).filter(p=>p.counted).map(p=>({round:p.round,latency:p.accepted&&p.status==='passed'?p.latency_ms:null})): (r.search||[]).map(p=>({round:p.round,latency:p.status==='passed'?p.timing?.p50_ms:null}));
  const display=r=>{const v=version(r);return r.model!=='Astra 6.2'&&/^B\d-r\d+$/.test(v)?v.split('-r')[0]:v;};
  function measure(r,n){
   if(!r)return {value:null,state:'不适用',coverage:0};
@@ -792,7 +794,7 @@ if(typeof document!=='undefined')(()=>{
  const num=v=>v>=1000?v.toLocaleString('en',{maximumFractionDigits:1}):Number(v.toPrecision(5)).toString();
  const shortModel=s=>s.model==='DeepSeek'?'DeepSeek':s.model;
  const label=s=>s.generation?s.label:shortModel(s)+' · '+ComparisonModel.display(s);
- host.innerHTML=`<section class="comparison-settings" aria-label="对比设置"><div class="comparison-setting"><label for="comparison-round">截止轮次</label><div class="comparison-cutoff"><input id="comparison-round" type="range" min="5" max="${maxRound}" step="1" value="${maxRound}" aria-label="截止轮次"><output id="comparison-round-value">r${maxRound}</output></div></div><div class="comparison-setting comparison-reference"><label for="comparison-baseline">参照基线</label><select id="comparison-baseline" aria-label="参照基线"></select></div><button class="chart-reset" id="comparison-reset" aria-label="重置结果对比" title="重置">↻</button></section><section class="comparison-selection"><div class="comparison-selection-head"><div class="comparison-selection-title"><strong>对比任务</strong><span id="comparison-selected-count"></span></div><div class="comparison-selection-actions"><div class="segments" aria-label="对比任务分组"><button data-bar-group="model" class="selected" aria-pressed="true">按模型</button><button data-bar-group="task" aria-pressed="false">按任务</button></div><button id="comparison-all" class="comparison-group-toggle" aria-pressed="true">全部</button></div></div><div id="comparison-series-body" class="comparison-series-body open"><div><div id="comparison-series" class="comparison-series"></div></div></div></section><div class="comparison-caption"><div class="segments comparison-layout" aria-label="对比图组织"><button data-bar-layout="kernel" class="selected" aria-pressed="true">按 Kernel</button><button data-bar-layout="task" aria-pressed="false">按任务</button></div><span id="comparison-measure-label">最快 P50 · ms ↓</span><span title="(本组延迟 / 基线延迟 − 1) × 100。延迟使用 P50，CAKE按候选所属轮次取最快有效评测，详见各组计时协议；百分比仅表示所示数值比，环境与计时口径有差异。">− 更快 / + 更慢 <span aria-hidden="true">ⓘ</span></span></div><div id="comparison-loading" role="status"></div><div id="comparison-grid" class="comparison-grid"></div>`;
+ host.innerHTML=`<section class="comparison-settings" aria-label="对比设置"><div class="comparison-setting"><label for="comparison-round">截止候选评测次数</label><div class="comparison-cutoff"><input id="comparison-round" type="range" min="5" max="${maxRound}" step="1" value="${maxRound}" aria-label="截止轮次"><output id="comparison-round-value">r${maxRound}</output></div></div><div class="comparison-setting comparison-reference"><label for="comparison-baseline">参照基线</label><select id="comparison-baseline" aria-label="参照基线"></select></div><button class="chart-reset" id="comparison-reset" aria-label="重置结果对比" title="重置">↻</button></section><section class="comparison-selection"><div class="comparison-selection-head"><div class="comparison-selection-title"><strong>对比任务</strong><span id="comparison-selected-count"></span></div><div class="comparison-selection-actions"><div class="segments" aria-label="对比任务分组"><button data-bar-group="model" class="selected" aria-pressed="true">按模型</button><button data-bar-group="task" aria-pressed="false">按任务</button></div><button id="comparison-all" class="comparison-group-toggle" aria-pressed="true">全部</button></div></div><div id="comparison-series-body" class="comparison-series-body open"><div><div id="comparison-series" class="comparison-series"></div></div></div></section><div class="comparison-caption"><div class="segments comparison-layout" aria-label="对比图组织"><button data-bar-layout="kernel" class="selected" aria-pressed="true">按 Kernel</button><button data-bar-layout="task" aria-pressed="false">按任务</button></div><span id="comparison-measure-label">最快 P50 · ms ↓</span><span title="(本组延迟 / 基线延迟 − 1) × 100。延迟使用 P50，CAKE按计入预算的候选评测序号截取，详见各组计时协议；百分比仅表示所示数值比，环境与计时口径有差异。">− 更快 / + 更慢 <span aria-hidden="true">ⓘ</span></span></div><div id="comparison-loading" role="status"></div><div id="comparison-grid" class="comparison-grid"></div>`;
  const optimalKey='@optimal-by-model';
  const slider=host.querySelector('#comparison-round'),baseline=host.querySelector('#comparison-baseline'),status=host.querySelector('#comparison-loading');
  const originalHint=host.querySelector('.comparison-caption span[title]').title;
@@ -953,8 +955,8 @@ window.cannbotDashboard=(()=>{
  const root=()=>document.querySelector('#beta-cannbot-view');
  const q=id=>root().querySelector(id);
 
- const labels={prepared:'待运行',not_run:'待运行',queued:'等待中',waiting:'等待中',paused:'暂停',running:'运行中',complete:'已完成',blocked:'暂停'};
- const outcomes={passed:'通过',failed:'候选失败'};
+ const labels={prepared:'待运行',not_run:'待运行',queued:'等待中',waiting:'等待中',paused:'暂停',running:'运行中',complete:'已完成',blocked:'受阻',ended:'已结束'};
+ const outcomes={passed:'通过',failed:'候选失败',candidate_failure:'候选失败',infrastructure_error:'基础设施异常',discarded:'已作废',attribution_pending:'待归因'};
  const rounds=run=>run.rounds_completed??(run.started_at?'—':0);
  const fmt=value=>value==null?'—':Number(value).toLocaleString('en-US',{maximumFractionDigits:4});
  function choice(container,values,selected,onSelect){
@@ -974,11 +976,11 @@ window.cannbotDashboard=(()=>{
  const views=new Map();
  function chartRun(run,color=comparisonColor({...run,baseMethod:'CAKE'},'cake')){
   const points=(run.evaluations||[]).filter(p=>p.counted!==false&&Number.isInteger(p.evaluation_index)).map(p=>{
-   const y=p.outcome==='passed'&&Number.isFinite(p.latency_ms)&&p.latency_ms>0?p.latency_ms:null;
+   const y=p.eligible!==false&&p.outcome==='passed'&&Number.isFinite(p.latency_ms)&&p.latency_ms>0?p.latency_ms:null;
    const name='评测 '+p.evaluation_index+' · 第 '+(p.round??'—')+' 轮 · 候选 '+(p.candidate??'—');
    const timing=p.timing||(p.samples_ms?.length?{samples_ms:p.samples_ms,sample_count:p.samples_ms.length,statistic:'p50'}:null);
    const measurement=y==null?null:measurementInfo(run,{round:p.round,y,timing},{dataset:run.dataset,method:'CannBot',color,pointKey:p.evaluation_index,pointLabel:name,statisticLabel:'P50'});
-   return {index:p.evaluation_index,round:p.round,candidate:p.candidate,name,y,timing,measurement,axes:p.axes,status:p.outcome};
+   return {...p,index:p.evaluation_index,round:p.round,candidate:p.candidate,name,y,timing,measurement,axes:p.axes,status:p.disposition||p.outcome};
   }).sort((a,b)=>a.index-b.index);
   return {id:run.id,name:run.model+' · CannBot',model:run.model,method:'CannBot',baseMethod:'CannBot',effort:run.effort,color,points,available:points.length>0};
  }
@@ -1058,14 +1060,15 @@ window.cannbotDashboard=(()=>{
   choice(q('#cake-datasets'),snapshot.datasets,dataset,value=>{dataset=value;locationState();render();});
   choice(q('#cake-models'),models,model,value=>{model=value;const view=views.get(dataset);if(view)view.visible=new Set(snapshot.runs.filter(r=>r.dataset===dataset&&r.model===model&&r.evaluations?.length).map(r=>r.id));locationState();render();});
   const run=snapshot.runs.find(r=>r.dataset===dataset&&r.model===model);
-  q('#cake-phase').textContent=run.status==='not_run'?labels.not_run:snapshot.paused?(run.started_at?'已暂停':'准备已暂停 · 等待框架更新'):labels[run.status]||run.status;
+  q('#cake-phase').textContent=['complete','ended','not_run'].includes(run.status)?labels[run.status]:snapshot.paused?(run.started_at?'已暂停':'准备已暂停 · 等待框架更新'):labels[run.status]||run.status;
   q('#cake-json').href=(document.body.dataset.apiBase||'./')+'api/v1/cannbot.json';
-  const metrics=[['已结算有效轮',`${rounds(run)} / ${run.round_budget}`],['有效评测',fmt(run.valid_evaluations)],['累计时间',run.net_seconds==null?'—':fmt(run.net_seconds/60)+' min'],['累计 token',fmt(run.total_tokens)]];
+  const coverage=(value,status)=>status==='complete'?value:value+' · '+(status==='partial'||status==='incomplete'?'部分覆盖':'覆盖未知');
+  const metrics=[['已结算有效轮',`${rounds(run)} / ${run.round_budget}`],['有效评测',fmt(run.valid_evaluations)],['累计时间',coverage(run.net_seconds==null?'—':fmt(run.net_seconds/60)+' min',run.time_coverage)],['累计 token',coverage(fmt(run.total_tokens),run.token_coverage)]];
   q('#cake-metrics').innerHTML=metrics.map(([label,value])=>`<div class="card cake-metric"><span>${label}</span><strong>${value}</strong></div>`).join('');
-  drawChart();q('#cake-evaluation-count').textContent=run.evaluations.length+' 次';
-  q('#cake-evaluations').innerHTML=run.evaluations.length?`<table><thead><tr><th>评测</th><th>轮次 / 候选</th><th>状态</th><th>P50 ms</th></tr></thead><tbody>${run.evaluations.map(p=>`<tr><td>${p.evaluation_index==null?'—':p.evaluation_index}</td><td>${p.round??'—'} / ${p.candidate??'—'}</td><td>${outcomes[p.outcome]}</td><td>${fmt(p.latency_ms)}</td></tr>`).join('')}</tbody></table>`:'<div class="cake-empty"><span class="cake-empty-mark">—</span><strong>尚无已结算的有效轮</strong></div>';
+  drawChart();q('#cake-evaluation-count').textContent=run.evaluations.length+' 条记录 · '+run.evaluations.filter(p=>p.counted!==false&&p.evaluation_index!=null).length+' 次计入预算';
+  q('#cake-evaluations').innerHTML=run.evaluations.length?`<table><thead><tr><th>评测</th><th>轮次 / 候选</th><th>状态</th><th>P50 ms</th></tr></thead><tbody>${run.evaluations.map(p=>`<tr><td>${p.evaluation_index==null?'—':p.evaluation_index}</td><td>${p.round??'—'} / ${p.candidate??'—'}</td><td>${outcomes[p.disposition||p.outcome]||esc(p.outcome)}</td><td>${fmt(p.latency_ms)}</td></tr>`).join('')}</tbody></table>`:'<div class="cake-empty"><span class="cake-empty-mark">—</span><strong>尚无已结算的有效轮</strong></div>';
   const rows=snapshot.runs.filter(r=>scope==='all'||r.dataset===dataset);
-  q('#cake-tasks').innerHTML=`<table><thead><tr><th>Kernel</th><th>模型 / effort</th><th>状态</th><th>有效轮</th><th>有效评测</th><th>开始 SGT</th><th>完成 SGT</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.dataset)}</td><td><span class="cake-model-dot" style="background:${modelSeriesColor(r.model)}"></span>${esc(r.model)} <small>${esc(r.effort)}</small></td><td><span class="status ${r.status==='complete'?'complete':'not_run'}">${labels[r.status]||esc(r.status)}</span></td><td>${rounds(r)} / ${r.round_budget}</td><td>${r.valid_evaluations}</td><td>${date(r.started_at)}</td><td>${date(r.finished_at)}</td></tr>`).join('')}</tbody></table>`;
+  q('#cake-tasks').innerHTML=`<table><thead><tr><th>Kernel</th><th>模型 / effort</th><th>状态</th><th>有效轮</th><th>有效评测</th><th>开始 SGT</th><th>完成 SGT</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.dataset)}</td><td><span class="cake-model-dot" style="background:${modelSeriesColor(r.model)}"></span>${esc(r.model)} <small>${esc(r.effort)}</small></td><td><span class="status ${esc(r.status)}">${labels[r.status]||esc(r.status)}</span></td><td>${rounds(r)} / ${r.round_budget}</td><td>${r.valid_evaluations}</td><td>${date(r.started_at)}</td><td>${date(r.finished_at)}</td></tr>`).join('')}</tbody></table>`;
   q('#cake-workspaces').innerHTML=rows.map(r=>`<div class="cake-workspace-row"><strong>${esc(r.dataset)} · ${esc(r.model)}</strong><code>${esc(r.workspace_path||"—")}</code><button type="button" ${r.workspace_path?"":"disabled"} data-cake-copy="${esc(r.id)}">复制</button></div>`).join('');
   root().querySelectorAll('[data-cake-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(snapshot.runs.find(r=>r.id===b.dataset.cakeCopy).workspace_path);b.textContent='已复制';}catch{b.textContent='复制失败';}});
   root().querySelectorAll('[data-cake-scope]').forEach(b=>{const on=b.dataset.cakeScope===scope;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));b.onclick=()=>{scope=b.dataset.cakeScope;render();};});
