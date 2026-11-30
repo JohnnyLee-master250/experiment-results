@@ -1,6 +1,6 @@
 {
   "dataset": "HSTU",
-  "updated_at": "2026-11-30T03:38:26.560536+00:00",
+  "updated_at": "2026-11-30T03:44:02.562412+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -4754,8 +4754,8 @@
       "method": "B2",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 26,
-      "valid_rounds": 24,
+      "native_attempts": 27,
+      "valid_rounds": 25,
       "attempts": [
         {
           "number": 1,
@@ -5917,6 +5917,52 @@
           "native_outcome": "passed",
           "job_id": "01a22a7f-170a-76b5-a872-851823e2c5d9",
           "job_status": "succeeded"
+        },
+        {
+          "number": 27,
+          "outcome": "passed",
+          "timing": {
+            "p50_ms": 96.9423713684082,
+            "samples_ms": [
+              97.04907989501953,
+              96.8888168334961,
+              96.93988037109375,
+              96.95059967041016,
+              96.91069793701172,
+              96.91191864013672,
+              96.9327392578125,
+              97.06426239013672,
+              97.43388366699219,
+              96.89801788330078,
+              96.91966247558594,
+              96.98262023925781,
+              97.01275634765625,
+              97.09622192382812,
+              109.61611938476562,
+              96.86102294921875,
+              96.88955688476562,
+              96.9200210571289,
+              96.95783996582031,
+              97.00578308105469,
+              97.0540771484375,
+              96.8936996459961,
+              96.96562194824219,
+              96.94486236572266,
+              96.89173889160156,
+              96.92173767089844,
+              96.93229675292969,
+              97.0705795288086,
+              97.48152160644531,
+              96.90149688720703
+            ],
+            "sample_count": 30
+          },
+          "pytorch": null,
+          "correct_trials": 5,
+          "total_trials": 5,
+          "native_outcome": "passed",
+          "job_id": "01a22a86-a2c6-7349-a4e5-85d73e5a596f",
+          "job_status": "succeeded"
         }
       ],
       "budget": 51,
@@ -5929,39 +5975,29 @@
       "card": "LxrgZ",
       "environment_id": "2fe846731400422db33c202d63a696ec",
       "run_id": "a614b84af315f83e",
-      "stage": "evaluating",
+      "stage": "ready",
       "started_at": "2026-11-29T22:52:58.971813+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/baselines-910C/B2/workspaces/20261129T225258971813Z-gpt-medium-hstu-silu-forward-sm90-b512-h4-d128-max4096-bf16-jagged-silu",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/baselines-910C/B2",
-      "native_state": "evaluating",
+      "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 17013.166462350637,
-        "net_duration_seconds": 16740.98232968524,
-        "probe_duration_seconds": 272.18413266539574,
-        "main_tokens": 73009360,
+        "duration_seconds": 17456.91519845277,
+        "net_duration_seconds": 17184.5857649222,
+        "probe_duration_seconds": 272.3294335305691,
+        "main_tokens": 74972832,
         "reviewer_tokens": 1266759,
         "probe_tokens": 110891,
         "main_native": {
-          "totalTokens": 73009360,
-          "inputTokens": 72933653,
-          "cachedInputTokens": 72493952,
-          "outputTokens": 75707,
-          "reasoningOutputTokens": 22873
+          "totalTokens": 74972832,
+          "inputTokens": 74896314,
+          "cachedInputTokens": 74453248,
+          "outputTokens": 76518,
+          "reasoningOutputTokens": 23344
         }
       },
-      "pytorch_p50_ms": 4702.604248046875,
-      "device_request": {
-        "card": "LxrgZ",
-        "position": 1,
-        "ticket": 395,
-        "status": "running",
-        "cell_id": "bv26--B2--HSTU--gpt-sol",
-        "operation": "eval",
-        "queued_at": 1796009791.9875205,
-        "acquired_at": 1796009791.9880128
-      }
+      "pytorch_p50_ms": 4702.604248046875
     },
     {
       "dataset": "HSTU",
