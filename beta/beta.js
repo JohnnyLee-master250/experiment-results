@@ -847,7 +847,7 @@ if(typeof document!=='undefined')(()=>{
    for(const series of state.catalog){
     if(!models.has(series.model))models.set(series.model,[]);
     const run=byKey.get(series.key);
-    models.get(series.model).push({...ComparisonModel.measure(run,state.round),key:series.key,label:label(series),fullLabel:series.label,color:color(series),run});
+    models.get(series.model).push({...ComparisonModel.measure(run,state.round),key:series.key,model:series.model,label:label(series),fullLabel:series.label,color:color(series),run});
    }
    return [...models.values()].flatMap(rows=>{
     rows.sort((a,b)=>(a.value??Infinity)-(b.value??Infinity)||a.key.localeCompare(b.key));
@@ -859,7 +859,7 @@ if(typeof document!=='undefined')(()=>{
     }).filter(r=>state.selected.has(r.key));
    });
   }
-  return state.catalog.filter(s=>state.selected.has(s.key)).map(s=>({...ComparisonModel.compare(byKey.get(s.key),ref,state.round),key:s.key,label:label(s),fullLabel:s.label,color:color(s),run:byKey.get(s.key),isBaseline:s.key===state.baseline}));
+  return state.catalog.filter(s=>state.selected.has(s.key)).map(s=>({...ComparisonModel.compare(byKey.get(s.key),ref,state.round),key:s.key,model:s.model,label:label(s),fullLabel:s.label,color:color(s),run:byKey.get(s.key),isBaseline:s.key===state.baseline}));
  }
  function panels(){
   if(state.layout==='kernel')return state.datasets.map(d=>({id:d.id,title:d.id,rows:rowsFor(d),percent:false}));
@@ -891,10 +891,13 @@ if(typeof document!=='undefined')(()=>{
    card.querySelector('.comparison-scale-label').title=scale.gap?'省略 '+num(scale.gap.low)+'–'+num(scale.gap.high)+(d.percent?'%':' ms')+'；两侧分别线性，全部条形与基线共用尺度':'';
    plot.setAttribute('aria-label',d.title+' 截至 r'+state.round+'；'+rows.map(r=>r.fullLabel+' '+(r.value===null?r.state:d.percent?delta(r.value):num(r.value)+' ms '+delta(r.delta))).join('；'));
    const keep=new Set(rows.map(r=>r.key));[...bars.children].forEach(el=>{if(!keep.has(el.dataset.barKey))el.remove();});
+   const modelBand=r=>!state.generations && !d.percent ? r?.model?.split(' ')[0].toLowerCase() : '';
+   const band=r=>r?.generation || modelBand(r);
    for(const [index,r] of rows.entries()){let row=[...bars.children].find(el=>el.dataset.barKey===r.key);if(!row){row=document.createElement('div');row.className='comparison-bar-row';row.dataset.barKey=r.key;row.innerHTML='<span class="comparison-label"></span><div class="comparison-track"><span class="comparison-bar-a"></span><span class="comparison-bar-b"></span><span class="comparison-bar-break" aria-hidden="true">//</span><span class="comparison-values"><b></b><em></em></span></div>';bars.append(row);}
     row.dataset.generation=r.generation||'';row.classList.toggle('generation-divider',r.generation==='old'&&rows[index-1]?.generation==='new');
-    row.classList.toggle('band-start',Boolean(r.generation)&&r.generation!==rows[index-1]?.generation);
-    row.classList.toggle('band-end',Boolean(r.generation)&&r.generation!==rows[index+1]?.generation);
+    row.dataset.modelBand=modelBand(r)||'';
+    row.classList.toggle('band-start',Boolean(r.generation||modelBand(r))&&index===0);
+    row.classList.toggle('band-end',Boolean(r.generation||modelBand(r))&&index===rows.length-1);
     row.style.order=index;row.style.setProperty('--bar-color',r.color);row.classList.toggle('is-empty',r.value===null);row.classList.toggle('is-reference',r.isBaseline);
     row.querySelector('.comparison-label').textContent=r.label;row.querySelector('.comparison-values b').textContent=r.value===null?r.state:d.percent?delta(r.value):num(r.value)+' ms';row.querySelector('.comparison-values em').textContent=r.value===null||d.percent?'':r.isBaseline?'基线':delta(r.delta);
     row.title=r.fullLabel+' · '+(r.value===null?(r.reason||r.state):d.percent?delta(r.value)+' · 已保存 r'+r.coverage+'/'+state.round:num(r.value)+' ms · '+delta(r.delta)+' · 最快 r'+r.round+' · 已保存 r'+r.coverage+'/'+state.round+' · '+r.state);
