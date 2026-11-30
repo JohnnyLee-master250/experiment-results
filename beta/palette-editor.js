@@ -36,7 +36,65 @@
    const c=current()[group][[...selected][0]];
    if(c)value=picker.hsv(picker.parse(c),value[0]);invalid=false;
  }
+ let pendingCard=null;
+ function animateCard(el,frames){
+   const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:190;
+   return el.animate(frames,{duration,easing:'ease-out'}).finished.catch(()=>{});
+ }
+ function positions(){
+   const list=$('#schemes');
+   const cards=new Map([...list.children].map(el=>[el.dataset.schemeId||el.id,el.getBoundingClientRect()]));
+   return {cards,height:getComputedStyle(list).height};
+ }
+ function slideCards(before){
+   for(const el of $('#schemes').children){
+     const old=before.cards.get(el.dataset.schemeId||el.id);
+     if(!old)continue;
+     const now=el.getBoundingClientRect(),x=old.left-now.left,y=old.top-now.top;
+     if(x||y)animateCard(el,[{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}]);
+   }
+   const list=$('#schemes'),height=getComputedStyle(list).height;
+   if(before.height!==height)animateCard(list,[{height:before.height},{height}]);
+ }
+ function enterCard(el){animateCard(el,[{opacity:0,transform:'translateY(4px) scale(.96)'},{opacity:1,transform:'none'}])}
+ function nameCard(){
+   if(pendingCard){pendingCard.el.querySelector('input')?.focus();return Promise.resolve(false)}
+   const form=document.createElement('form'),input=document.createElement('input');
+   form.className='scheme scheme-entry';input.maxLength=40;input.value=uniqueName();
+   input.setAttribute('aria-label','新配色方案名称');
+   const submit=button('✓',()=>{});submit.type='submit';submit.setAttribute('aria-label','保存方案名称');
+   form.append(input,submit);
+   const before=positions();$('#add').before(form);slideCards(before);enterCard(form);input.focus();input.select();
+   return new Promise(resolve=>{
+     let closing=false;
+     async function finish(name,immediate=false){
+       if(closing&&!immediate)return;
+       closing=true;
+       if(!immediate&&!name)await animateCard(form,[{opacity:1},{opacity:0,transform:'scale(.96)'}]);
+       if(pendingCard?.el!==form)return;
+       const before=positions();pendingCard=null;form.remove();
+       if(!name){slideCards(before);if(document.activeElement===document.body)$('#add').focus()}
+       resolve(name);
+     }
+     pendingCard={el:form,cancel:immediate=>finish(false,immediate)};
+     input.oninput=()=>input.setCustomValidity('');
+     form.onsubmit=e=>{
+       e.preventDefault();
+       const name=input.value.trim();
+       if(!name||name==='默认方案'||state.schemes.some(s=>s.name===name)){
+         input.setCustomValidity(name?'方案名已存在':'请输入方案名称');input.reportValidity();return;
+       }
+       finish(name);
+     };
+   });
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pendingCard&&!e.isComposing){e.preventDefault();pendingCard.cancel(false)}});
+ document.addEventListener('pointerdown',e=>{
+   if(pendingCard&&!pendingCard.el.contains(e.target)&&!e.target.closest('#add,#delete'))pendingCard.cancel(false);
+ });
+ function focusSelected(){const el=$('.scheme[aria-pressed=true]');if(el){enterCard(el);el.focus()}}
  function renderSchemes(){
+   pendingCard?.cancel(true);
    const items=[{id:'default',name:'默认方案'},...state.schemes];
    $('#schemes').replaceChildren(...items.map(p=>{
      const b=button('',async()=>{if(p.id===state.active||!await discard())return;
@@ -50,14 +108,37 @@
  }
  function uniqueName(){let n=1;while(state.schemes.some(s=>s.name==='自定义 '+n))n++;return '自定义 '+n}
  async function create(){
-   const name=await ask('复制为新方案',uniqueName());if(!name)return;
+   const name=await nameCard();if(!name)return;
    const next=structuredClone(state),colors=current(),overrides={models:{},methods:{}};
    for(const g of ['models','methods'])for(const [k,v] of Object.entries(colors[g]))if(v.toLowerCase()!==store.defaults[g][k].toLowerCase())overrides[g][k]=v;
    next.active=crypto.randomUUID();next.schemes.push({id:next.active,name,colors:overrides});
-   if(save(next)){draft={};invalid=false;render()}
+   if(save(next)){draft={};invalid=false;render();focusSelected()}
  }
  $('#rename').onclick=async()=>{const name=await ask('重命名方案',scheme().name);if(!name)return;const next=structuredClone(state);next.schemes.find(s=>s.id===next.active).name=name;if(save(next))render()};
- $('#delete').onclick=async()=>{if(!await ask('删除「'+scheme().name+'」及其草稿？'))return;const next=structuredClone(state);next.schemes=next.schemes.filter(x=>x.id!==next.active);next.active='default';if(save(next)){draft={};refreshSelection();render()}};
+ $('#delete').onclick=()=>{
+   const card=$('.scheme[aria-pressed=true]'),id=state.active;
+   if(!scheme()||pendingCard)return;
+   const title=card.querySelector('strong'),original=card.onclick;
+   card.classList.add('confirm-delete');
+   card.setAttribute('aria-label','确认删除 '+scheme().name);
+   title.textContent='确认删除？';enterLabel();
+   function enterLabel(){animateCard(title,[{opacity:.25},{opacity:1}])}
+   let removing=false;
+   function cancel(immediate){
+     if(removing&&!immediate)return;
+     pendingCard=null;card.classList.remove('confirm-delete');card.removeAttribute('aria-label');
+     title.textContent=scheme()?.name||'';card.onclick=original;if(!immediate)enterLabel();
+   }
+   pendingCard={el:card,cancel};card.focus();
+   card.onclick=async()=>{
+     if(removing)return;removing=true;
+     await animateCard(card,[{opacity:1},{opacity:0,transform:'scale(.94)'}]);
+     if(pendingCard?.el!==card||state.active!==id)return;
+     const before=positions(),next=structuredClone(state);
+     next.schemes=next.schemes.filter(x=>x.id!==id);next.active='default';
+     cancel(true);if(save(next)){draft={};refreshSelection();render();slideCards(before);$('.scheme[aria-pressed=true]').focus()}
+   };
+ };
  function renderTargets(){
    const cs=current()[group];$('#targets').replaceChildren(...Object.keys(cs).map(name=>{
      const b=button(name,()=>{if(selected.has(name))selected.delete(name);else selected.add(name);refreshSelection();render()});
@@ -107,11 +188,11 @@
  $('#clear').onclick=()=>{const next=structuredClone(state);next.history=[];if(save(next))render()};
  $('#apply').onclick=async()=>{if(!dirty()||invalid)return;
    const next=structuredClone(state);let entry=next.schemes.find(s=>s.id===next.active);
-   if(!entry){const name=await ask('保存为自定义方案',uniqueName());if(!name)return;entry={id:crypto.randomUUID(),name,colors:{}};next.active=entry.id;next.schemes.push(entry)}
+   if(!entry){const name=await nameCard();if(!name)return;entry={id:crypto.randomUUID(),name,colors:{}};next.active=entry.id;next.schemes.push(entry)}
    const edited=[];
    for(const g of ['methods','models']){entry.colors[g]??={};for(const [k,c] of Object.entries(draft[g]||{})){edited.push(c);if(c===store.defaults[g][k].toUpperCase())delete entry.colors[g][k];else entry.colors[g][k]=c}}
    next.history=[...new Set([...edited.reverse(),...next.history])].slice(0,12);
-   if(save(next)){draft={};notice='已应用';render()}
+   if(save(next)){draft={};notice='已应用';render();if(!undo?.schemes.some(s=>s.id===entry.id))focusSelected()}
  };
  $('#undo').onclick=()=>{if(dirty()){draft={};refreshSelection();render();return}if(undo&&save(undo,false)){undo=null;notice='已撤销';refreshSelection();render()}};
  const measureContext=document.createElement('canvas').getContext('2d');

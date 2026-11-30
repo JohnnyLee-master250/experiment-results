@@ -96,3 +96,10 @@
  .studio .choose:has([data-group="methods"][aria-pressed=true]) #targets { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .studio .mixer .mix-columns { flex:1; justify-content:space-evenly; }
 }
+
+.studio .scheme.scheme-entry {display:flex;align-items:center;gap:4px;padding-inline:8px;}
+.scheme-entry input {width:0;min-width:0;flex:1;font:inherit;font-size:13px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);}
+.studio .scheme-entry button {padding:4px;color:var(--ink);}
+.studio #schemes .scheme {transition:background-color .2s,color .2s,outline-color .2s,border-color .2s,transform .16s,box-shadow .16s;}
+.studio #schemes .confirm-delete {background:color-mix(in srgb,var(--paper) 80%,#ff6673);color:var(--ink);outline-color:color-mix(in srgb,var(--paper) 38%,#df4054);}
+@media(prefers-reduced-motion:reduce){.studio #schemes .scheme {transition:none;}}
