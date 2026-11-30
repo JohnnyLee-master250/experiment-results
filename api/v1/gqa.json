@@ -3,7 +3,7 @@
   "suite": "flashinfer-gqa-decode-a100",
   "title": "GQA decode",
   "workload": "FP16 | Q32 KV4 D128 L32768",
-  "updated_at": "2026-11-30T01:58:30.018818+00:00",
+  "updated_at": "2026-11-30T02:02:28.189587+00:00",
   "runs": [
     {
       "id": "bv26--B1--GQA--gpt-astra",
@@ -57676,7 +57676,7 @@
       "method": "V1-no-arch",
       "method_version": "V1-no-arch",
       "status": "running",
-      "phase": "pending_review",
+      "phase": "evaluating",
       "native_stage": "l3_search",
       "native_attempts": 45,
       "reported_attempts": 32,
@@ -57693,7 +57693,16 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": null,
+      "device_request": {
+        "card": "RXVG3",
+        "position": 1,
+        "ticket": 1529,
+        "status": "running",
+        "cell_id": "bv26--V1-no-arch--GQA--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1796004056.3754394,
+        "acquired_at": 1796004093.398954
+      },
       "source_id": "bv-20261126-local-001",
       "search": [
         {
@@ -61739,18 +61748,18 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 24641.43548169732,
-        "net_duration_seconds": 24367.46601434797,
-        "probe_duration_seconds": 273.96946734935045,
-        "main_tokens": 114930639,
-        "reviewer_tokens": 3595193,
+        "duration_seconds": 24846.531752416864,
+        "net_duration_seconds": 24552.013047186658,
+        "probe_duration_seconds": 294.51870523020625,
+        "main_tokens": 117819813,
+        "reviewer_tokens": 4093073,
         "probe_tokens": 124181,
         "main_native": {
-          "totalTokens": 114930639,
-          "inputTokens": 114836366,
-          "cachedInputTokens": 114000512,
-          "outputTokens": 94273,
-          "reasoningOutputTokens": 18069
+          "totalTokens": 117819813,
+          "inputTokens": 117724213,
+          "cachedInputTokens": 116878080,
+          "outputTokens": 95600,
+          "reasoningOutputTokens": 18105
         }
       },
       "search_best_round": 36,
@@ -62350,7 +62359,7 @@
         "method": "V1-no-arch",
         "method_version": "V1-no-arch",
         "status": "running",
-        "phase": "pending_review",
+        "phase": "evaluating",
         "native_stage": "l3_search",
         "native_attempts": 45,
         "reported_attempts": 32,
@@ -62367,7 +62376,16 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": null,
+        "device_request": {
+          "card": "RXVG3",
+          "position": 1,
+          "ticket": 1529,
+          "status": "running",
+          "cell_id": "bv26--V1-no-arch--GQA--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1796004056.3754394,
+          "acquired_at": 1796004093.398954
+        },
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -122570,24 +122588,34 @@
         "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch/workspaces/20261129T190727123607Z-v1-r1-no-arch-gpt-6.2-sol-medium-flashinfer-gqa-decode-a100-single-q32-kv4-d128-l32768-fp16",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3",
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch",
-        "native_state": "pending_review",
+        "native_state": "evaluating",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 24641.43548169732,
-          "net_duration_seconds": 24367.46601434797,
-          "probe_duration_seconds": 273.96946734935045,
-          "main_tokens": 114930639,
-          "reviewer_tokens": 3595193,
+          "duration_seconds": 24846.531752416864,
+          "net_duration_seconds": 24552.013047186658,
+          "probe_duration_seconds": 294.51870523020625,
+          "main_tokens": 117819813,
+          "reviewer_tokens": 4093073,
           "probe_tokens": 124181,
           "main_native": {
-            "totalTokens": 114930639,
-            "inputTokens": 114836366,
-            "cachedInputTokens": 114000512,
-            "outputTokens": 94273,
-            "reasoningOutputTokens": 18069
+            "totalTokens": 117819813,
+            "inputTokens": 117724213,
+            "cachedInputTokens": 116878080,
+            "outputTokens": 95600,
+            "reasoningOutputTokens": 18105
           }
         },
-        "pytorch_p50_ms": 6.702639818191528
+        "pytorch_p50_ms": 6.702639818191528,
+        "device_request": {
+          "card": "RXVG3",
+          "position": 1,
+          "ticket": 1529,
+          "status": "running",
+          "cell_id": "bv26--V1-no-arch--GQA--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1796004056.3754394,
+          "acquired_at": 1796004093.398954
+        }
       },
       {
         "dataset": "GQA",
