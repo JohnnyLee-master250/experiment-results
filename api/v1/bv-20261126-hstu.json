@@ -1,6 +1,6 @@
 {
   "dataset": "HSTU",
-  "updated_at": "2026-11-30T14:58:43.834077+00:00",
+  "updated_at": "2026-11-30T15:03:41.887955+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -4700,7 +4700,7 @@
           "stage": "iteration",
           "correctness_passed": true,
           "finished_at": "2026-11-30T14:53:54Z",
-          "review": null
+          "review": "saved"
         }
       ],
       "budget": 51,
@@ -4713,29 +4713,39 @@
       "card": "LxrgZ",
       "environment_id": "2fe846731400422db33c202d63a696ec",
       "run_id": "aea0ae3048ec0438",
-      "stage": "reviewing",
+      "stage": "evaluating",
       "started_at": "2026-11-30T08:24:37.465037+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/baselines-910C/B1/workspaces/20261130T082437465037Z-gpt-medium-hstu-silu-forward-sm90-b512-h4-d128-max4096-bf16-jagged-silu",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/baselines-910C/B1",
-      "native_state": "reviewing",
+      "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 23562.49292827025,
-        "net_duration_seconds": 22665.692047179473,
+        "duration_seconds": 23778.190947793424,
+        "net_duration_seconds": 22881.390066702646,
         "probe_duration_seconds": 261.3685349598527,
-        "main_tokens": 118807133,
-        "reviewer_tokens": 4726675,
+        "main_tokens": 121099862,
+        "reviewer_tokens": 5459729,
         "probe_tokens": 96403,
         "main_native": {
-          "totalTokens": 118807133,
-          "inputTokens": 118697202,
-          "cachedInputTokens": 118296192,
-          "outputTokens": 109931,
-          "reasoningOutputTokens": 35842
+          "totalTokens": 121099862,
+          "inputTokens": 120987202,
+          "cachedInputTokens": 120581248,
+          "outputTokens": 112660,
+          "reasoningOutputTokens": 36804
         }
       },
-      "pytorch_p50_ms": 4712.2578125
+      "pytorch_p50_ms": 4712.2578125,
+      "device_request": {
+        "card": "LxrgZ",
+        "position": 1,
+        "ticket": 478,
+        "status": "running",
+        "cell_id": "bv26--B1--HSTU--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1796050855.3682618,
+        "acquired_at": 1796050855.3690574
+      }
     },
     {
       "dataset": "HSTU",
@@ -23777,22 +23787,32 @@
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch/workspaces/20261130T145121061318Z-v1-r1-no-arch-gpt-6.2-sol-medium-hstu-silu-forward-sm90-b512-h4-d128-max4096-bf16-jagged-silu",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch",
-      "native_state": "ready",
+      "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 438.80004447698593,
-        "net_duration_seconds": 385.70454592071474,
+        "duration_seconds": 530.9954348318279,
+        "net_duration_seconds": 477.8999362755567,
         "probe_duration_seconds": 53.095498556271195,
-        "main_tokens": 2292189,
+        "main_tokens": 3268705,
         "reviewer_tokens": 753136,
         "probe_tokens": 27379,
         "main_native": {
-          "totalTokens": 2292189,
-          "inputTokens": 2279619,
-          "cachedInputTokens": 2177536,
-          "outputTokens": 12570,
-          "reasoningOutputTokens": 1717
+          "totalTokens": 3268705,
+          "inputTokens": 3251013,
+          "cachedInputTokens": 3135232,
+          "outputTokens": 17692,
+          "reasoningOutputTokens": 2559
         }
+      },
+      "device_request": {
+        "card": "RXVG3",
+        "position": 1,
+        "ticket": 1673,
+        "status": "running",
+        "cell_id": "bv26--V1-no-arch--HSTU--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1796050812.0255384,
+        "acquired_at": 1796050812.0263143
       }
     },
     {
