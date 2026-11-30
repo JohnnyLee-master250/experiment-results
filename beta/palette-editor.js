@@ -252,8 +252,12 @@
    for(const g of ['models','methods'])for(const [k,v] of Object.entries(snapshot[g]))if(v!==incomingColors[g][k])draft[g][k]=v;
  }else{state=store.read();undo=null;notice='已同步其他标签页的方案'}
  syncPaletteMenu();refreshSelection();render()});
+ const switches=document.querySelectorAll('.studio .switch.segments');
+ const segmentResize=new ResizeObserver(entries=>entries.forEach(entry=>syncSegmentControl(entry.target)));
+ switches.forEach(el=>segmentResize.observe(el));
  function render(){
    for(const [key,val] of [['group',group],['mode',mode],['chart',chart]])for(const b of document.querySelectorAll('[data-'+key+']'))b.setAttribute('aria-pressed',String(b.dataset[key]===val));
+   switches.forEach(syncSegmentControl);
    renderSchemes();renderTargets();history();renderColor();previewSeries();queuePreview();
  }
  channels();refreshSelection();picker.bind(()=>value,change);render();

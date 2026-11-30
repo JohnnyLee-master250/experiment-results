@@ -38,7 +38,11 @@
   const models=manifest.models,requested=new URL(location).searchParams.get('board_model'),model=models.includes(requested)?requested:models[0];
   const key=manifest.updated_at+'/'+model;if(last===key)return;last=key;hide();details=[];
   const list=board.querySelector('.progress-models');
-  list.innerHTML=models.map(m=>'<button type="button" aria-pressed="'+(m===model)+'">'+esc(m)+'</button>').join('');
+  if(models.length!==list.children.length||models.some((m,i)=>m!==list.children[i].textContent)){
+   list.replaceChildren(...models.map(m=>{const button=document.createElement('button');button.type='button';button.textContent=m;return button;}));
+  }
+  for(const button of list.children)button.setAttribute('aria-pressed',String(button.textContent===model));
+  syncSegmentControl(list);
   list.onclick=e=>{if(e.target.matches('button'))choose(e.target.textContent);};
   const waiting=[...(manifest.waiting_runs||[]),...(manifest.kl?.waiting_runs||[])];
   const records=[...manifest.workspaces.rows,...manifest.campaign_runs,...manifest.running_runs,...manifest.paused_runs,...waiting];
