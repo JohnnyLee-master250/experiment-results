@@ -185,7 +185,7 @@ body.beta{--accent:var(--night-link,#0171c2);--soft:var(--night-well,#f5f5f7);--
 /* The kernel name and current Apply/round belong on the same heading row. */
 .beta-hero>div:first-child{min-width:0;flex:1}
 .beta-title-row{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}
-.beta .beta-hero h1{font-size:clamp(38px,3.8vw,56px);line-height:1.12;letter-spacing:0}
+.beta .beta-hero h1,.beta .studio-title h1{font-weight:650;font-size:clamp(38px,3.8vw,56px);line-height:1.12;letter-spacing:0}
 .beta-run-meta{display:flex;flex-direction:column;gap:5px;margin:0;font-size:12px;line-height:1.5}
 .beta-run-progress{font-size:20px;font-weight:550;white-space:nowrap;color:var(--night-ink,#333336)}
 .beta-run-progress>span{color:var(--night-quiet,#b0b0b5);margin:0 4px}
@@ -204,7 +204,7 @@ body.beta{--accent:var(--night-link,#0171c2);--soft:var(--night-well,#f5f5f7);--
 .beta .beta-pill.beta-running{box-shadow:0 0 0 1px color-mix(in srgb,var(--pill-color) 20%,transparent),0 2px 12px color-mix(in srgb,var(--pill-color) 17%,transparent),inset 0 1px 1px #ffffff40}
 .beta .beta-pill.beta-running::after{opacity:.25}
 .beta .beta-pill.beta-running.beta-hover-suppressed:not(:has(input:checked)):not(:has(input:indeterminate))::before{opacity:0}
-@media(max-width:650px){.beta-title-row{gap:10px 18px}.beta .beta-hero h1{font-size:36px}.beta-run-progress{font-size:17px}.beta-run-times{font-size:11px}.beta .beta-timeline>li{padding:18px 16px}.beta .axis-picker>span:first-child,.beta .beta-select-label,.beta .beta-apply-field{font-size:12px}.beta .beta-apply-select{min-width:145px}}
+@media(max-width:650px){.beta-title-row{gap:10px 18px}.beta .beta-hero h1,.beta .studio-title h1{font-size:36px}.beta-run-progress{font-size:17px}.beta-run-times{font-size:11px}.beta .beta-timeline>li{padding:18px 16px}.beta .axis-picker>span:first-child,.beta .beta-select-label,.beta .beta-apply-field{font-size:12px}.beta .beta-apply-select{min-width:145px}}
 @media(prefers-reduced-motion:reduce){.beta .beta-slider-ready::before{transition:none}.beta .beta-pill.beta-running::before{animation:none;--beta-orbit-angle:60deg}.beta #beta-queue-view :is(.running-bar,.data-section):hover,.beta .beta-log-filters:hover,.beta .beta-timeline>li:hover{transform:none}}
 /* Keep the primary navigation centred after removing the preview badge. */
 .beta-nav-inner{display:grid;grid-template-columns:1fr auto 1fr}
