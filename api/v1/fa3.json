@@ -3,7 +3,7 @@
   "suite": "fa3-backward-sm90",
   "title": "FA3 backward",
   "workload": "BF16 | B2 S4096 H6 D128 | causal",
-  "updated_at": "2026-11-30T04:43:24.909544+00:00",
+  "updated_at": "2026-11-30T04:48:27.404708+00:00",
   "runs": [
     {
       "id": "bv26--B1--FA3--gpt-astra",
@@ -57575,7 +57575,7 @@
       "method": "V1-no-arch",
       "method_version": "V1-no-arch",
       "status": "running",
-      "phase": "ready",
+      "phase": "queued",
       "native_stage": "l3_search",
       "native_attempts": 30,
       "reported_attempts": 28,
@@ -57592,7 +57592,16 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": null,
+      "device_request": {
+        "card": "RXVG3",
+        "position": 2,
+        "ticket": 1590,
+        "status": "queued",
+        "cell_id": "bv26--V1-no-arch--FA3--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1796013811.0928257,
+        "acquired_at": null
+      },
       "source_id": "bv-20261126-local-001",
       "search": [
         {
@@ -61066,15 +61075,15 @@
         "duration_seconds": 13881.06474501267,
         "net_duration_seconds": 12856.518843461312,
         "probe_duration_seconds": 535.5117031782866,
-        "main_tokens": 58980183,
+        "main_tokens": 60582390,
         "reviewer_tokens": 2379541,
         "probe_tokens": 165491,
         "main_native": {
-          "totalTokens": 58980183,
-          "inputTokens": 58924014,
-          "cachedInputTokens": 58574720,
-          "outputTokens": 56169,
-          "reasoningOutputTokens": 4831
+          "totalTokens": 60582390,
+          "inputTokens": 60523885,
+          "cachedInputTokens": 60170496,
+          "outputTokens": 58505,
+          "reasoningOutputTokens": 5367
         }
       },
       "search_best_round": 29,
@@ -61674,7 +61683,7 @@
         "method": "V1-no-arch",
         "method_version": "V1-no-arch",
         "status": "running",
-        "phase": "ready",
+        "phase": "queued",
         "native_stage": "l3_search",
         "native_attempts": 30,
         "reported_attempts": 28,
@@ -61691,7 +61700,16 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": null,
+        "device_request": {
+          "card": "RXVG3",
+          "position": 2,
+          "ticket": 1590,
+          "status": "queued",
+          "cell_id": "bv26--V1-no-arch--FA3--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1796013811.0928257,
+          "acquired_at": null
+        },
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -121289,18 +121307,28 @@
           "duration_seconds": 13881.06474501267,
           "net_duration_seconds": 12856.518843461312,
           "probe_duration_seconds": 535.5117031782866,
-          "main_tokens": 58980183,
+          "main_tokens": 60582390,
           "reviewer_tokens": 2379541,
           "probe_tokens": 165491,
           "main_native": {
-            "totalTokens": 58980183,
-            "inputTokens": 58924014,
-            "cachedInputTokens": 58574720,
-            "outputTokens": 56169,
-            "reasoningOutputTokens": 4831
+            "totalTokens": 60582390,
+            "inputTokens": 60523885,
+            "cachedInputTokens": 60170496,
+            "outputTokens": 58505,
+            "reasoningOutputTokens": 5367
           }
         },
-        "pytorch_p50_ms": 14.5448899269104
+        "pytorch_p50_ms": 14.5448899269104,
+        "device_request": {
+          "card": "RXVG3",
+          "position": 2,
+          "ticket": 1590,
+          "status": "queued",
+          "cell_id": "bv26--V1-no-arch--FA3--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1796013811.0928257,
+          "acquired_at": null
+        }
       },
       {
         "dataset": "FA3",
