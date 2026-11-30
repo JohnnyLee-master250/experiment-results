@@ -841,7 +841,28 @@ if(typeof document!=='undefined')(()=>{
  function rowsFor(d){if(state.generations)return generationRows(state,d,color);const runs=[...d.runs,...state.kl.runs.filter(r=>r.dataset===d.id).map(r=>({...r,method:'KL'}))],byKey=new Map(runs.map(r=>[ComparisonModel.key(r),r]));const ref=byKey.get(state.baseline);
   return state.catalog.filter(s=>state.selected.has(s.key)).map(s=>({...ComparisonModel.compare(byKey.get(s.key),ref,state.round),key:s.key,label:label(s),fullLabel:s.label,color:color(s),run:byKey.get(s.key),isBaseline:s.key===state.baseline}));
  }
+ function rankingPanels(dataset){
+  const groups=new Map();
+  for(const row of rowsFor(dataset)){
+   const series=state.catalog.find(s=>s.key===row.key);
+   const model=series.model;
+   if(!groups.has(model))groups.set(model,[]);
+   groups.get(model).push({...row,label:ComparisonModel.display(series)});
+  }
+  return [...groups].map(([model,rows])=>{
+   rows.sort((a,b)=>(a.value??Infinity)-(b.value??Infinity)||a.key.localeCompare(b.key));
+   let rank=0;
+   rows.forEach((row,index)=>{
+    if(row.value===null)return;
+    if(!index||row.value!==rows[index-1].value)rank=index+1;
+    row.label='#'+rank+' '+row.label;
+    row.fullLabel=row.label+' · '+row.fullLabel;
+   });
+   return {id:'rank|'+dataset.id+'|'+model,title:dataset.id+' · '+model,rows,percent:false};
+  });
+ }
  function panels(){
+  if(state.layout==='rank')return state.datasets.flatMap(rankingPanels);
   if(state.layout==='kernel')return state.datasets.map(d=>({id:d.id,title:d.id,rows:rowsFor(d),percent:false}));
   const byDataset=state.datasets.map(d=>({id:d.id,rows:rowsFor(d)}));
   if(state.generations){
@@ -894,6 +915,17 @@ if(typeof document!=='undefined')(()=>{
   if(!manifest||!['comparison','generations'].includes(betaView))return;
   const generations=betaView==='generations',stamp=manifest.updated_at,version=betaView+'|'+stamp;
   if(state.generations!==generations){
+   const layouts=host.querySelector('.comparison-layout');
+   if(generations){
+    layouts.querySelector('[data-bar-layout="rank"]')?.remove();
+    if(state.layout==='rank')state.layout='kernel';
+   }else if(!layouts.querySelector('[data-bar-layout="rank"]')){
+    const button=document.createElement('button');
+    button.type='button';button.dataset.barLayout='rank';button.textContent='最佳延迟排名';
+    button.title='同一 Kernel、同一基模内，按截止轮次内的最快有效延迟排名';
+    layouts.append(button);
+   }
+   syncLayout();
    state.generations=generations;state.version=null;state.selected=new Set();state.baseline=null;state.catalog=[];
    host.querySelector('#comparison-grid').replaceChildren();host.querySelector('#comparison-series').replaceChildren();baseline.replaceChildren();
    host.querySelector('.comparison-caption span[title]').title=generations?'同一 kernel 内按截止轮次取最快候选 P50。百分比为（本组 P50 / 基线 P50 − 1）× 100。设备和采样协议可能不同。':originalHint;
@@ -913,7 +945,19 @@ if(typeof document!=='undefined')(()=>{
  host.querySelector('#comparison-all').onclick=()=>{state.selected=state.selected.size===state.catalog.length?new Set():new Set(state.catalog.map(r=>r.key));syncControls();paint();};
  document.querySelectorAll('[data-generations-preset]').forEach(button=>button.onclick=()=>{state.round=Number(button.dataset.generationsPreset);betaShowView('generations',true);betaCloseMenu();paint();});
  document.querySelectorAll('[data-comparison-preset]').forEach(button=>button.onclick=()=>{state.round=Number(button.dataset.comparisonPreset);betaShowView('comparison',true);betaCloseMenu();paint();});
- host.querySelectorAll('[data-bar-layout]').forEach(b=>b.onclick=()=>{if(state.layout===b.dataset.barLayout)return;state.layout=b.dataset.barLayout;host.querySelectorAll('[data-bar-layout]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});paint();betaScheduleSliders();});
+ function syncLayout(){
+  host.querySelectorAll('[data-bar-layout]').forEach(button=>{
+   const selected=button.dataset.barLayout===state.layout;
+   button.classList.toggle('selected',selected);
+   button.setAttribute('aria-pressed',String(selected));
+  });
+  betaScheduleSliders();
+ }
+ host.querySelector('.comparison-layout').onclick=event=>{
+  const button=event.target.closest('[data-bar-layout]');
+  if(!button||button.dataset.barLayout===state.layout)return;
+  state.layout=button.dataset.barLayout;syncLayout();paint();
+ };
  window.resultComparison={ensure,state,rowsFor,panels,paint};if(['comparison','generations'].includes(betaView))ensure();
 })();
 
