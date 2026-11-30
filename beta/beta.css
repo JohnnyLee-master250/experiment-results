@@ -651,6 +651,14 @@ body[data-beta-view=queue] [data-beta-banner-queue]{display:none}
 #beta-cannbot-view .bv-range-controls { min-width:0;flex-wrap:wrap; }
 #beta-cannbot-view .measurement-capsule { min-width:0; }
 
+.beta[data-beta-view="generations"] .comparison-bar-row {
+ --band-inset: 10px;
+ margin-inline: calc(-1 * var(--band-inset));
+ padding-inline: var(--band-inset);
+}
+.beta[data-beta-view="generations"] .comparison-task-card .comparison-bar-row { --band-inset: 12px; }
+.beta[data-beta-view="generations"] .band-start { border-start-start-radius: 9px; }
+.beta[data-beta-view="generations"] .band-end { border-end-start-radius: 9px; }
 .beta[data-beta-view="generations"] .comparison-bar-row[data-generation="new"] {
  background:linear-gradient(90deg,rgba(104,178,135,.12),rgba(104,178,135,.055) 75%,transparent);
 }
