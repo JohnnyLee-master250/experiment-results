@@ -1,6 +1,6 @@
 {
   "dataset": "FlashMLA",
-  "updated_at": "2026-11-30T09:39:55.143845+00:00",
+  "updated_at": "2026-11-30T09:43:38.213130+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -9,7 +9,7 @@
       "model": "gpt-6.2-astra",
       "status": "finished",
       "native_attempts": 51,
-      "valid_rounds": 53,
+      "valid_rounds": 51,
       "attempts": [
         {
           "number": 1,
@@ -8502,38 +8502,38 @@
       "card": "uYtpx",
       "environment_id": "2a8b976225f54aa7a6d48c694b832bbd",
       "run_id": "421389e307525fda",
-      "stage": "ready",
+      "stage": "evaluating",
       "started_at": "2026-11-30T03:07:43.155012+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B1/workspaces/20261130T030743155012Z-gpt-medium-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B1",
-      "native_state": "ready",
+      "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 22792.93117758818,
-        "net_duration_seconds": 22320.534656852484,
+        "duration_seconds": 23603.68646850437,
+        "net_duration_seconds": 23131.289947768673,
         "probe_duration_seconds": 472.39652073569596,
-        "main_tokens": 88026844,
+        "main_tokens": 88978570,
         "reviewer_tokens": 392613,
         "probe_tokens": 41920,
         "main_native": {
-          "totalTokens": 88026844,
-          "inputTokens": 87948472,
-          "cachedInputTokens": 87624832,
-          "outputTokens": 78372,
+          "totalTokens": 88978570,
+          "inputTokens": 88900098,
+          "cachedInputTokens": 88575616,
+          "outputTokens": 78472,
           "reasoningOutputTokens": 24697
         }
       },
       "pytorch_p50_ms": 2952.65869140625,
       "device_request": {
         "card": "uYtpx",
-        "position": 2,
+        "position": 1,
         "ticket": 1984,
-        "status": "queued",
+        "status": "running",
         "cell_id": "bv26--B1--FlashMLA--gpt-sol",
         "operation": "eval",
         "queued_at": 1796030886.649905,
-        "acquired_at": null
+        "acquired_at": 1796031666.6751578
       }
     },
     {
@@ -14826,8 +14826,8 @@
       "method": "B2",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 18,
-      "valid_rounds": 18,
+      "native_attempts": 19,
+      "valid_rounds": 19,
       "attempts": [
         {
           "number": 1,
@@ -16814,6 +16814,128 @@
           "correctness_passed": true,
           "finished_at": "2026-11-30T09:20:32Z",
           "review": null
+        },
+        {
+          "number": 19,
+          "outcome": "passed",
+          "timing": {
+            "p50_ms": 39.67154884338379,
+            "samples_ms": [
+              39.66082000732422,
+              39.69927978515625,
+              39.6956787109375,
+              39.69269943237305,
+              39.652320861816406,
+              39.638980865478516,
+              39.65439987182617,
+              39.72135925292969,
+              39.73506164550781,
+              39.67205810546875,
+              39.54130172729492,
+              39.63726043701172,
+              39.714698791503906,
+              39.63880157470703,
+              39.70927810668945,
+              39.62144088745117,
+              39.663658142089844,
+              39.60234069824219,
+              39.68165969848633,
+              39.65044021606445,
+              39.65961837768555,
+              39.68280029296875,
+              39.65850067138672,
+              39.69493865966797,
+              39.6716194152832,
+              39.673519134521484,
+              39.670501708984375,
+              39.72367858886719,
+              39.75904083251953,
+              39.699859619140625,
+              39.56074142456055,
+              39.65991973876953,
+              39.734100341796875,
+              39.62752151489258,
+              39.71268081665039,
+              39.62120056152344,
+              39.63998031616211,
+              39.61357879638672,
+              39.661861419677734,
+              39.67407989501953,
+              39.63825988769531,
+              39.676361083984375,
+              39.70404052734375,
+              39.72941970825195,
+              39.59960174560547,
+              39.671478271484375,
+              39.67045974731445,
+              39.71992111206055,
+              39.77000045776367,
+              39.686100006103516,
+              39.5632209777832,
+              39.67604064941406,
+              39.70914077758789,
+              39.6315803527832,
+              39.691261291503906,
+              39.6209602355957,
+              39.6568603515625,
+              39.603599548339844,
+              39.69118118286133,
+              39.64080047607422,
+              39.63880157470703,
+              39.70429992675781,
+              39.69303894042969,
+              39.686100006103516,
+              39.59101867675781,
+              39.64591979980469,
+              39.63956069946289,
+              39.70949935913086,
+              39.804100036621094,
+              39.70167922973633,
+              39.564640045166016,
+              39.6917610168457,
+              39.73929977416992,
+              39.630760192871094,
+              39.706478118896484,
+              39.6043815612793,
+              39.64799880981445,
+              39.611820220947266,
+              39.693538665771484,
+              39.702640533447266,
+              39.657020568847656,
+              39.72003936767578,
+              39.64662170410156,
+              39.71712112426758,
+              39.605918884277344,
+              39.623958587646484,
+              39.677738189697266,
+              39.716678619384766,
+              39.785640716552734,
+              39.701820373535156,
+              39.539981842041016,
+              39.621578216552734,
+              39.70833969116211,
+              39.61503982543945,
+              39.722801208496094,
+              39.61756134033203,
+              39.6561393737793,
+              39.62017822265625,
+              39.712059020996094,
+              39.683319091796875
+            ],
+            "sample_count": 100
+          },
+          "pytorch": null,
+          "correct_trials": 5,
+          "total_trials": 5,
+          "native_outcome": "passed",
+          "job_id": "01a22bce-38ee-7c72-bf81-528874505825",
+          "job_status": "succeeded",
+          "native_number": 19,
+          "archived_retry": false,
+          "stage": null,
+          "correctness_passed": true,
+          "finished_at": "2026-11-30T09:40:59Z",
+          "review": null
         }
       ],
       "budget": 51,
@@ -16826,38 +16948,38 @@
       "card": "uYtpx",
       "environment_id": "2a8b976225f54aa7a6d48c694b832bbd",
       "run_id": "c289a47857eb3d81",
-      "stage": "evaluating",
+      "stage": "ready",
       "started_at": "2026-11-30T03:07:45.700559+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B2/workspaces/20261130T030745700559Z-gpt-medium-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B2",
-      "native_state": "evaluating",
+      "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 23195.17510071583,
-        "net_duration_seconds": 22908.53407765366,
-        "probe_duration_seconds": 286.64102306216955,
-        "main_tokens": 75792826,
+        "duration_seconds": 23618.573118960485,
+        "net_duration_seconds": 23331.78981524892,
+        "probe_duration_seconds": 286.78330371156335,
+        "main_tokens": 77332488,
         "reviewer_tokens": 545757,
         "probe_tokens": 82782,
         "main_native": {
-          "totalTokens": 75792826,
-          "inputTokens": 75717962,
-          "cachedInputTokens": 75439744,
-          "outputTokens": 74864,
-          "reasoningOutputTokens": 22219
+          "totalTokens": 77332488,
+          "inputTokens": 77255780,
+          "cachedInputTokens": 76973824,
+          "outputTokens": 76708,
+          "reasoningOutputTokens": 23001
         }
       },
       "pytorch_p50_ms": 2952.3212890625,
       "device_request": {
         "card": "uYtpx",
-        "position": 1,
-        "ticket": 1983,
-        "status": "running",
+        "position": 3,
+        "ticket": 1986,
+        "status": "queued",
         "cell_id": "bv26--B2--FlashMLA--gpt-sol",
         "operation": "eval",
-        "queued_at": 1796030595.9726336,
-        "acquired_at": 1796031260.7737923
+        "queued_at": 1796031703.6884758,
+        "acquired_at": null
       }
     },
     {
@@ -16884,7 +17006,7 @@
       "model": "gpt-6.2-astra",
       "status": "finished",
       "native_attempts": 51,
-      "valid_rounds": 52,
+      "valid_rounds": 51,
       "attempts": [
         {
           "number": 1,
@@ -24775,21 +24897,21 @@
         "duration_seconds": 23201.226047307253,
         "net_duration_seconds": 22990.392263855785,
         "probe_duration_seconds": 210.83378345146775,
-        "main_tokens": 79059812,
+        "main_tokens": 79730753,
         "reviewer_tokens": 1421003,
         "probe_tokens": 55451,
         "main_native": {
-          "totalTokens": 79059812,
-          "inputTokens": 78997063,
-          "cachedInputTokens": 78701056,
-          "outputTokens": 62749,
+          "totalTokens": 79730753,
+          "inputTokens": 79667929,
+          "cachedInputTokens": 79371136,
+          "outputTokens": 62824,
           "reasoningOutputTokens": 15070
         }
       },
       "pytorch_p50_ms": 2957.0780029296875,
       "device_request": {
         "card": "uYtpx",
-        "position": 3,
+        "position": 2,
         "ticket": 1985,
         "status": "queued",
         "cell_id": "bv26--B3--FlashMLA--gpt-sol",
@@ -25049,7 +25171,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T17:54:29Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -25066,7 +25188,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-27T18:16:36Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -25188,7 +25310,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:34:24Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -25310,7 +25432,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:51:40Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -25432,7 +25554,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T19:06:56Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -25554,7 +25676,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T19:24:01Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -25676,7 +25798,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T19:37:11Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -25798,7 +25920,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T19:54:17Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -25920,7 +26042,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T20:11:24Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -26042,7 +26164,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T20:23:28Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 11,
@@ -30983,8 +31105,8 @@
       "method": "V1",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 45,
-      "valid_rounds": 45,
+      "native_attempts": 46,
+      "valid_rounds": 46,
       "attempts": [
         {
           "number": 1,
@@ -31001,7 +31123,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-29T20:49:47Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -31228,7 +31350,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T21:15:21Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -31350,7 +31472,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T21:43:57Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -31472,7 +31594,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:02:31Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -31594,7 +31716,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:20:49Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -31716,7 +31838,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:39:59Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -36160,6 +36282,128 @@
           "correctness_passed": true,
           "finished_at": "2026-11-30T09:28:23Z",
           "review": null
+        },
+        {
+          "number": 46,
+          "outcome": "passed",
+          "timing": {
+            "p50_ms": 30.485750198364258,
+            "samples_ms": [
+              30.410579681396484,
+              30.6910400390625,
+              30.3918399810791,
+              30.58099937438965,
+              30.413400650024414,
+              30.313180923461914,
+              30.607559204101562,
+              30.72566032409668,
+              30.68828010559082,
+              31.299699783325195,
+              31.319360733032227,
+              31.210920333862305,
+              30.49224090576172,
+              30.633859634399414,
+              30.37816047668457,
+              30.304439544677734,
+              30.211599349975586,
+              30.607879638671875,
+              30.456300735473633,
+              30.54874038696289,
+              30.381999969482422,
+              30.367839813232422,
+              30.274259567260742,
+              30.60771942138672,
+              30.404399871826172,
+              30.3121395111084,
+              30.786840438842773,
+              30.880739212036133,
+              30.712379455566406,
+              31.309999465942383,
+              31.32080078125,
+              30.880380630493164,
+              30.032339096069336,
+              30.575300216674805,
+              30.307540893554688,
+              30.631540298461914,
+              30.35759925842285,
+              30.451400756835938,
+              30.595979690551758,
+              30.414039611816406,
+              30.158519744873047,
+              30.232479095458984,
+              30.066139221191406,
+              30.318920135498047,
+              30.423500061035156,
+              30.565500259399414,
+              30.712839126586914,
+              30.87574005126953,
+              30.726959228515625,
+              31.30035972595215,
+              31.2850399017334,
+              30.886280059814453,
+              30.36035919189453,
+              30.372520446777344,
+              30.320039749145508,
+              30.339679718017578,
+              30.093059539794922,
+              30.398040771484375,
+              30.511180877685547,
+              30.776399612426758,
+              30.275840759277344,
+              30.493980407714844,
+              30.0621395111084,
+              30.419340133666992,
+              30.2243595123291,
+              30.349700927734375,
+              30.535579681396484,
+              30.889720916748047,
+              30.479259490966797,
+              31.299280166625977,
+              31.317340850830078,
+              31.136520385742188,
+              30.518020629882812,
+              30.746179580688477,
+              30.470640182495117,
+              30.519420623779297,
+              30.154560089111328,
+              30.50783920288086,
+              30.40612030029297,
+              30.858539581298828,
+              30.341760635375977,
+              30.41547966003418,
+              30.2735595703125,
+              30.47015953063965,
+              30.387020111083984,
+              30.36713981628418,
+              30.47047996520996,
+              30.928640365600586,
+              30.694299697875977,
+              31.306079864501953,
+              31.322980880737305,
+              30.867080688476562,
+              30.6329402923584,
+              30.539260864257812,
+              30.264440536499023,
+              30.541719436645508,
+              30.205900192260742,
+              30.303239822387695,
+              30.42531967163086,
+              30.445819854736328
+            ],
+            "sample_count": 100
+          },
+          "pytorch": null,
+          "correct_trials": 5,
+          "total_trials": 5,
+          "native_outcome": "passed",
+          "job_id": "01a22bcf-77e6-783b-a81a-6da93c3a3279",
+          "job_status": "succeeded",
+          "native_number": 46,
+          "archived_retry": false,
+          "stage": null,
+          "correctness_passed": true,
+          "finished_at": "2026-11-30T09:42:07Z",
+          "review": null
         }
       ],
       "budget": 51,
@@ -36177,33 +36421,33 @@
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1/workspaces/20261129T203124149074Z-v1-r1-gpt-6.2-sol-medium-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1",
-      "native_state": "evaluating",
+      "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 47058.0768743027,
-        "net_duration_seconds": 46142.80717520517,
-        "probe_duration_seconds": 471.12671696022153,
-        "main_tokens": 286433552,
+        "duration_seconds": 47464.52802205086,
+        "net_duration_seconds": 46548.73785685104,
+        "probe_duration_seconds": 471.6471830625087,
+        "main_tokens": 289646491,
         "reviewer_tokens": 4530031,
         "probe_tokens": 137163,
         "main_native": {
-          "totalTokens": 286433552,
-          "inputTokens": 286304701,
-          "cachedInputTokens": 285523584,
-          "outputTokens": 128851,
-          "reasoningOutputTokens": 30340
+          "totalTokens": 289646491,
+          "inputTokens": 289516894,
+          "cachedInputTokens": 288732544,
+          "outputTokens": 129597,
+          "reasoningOutputTokens": 30417
         }
       },
       "pytorch_p50_ms": 2952.44482421875,
       "device_request": {
         "card": "imkdG",
-        "position": 1,
-        "ticket": 681,
-        "status": "running",
+        "position": 3,
+        "ticket": 684,
+        "status": "queued",
         "cell_id": "bv26--V1--FlashMLA--gpt-sol",
         "operation": "eval",
-        "queued_at": 1796030943.785661,
-        "acquired_at": 1796031341.8222568
+        "queued_at": 1796031749.7751596,
+        "acquired_at": null
       }
     },
     {
@@ -36247,7 +36491,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-29T09:07:59Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -36264,7 +36508,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-29T09:17:27Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -36491,7 +36735,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T09:40:37Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -36613,7 +36857,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T10:05:33Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -36735,7 +36979,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T10:21:05Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -36857,7 +37101,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T10:35:34Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -36979,7 +37223,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T10:50:03Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,

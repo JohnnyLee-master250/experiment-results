@@ -59395,38 +59395,38 @@
       "card": "8MZlZ",
       "environment_id": "2f83e4075b2e4562b7b6af7cabd1d00f",
       "run_id": "752c3beeae7f0a69",
-      "stage": "ready",
+      "stage": "evaluating",
       "started_at": "2026-11-30T04:14:03.023584+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B1/workspaces/20261130T041403023584Z-gpt-medium-flashkda-forward-sm90-b1-t8192-h96-d128-bf16-fp32-state",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B1",
-      "native_state": "ready",
+      "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 19337.023273896426,
-        "net_duration_seconds": 18472.061140298843,
+        "duration_seconds": 19718.765295293182,
+        "net_duration_seconds": 18853.8031616956,
         "probe_duration_seconds": 864.9621335975826,
-        "main_tokens": 76939209,
+        "main_tokens": 78235740,
         "reviewer_tokens": 2345450,
         "probe_tokens": 206590,
         "main_native": {
-          "totalTokens": 76939209,
-          "inputTokens": 76834982,
-          "cachedInputTokens": 76524032,
-          "outputTokens": 104227,
-          "reasoningOutputTokens": 40556
+          "totalTokens": 78235740,
+          "inputTokens": 78131088,
+          "cachedInputTokens": 77818496,
+          "outputTokens": 104652,
+          "reasoningOutputTokens": 40750
         }
       },
       "pytorch_p50_ms": 3702.3658447265625,
       "device_request": {
         "card": "8MZlZ",
-        "position": 2,
+        "position": 1,
         "ticket": 867,
-        "status": "queued",
+        "status": "running",
         "cell_id": "bv26--B1--FlashKDA--gpt-sol",
         "operation": "eval",
         "queued_at": 1796031395.2188685,
-        "acquired_at": null
+        "acquired_at": 1796031761.6515825
       }
     },
     {
@@ -59453,7 +59453,7 @@
       "model": "gpt-6.2-astra",
       "status": "finished",
       "native_attempts": 51,
-      "valid_rounds": 53,
+      "valid_rounds": 51,
       "attempts": [
         {
           "number": 1,
@@ -67946,38 +67946,38 @@
       "card": "uYtpx",
       "environment_id": "2a8b976225f54aa7a6d48c694b832bbd",
       "run_id": "421389e307525fda",
-      "stage": "ready",
+      "stage": "evaluating",
       "started_at": "2026-11-30T03:07:43.155012+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B1/workspaces/20261130T030743155012Z-gpt-medium-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B1",
-      "native_state": "ready",
+      "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 22792.93117758818,
-        "net_duration_seconds": 22320.534656852484,
+        "duration_seconds": 23603.68646850437,
+        "net_duration_seconds": 23131.289947768673,
         "probe_duration_seconds": 472.39652073569596,
-        "main_tokens": 88026844,
+        "main_tokens": 88978570,
         "reviewer_tokens": 392613,
         "probe_tokens": 41920,
         "main_native": {
-          "totalTokens": 88026844,
-          "inputTokens": 87948472,
-          "cachedInputTokens": 87624832,
-          "outputTokens": 78372,
+          "totalTokens": 88978570,
+          "inputTokens": 88900098,
+          "cachedInputTokens": 88575616,
+          "outputTokens": 78472,
           "reasoningOutputTokens": 24697
         }
       },
       "pytorch_p50_ms": 2952.65869140625,
       "device_request": {
         "card": "uYtpx",
-        "position": 2,
+        "position": 1,
         "ticket": 1984,
-        "status": "queued",
+        "status": "running",
         "cell_id": "bv26--B1--FlashMLA--gpt-sol",
         "operation": "eval",
         "queued_at": 1796030886.649905,
-        "acquired_at": null
+        "acquired_at": 1796031666.6751578
       }
     },
     {
@@ -83217,8 +83217,8 @@
       "method": "B1",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 7,
-      "valid_rounds": 7,
+      "native_attempts": 8,
+      "valid_rounds": 8,
       "attempts": [
         {
           "number": 1,
@@ -83583,6 +83583,58 @@
           "correctness_passed": true,
           "finished_at": "2026-11-30T09:33:03Z",
           "review": null
+        },
+        {
+          "number": 8,
+          "outcome": "passed",
+          "timing": {
+            "p50_ms": 130.52433013916016,
+            "samples_ms": [
+              131.54269409179688,
+              130.48068237304688,
+              129.90675354003906,
+              131.122314453125,
+              130.0564422607422,
+              129.95706176757812,
+              130.97900390625,
+              131.29055786132812,
+              130.9771270751953,
+              130.48829650878906,
+              130.1507568359375,
+              129.9586181640625,
+              130.70376586914062,
+              130.3810272216797,
+              131.42840576171875,
+              128.86538696289062,
+              129.59585571289062,
+              130.78399658203125,
+              130.2643585205078,
+              130.94044494628906,
+              131.64639282226562,
+              130.5357208251953,
+              129.8953857421875,
+              131.1302032470703,
+              130.105712890625,
+              129.9537811279297,
+              131.00791931152344,
+              131.28573608398438,
+              130.97019958496094,
+              130.512939453125
+            ],
+            "sample_count": 30
+          },
+          "pytorch": null,
+          "correct_trials": 5,
+          "total_trials": 5,
+          "native_outcome": "passed",
+          "job_id": "01a22bce-0324-7bad-9732-0b31e3ba5564",
+          "job_status": "succeeded",
+          "native_number": 8,
+          "archived_retry": false,
+          "stage": null,
+          "correctness_passed": true,
+          "finished_at": "2026-11-30T09:41:24Z",
+          "review": null
         }
       ],
       "budget": 51,
@@ -83603,30 +83655,30 @@
       "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 4169.843956509605,
-        "net_duration_seconds": 4096.461414188147,
-        "probe_duration_seconds": 73.38254232145846,
-        "main_tokens": 12484276,
+        "duration_seconds": 4683.038410682231,
+        "net_duration_seconds": 4609.626724530011,
+        "probe_duration_seconds": 73.41168615221977,
+        "main_tokens": 13216090,
         "reviewer_tokens": 395241,
         "probe_tokens": 27562,
         "main_native": {
-          "totalTokens": 12484276,
-          "inputTokens": 12457285,
-          "cachedInputTokens": 12286208,
-          "outputTokens": 26991,
-          "reasoningOutputTokens": 8224
+          "totalTokens": 13216090,
+          "inputTokens": 13185707,
+          "cachedInputTokens": 13008384,
+          "outputTokens": 30383,
+          "reasoningOutputTokens": 9626
         }
       },
       "pytorch_p50_ms": 4712.2578125,
       "device_request": {
         "card": "LxrgZ",
         "position": 1,
-        "ticket": 434,
+        "ticket": 435,
         "status": "running",
         "cell_id": "bv26--B1--HSTU--gpt-sol",
         "operation": "eval",
-        "queued_at": 1796031247.2626204,
-        "acquired_at": 1796031247.263275
+        "queued_at": 1796031760.4330583,
+        "acquired_at": 1796031760.4340599
       }
     },
     {
@@ -89815,7 +89867,7 @@
       "model": "gpt-6.2-sol",
       "status": "finished",
       "native_attempts": 51,
-      "valid_rounds": 52,
+      "valid_rounds": 51,
       "attempts": [
         {
           "number": 1,
@@ -140460,7 +140512,7 @@
       "model": "gpt-6.2-sol",
       "status": "finished",
       "native_attempts": 51,
-      "valid_rounds": 52,
+      "valid_rounds": 51,
       "attempts": [
         {
           "number": 1,
@@ -168567,21 +168619,21 @@
         "duration_seconds": 19536.943463174626,
         "net_duration_seconds": 18711.79919306189,
         "probe_duration_seconds": 825.144270112738,
-        "main_tokens": 75467195,
+        "main_tokens": 76761976,
         "reviewer_tokens": 384954,
         "probe_tokens": 164632,
         "main_native": {
-          "totalTokens": 75467195,
-          "inputTokens": 75389895,
-          "cachedInputTokens": 75079680,
-          "outputTokens": 77300,
-          "reasoningOutputTokens": 19957
+          "totalTokens": 76761976,
+          "inputTokens": 76684194,
+          "cachedInputTokens": 76370560,
+          "outputTokens": 77782,
+          "reasoningOutputTokens": 19972
         }
       },
       "pytorch_p50_ms": 3740.5120849609375,
       "device_request": {
         "card": "8MZlZ",
-        "position": 3,
+        "position": 2,
         "ticket": 868,
         "status": "queued",
         "cell_id": "bv26--B2--FlashKDA--gpt-sol",
@@ -174880,8 +174932,8 @@
       "method": "B2",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 18,
-      "valid_rounds": 18,
+      "native_attempts": 19,
+      "valid_rounds": 19,
       "attempts": [
         {
           "number": 1,
@@ -176868,6 +176920,128 @@
           "correctness_passed": true,
           "finished_at": "2026-11-30T09:20:32Z",
           "review": null
+        },
+        {
+          "number": 19,
+          "outcome": "passed",
+          "timing": {
+            "p50_ms": 39.67154884338379,
+            "samples_ms": [
+              39.66082000732422,
+              39.69927978515625,
+              39.6956787109375,
+              39.69269943237305,
+              39.652320861816406,
+              39.638980865478516,
+              39.65439987182617,
+              39.72135925292969,
+              39.73506164550781,
+              39.67205810546875,
+              39.54130172729492,
+              39.63726043701172,
+              39.714698791503906,
+              39.63880157470703,
+              39.70927810668945,
+              39.62144088745117,
+              39.663658142089844,
+              39.60234069824219,
+              39.68165969848633,
+              39.65044021606445,
+              39.65961837768555,
+              39.68280029296875,
+              39.65850067138672,
+              39.69493865966797,
+              39.6716194152832,
+              39.673519134521484,
+              39.670501708984375,
+              39.72367858886719,
+              39.75904083251953,
+              39.699859619140625,
+              39.56074142456055,
+              39.65991973876953,
+              39.734100341796875,
+              39.62752151489258,
+              39.71268081665039,
+              39.62120056152344,
+              39.63998031616211,
+              39.61357879638672,
+              39.661861419677734,
+              39.67407989501953,
+              39.63825988769531,
+              39.676361083984375,
+              39.70404052734375,
+              39.72941970825195,
+              39.59960174560547,
+              39.671478271484375,
+              39.67045974731445,
+              39.71992111206055,
+              39.77000045776367,
+              39.686100006103516,
+              39.5632209777832,
+              39.67604064941406,
+              39.70914077758789,
+              39.6315803527832,
+              39.691261291503906,
+              39.6209602355957,
+              39.6568603515625,
+              39.603599548339844,
+              39.69118118286133,
+              39.64080047607422,
+              39.63880157470703,
+              39.70429992675781,
+              39.69303894042969,
+              39.686100006103516,
+              39.59101867675781,
+              39.64591979980469,
+              39.63956069946289,
+              39.70949935913086,
+              39.804100036621094,
+              39.70167922973633,
+              39.564640045166016,
+              39.6917610168457,
+              39.73929977416992,
+              39.630760192871094,
+              39.706478118896484,
+              39.6043815612793,
+              39.64799880981445,
+              39.611820220947266,
+              39.693538665771484,
+              39.702640533447266,
+              39.657020568847656,
+              39.72003936767578,
+              39.64662170410156,
+              39.71712112426758,
+              39.605918884277344,
+              39.623958587646484,
+              39.677738189697266,
+              39.716678619384766,
+              39.785640716552734,
+              39.701820373535156,
+              39.539981842041016,
+              39.621578216552734,
+              39.70833969116211,
+              39.61503982543945,
+              39.722801208496094,
+              39.61756134033203,
+              39.6561393737793,
+              39.62017822265625,
+              39.712059020996094,
+              39.683319091796875
+            ],
+            "sample_count": 100
+          },
+          "pytorch": null,
+          "correct_trials": 5,
+          "total_trials": 5,
+          "native_outcome": "passed",
+          "job_id": "01a22bce-38ee-7c72-bf81-528874505825",
+          "job_status": "succeeded",
+          "native_number": 19,
+          "archived_retry": false,
+          "stage": null,
+          "correctness_passed": true,
+          "finished_at": "2026-11-30T09:40:59Z",
+          "review": null
         }
       ],
       "budget": 51,
@@ -176880,38 +177054,38 @@
       "card": "uYtpx",
       "environment_id": "2a8b976225f54aa7a6d48c694b832bbd",
       "run_id": "c289a47857eb3d81",
-      "stage": "evaluating",
+      "stage": "ready",
       "started_at": "2026-11-30T03:07:45.700559+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B2/workspaces/20261130T030745700559Z-gpt-medium-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-uYtpx/baselines-910C/B2",
-      "native_state": "evaluating",
+      "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 23195.17510071583,
-        "net_duration_seconds": 22908.53407765366,
-        "probe_duration_seconds": 286.64102306216955,
-        "main_tokens": 75792826,
+        "duration_seconds": 23618.573118960485,
+        "net_duration_seconds": 23331.78981524892,
+        "probe_duration_seconds": 286.78330371156335,
+        "main_tokens": 77332488,
         "reviewer_tokens": 545757,
         "probe_tokens": 82782,
         "main_native": {
-          "totalTokens": 75792826,
-          "inputTokens": 75717962,
-          "cachedInputTokens": 75439744,
-          "outputTokens": 74864,
-          "reasoningOutputTokens": 22219
+          "totalTokens": 77332488,
+          "inputTokens": 77255780,
+          "cachedInputTokens": 76973824,
+          "outputTokens": 76708,
+          "reasoningOutputTokens": 23001
         }
       },
       "pytorch_p50_ms": 2952.3212890625,
       "device_request": {
         "card": "uYtpx",
-        "position": 1,
-        "ticket": 1983,
-        "status": "running",
+        "position": 3,
+        "ticket": 1986,
+        "status": "queued",
         "cell_id": "bv26--B2--FlashMLA--gpt-sol",
         "operation": "eval",
-        "queued_at": 1796030595.9726336,
-        "acquired_at": 1796031260.7737923
+        "queued_at": 1796031703.6884758,
+        "acquired_at": null
       }
     },
     {
@@ -281682,8 +281856,8 @@
       "method": "B3",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 24,
-      "valid_rounds": 24,
+      "native_attempts": 25,
+      "valid_rounds": 25,
       "attempts": [
         {
           "number": 1,
@@ -284717,6 +284891,128 @@
           "correctness_passed": true,
           "finished_at": "2026-11-30T09:31:49Z",
           "review": null
+        },
+        {
+          "number": 25,
+          "outcome": "passed",
+          "timing": {
+            "p50_ms": 26.662139892578125,
+            "samples_ms": [
+              26.64703941345215,
+              26.66431999206543,
+              26.757160186767578,
+              26.88446044921875,
+              26.69029998779297,
+              26.536619186401367,
+              26.58332061767578,
+              26.66506004333496,
+              26.89900016784668,
+              26.844440460205078,
+              26.70829963684082,
+              26.6536808013916,
+              26.540559768676758,
+              26.649799346923828,
+              26.655500411987305,
+              26.72134017944336,
+              26.519920349121094,
+              26.668180465698242,
+              26.659780502319336,
+              26.791759490966797,
+              26.611539840698242,
+              26.675840377807617,
+              26.75029945373535,
+              26.9006404876709,
+              26.674819946289062,
+              26.532960891723633,
+              26.573680877685547,
+              26.655820846557617,
+              26.88987922668457,
+              26.841739654541016,
+              26.71500015258789,
+              26.640779495239258,
+              26.538639068603516,
+              26.633819580078125,
+              26.642200469970703,
+              26.72641944885254,
+              26.511619567871094,
+              26.660120010375977,
+              26.65966033935547,
+              26.766300201416016,
+              26.630599975585938,
+              26.68906021118164,
+              26.770179748535156,
+              26.89512062072754,
+              26.6683406829834,
+              26.54636001586914,
+              26.5828800201416,
+              26.64076042175293,
+              26.92180061340332,
+              26.84239959716797,
+              26.733980178833008,
+              26.610580444335938,
+              26.561180114746094,
+              26.63916015625,
+              26.609800338745117,
+              26.711959838867188,
+              26.538320541381836,
+              26.685739517211914,
+              26.66197967529297,
+              26.76889991760254,
+              26.64267921447754,
+              26.663740158081055,
+              26.757179260253906,
+              26.905559539794922,
+              26.678119659423828,
+              26.529680252075195,
+              26.575359344482422,
+              26.651599884033203,
+              26.909439086914062,
+              26.846200942993164,
+              26.71497917175293,
+              26.65328025817871,
+              26.556859970092773,
+              26.6556396484375,
+              26.632720947265625,
+              26.708620071411133,
+              26.527280807495117,
+              26.673559188842773,
+              26.64466094970703,
+              26.762760162353516,
+              26.65180015563965,
+              26.66737937927246,
+              26.750259399414062,
+              26.89698028564453,
+              26.65176010131836,
+              26.525819778442383,
+              26.559919357299805,
+              26.631620407104492,
+              26.892019271850586,
+              26.841699600219727,
+              26.73940086364746,
+              26.66230010986328,
+              26.537660598754883,
+              26.635520935058594,
+              26.66156005859375,
+              26.719100952148438,
+              26.550739288330078,
+              26.692380905151367,
+              26.650880813598633,
+              26.758760452270508
+            ],
+            "sample_count": 100
+          },
+          "pytorch": null,
+          "correct_trials": 5,
+          "total_trials": 5,
+          "native_outcome": "passed",
+          "job_id": "01a22bd2-9b29-7104-ae55-4c3c8a9f44d9",
+          "job_status": "succeeded",
+          "native_number": 25,
+          "archived_retry": false,
+          "stage": null,
+          "correctness_passed": true,
+          "finished_at": "2026-11-30T09:42:35Z",
+          "review": null
         }
       ],
       "budget": 51,
@@ -284729,39 +285025,29 @@
       "card": "8MZlZ",
       "environment_id": "2f83e4075b2e4562b7b6af7cabd1d00f",
       "run_id": "41cae2080f325298",
-      "stage": "evaluating",
+      "stage": "ready",
       "started_at": "2026-11-30T04:14:02.460696+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3/workspaces/20261130T041402460696Z-gpt-medium-flashkda-forward-sm90-b1-t8192-h96-d128-bf16-fp32-state",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-8MZlZ/baselines-910C/B3",
-      "native_state": "evaluating",
+      "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 19505.671800432727,
-        "net_duration_seconds": 18854.00851208344,
-        "probe_duration_seconds": 651.6632883492857,
-        "main_tokens": 79473687,
+        "duration_seconds": 19753.973360560834,
+        "net_duration_seconds": 19076.202323907986,
+        "probe_duration_seconds": 677.7710366528481,
+        "main_tokens": 80687430,
         "reviewer_tokens": 654373,
-        "probe_tokens": 233778,
+        "probe_tokens": 247414,
         "main_native": {
-          "totalTokens": 79473687,
-          "inputTokens": 79391071,
-          "cachedInputTokens": 79076736,
-          "outputTokens": 82616,
-          "reasoningOutputTokens": 24867
+          "totalTokens": 80687430,
+          "inputTokens": 80604394,
+          "cachedInputTokens": 80287232,
+          "outputTokens": 83036,
+          "reasoningOutputTokens": 25086
         }
       },
-      "pytorch_p50_ms": 3671.9918212890625,
-      "device_request": {
-        "card": "8MZlZ",
-        "position": 1,
-        "ticket": 866,
-        "status": "running",
-        "cell_id": "bv26--B3--FlashKDA--gpt-sol",
-        "operation": "eval",
-        "queued_at": 1796031159.4402373,
-        "acquired_at": 1796031547.9988768
-      }
+      "pytorch_p50_ms": 3671.9918212890625
     },
     {
       "dataset": "FlashKDA",
@@ -284787,7 +285073,7 @@
       "model": "gpt-6.2-astra",
       "status": "finished",
       "native_attempts": 51,
-      "valid_rounds": 52,
+      "valid_rounds": 51,
       "attempts": [
         {
           "number": 1,
@@ -292678,21 +292964,21 @@
         "duration_seconds": 23201.226047307253,
         "net_duration_seconds": 22990.392263855785,
         "probe_duration_seconds": 210.83378345146775,
-        "main_tokens": 79059812,
+        "main_tokens": 79730753,
         "reviewer_tokens": 1421003,
         "probe_tokens": 55451,
         "main_native": {
-          "totalTokens": 79059812,
-          "inputTokens": 78997063,
-          "cachedInputTokens": 78701056,
-          "outputTokens": 62749,
+          "totalTokens": 79730753,
+          "inputTokens": 79667929,
+          "cachedInputTokens": 79371136,
+          "outputTokens": 62824,
           "reasoningOutputTokens": 15070
         }
       },
       "pytorch_p50_ms": 2957.0780029296875,
       "device_request": {
         "card": "uYtpx",
-        "position": 3,
+        "position": 2,
         "ticket": 1985,
         "status": "queued",
         "cell_id": "bv26--B3--FlashMLA--gpt-sol",
@@ -305382,7 +305668,7 @@
       "model": "gpt-6.2-astra",
       "status": "finished",
       "native_attempts": 51,
-      "valid_rounds": 52,
+      "valid_rounds": 51,
       "attempts": [
         {
           "number": 1,
@@ -309212,15 +309498,15 @@
         "duration_seconds": 11917.966241868213,
         "net_duration_seconds": 11372.357809633017,
         "probe_duration_seconds": 545.6084322351962,
-        "main_tokens": 44562772,
+        "main_tokens": 45363022,
         "reviewer_tokens": 1238786,
         "probe_tokens": 109827,
         "main_native": {
-          "totalTokens": 44562772,
-          "inputTokens": 44495053,
-          "cachedInputTokens": 44247680,
-          "outputTokens": 67719,
-          "reasoningOutputTokens": 19713
+          "totalTokens": 45363022,
+          "inputTokens": 45294833,
+          "cachedInputTokens": 45046144,
+          "outputTokens": 68189,
+          "reasoningOutputTokens": 20081
         }
       },
       "pytorch_p50_ms": 4737.53564453125,
@@ -337270,7 +337556,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-27T05:25:22Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -337497,7 +337783,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T05:28:51Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -337619,7 +337905,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T05:44:43Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -343852,7 +344138,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T12:32:20Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -343974,7 +344260,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T12:43:15Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -344096,7 +344382,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T12:50:00Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -344218,7 +344504,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T12:56:48Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -344340,7 +344626,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T13:03:35Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -349909,7 +350195,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:20:52Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -349926,7 +350212,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:23:37Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -349943,7 +350229,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:24:46Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -349960,7 +350246,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:33:08Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -349977,7 +350263,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:39:10Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -353169,7 +353455,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T05:36:44Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -353291,7 +353577,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T05:52:38Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -353413,7 +353699,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T06:00:37Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -353535,7 +353821,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T06:21:36Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -359436,7 +359722,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T13:35:33Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -359558,7 +359844,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T13:49:20Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -359680,7 +359966,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T13:55:37Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -359802,7 +360088,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T14:01:19Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -359924,7 +360210,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T14:05:24Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -359941,7 +360227,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-27T14:10:01Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -360063,7 +360349,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T14:17:53Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -360080,7 +360366,7 @@
           "stage": "run",
           "correctness_passed": true,
           "finished_at": "2026-11-27T14:24:51Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -365598,7 +365884,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:25:31Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -365615,7 +365901,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:26:39Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -365632,7 +365918,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:28:13Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -365649,7 +365935,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:34:21Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -365876,7 +366162,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T08:08:49Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -365893,7 +366179,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:17:16Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -365910,7 +366196,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:21:52Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -365927,7 +366213,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:28:37Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -365944,7 +366230,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:55:44Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -365961,7 +366247,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:11:14Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 11,
@@ -365978,7 +366264,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:21:46Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 12,
@@ -365995,7 +366281,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:40:22Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 13,
@@ -366012,7 +366298,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:47:33Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 14,
@@ -368577,7 +368863,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T06:36:36Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -368699,7 +368985,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T06:49:16Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -368821,7 +369107,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T06:56:22Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -368943,7 +369229,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T07:03:26Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -369065,7 +369351,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T07:10:39Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -369187,7 +369473,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T07:17:42Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -369309,7 +369595,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T07:24:43Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -374844,7 +375130,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T15:28:30Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -374966,7 +375252,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T15:36:34Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -375088,7 +375374,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T15:39:45Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -375210,7 +375496,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T15:43:12Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -375332,7 +375618,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T15:46:36Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -375454,7 +375740,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T15:50:11Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -375576,7 +375862,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T15:54:11Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -375698,7 +375984,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T15:59:15Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -375820,7 +376106,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T16:09:01Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -375942,7 +376228,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T16:19:34Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 11,
@@ -380884,7 +381170,7 @@
       "model": "deepseek-flash",
       "status": "paused",
       "native_attempts": 40,
-      "valid_rounds": 41,
+      "valid_rounds": 40,
       "attempts": [
         {
           "number": 1,
@@ -380901,7 +381187,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:15:38Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -380918,7 +381204,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:20:12Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -380935,7 +381221,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:27:49Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -381162,7 +381448,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T08:54:55Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -381284,7 +381570,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T09:14:22Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -381406,7 +381692,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T09:50:40Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -384896,7 +385182,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T03:40:36Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -391373,7 +391659,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T08:57:39Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -391495,7 +391781,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:05:28Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -391617,7 +391903,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:12:31Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -391739,7 +392025,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:18:19Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -391861,7 +392147,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:25:48Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -391983,7 +392269,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:33:13Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -392000,7 +392286,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-27T09:39:36Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -392017,7 +392303,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-27T09:45:54Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -392034,7 +392320,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-27T09:52:11Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -397115,7 +397401,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:29:44Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -397132,7 +397418,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:44:31Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -397359,7 +397645,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T08:00:31Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -397481,7 +397767,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T08:28:23Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -397603,7 +397889,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T08:48:19Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -397725,7 +398011,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T09:09:15Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -400375,7 +400661,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T17:41:43Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -400497,7 +400783,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:15:20Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -400619,7 +400905,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:27:17Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -400741,7 +401027,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:44:58Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -400863,7 +401149,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T19:17:17Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -400985,7 +401271,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T19:30:26Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -401107,7 +401393,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T19:47:31Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -401229,7 +401515,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T20:04:40Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -406659,7 +406945,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-30T00:54:54Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -406886,7 +407172,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-30T01:11:19Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -407008,7 +407294,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-30T02:04:45Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -407130,7 +407416,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-30T02:18:45Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -410737,33 +411023,33 @@
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1/workspaces/20261129T234120565783Z-v1-r1-gpt-6.2-sol-medium-flashkda-forward-sm90-b1-t8192-h96-d128-bf16-fp32-state",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1",
-      "native_state": "ready",
+      "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 35703.853404128924,
-        "net_duration_seconds": 35376.46527543664,
+        "duration_seconds": 36053.49320453592,
+        "net_duration_seconds": 35726.10507584363,
         "probe_duration_seconds": 327.3881286922842,
-        "main_tokens": 174872118,
+        "main_tokens": 176178346,
         "reviewer_tokens": 3292264,
         "probe_tokens": 110655,
         "main_native": {
-          "totalTokens": 174872118,
-          "inputTokens": 174779711,
-          "cachedInputTokens": 174178560,
-          "outputTokens": 92407,
+          "totalTokens": 176178346,
+          "inputTokens": 176085819,
+          "cachedInputTokens": 175483904,
+          "outputTokens": 92527,
           "reasoningOutputTokens": 11576
         }
       },
       "pytorch_p50_ms": 3898.06201171875,
       "device_request": {
         "card": "imkdG",
-        "position": 2,
+        "position": 1,
         "ticket": 682,
-        "status": "queued",
+        "status": "running",
         "cell_id": "bv26--V1--FlashKDA--gpt-sol",
         "operation": "eval",
         "queued_at": 1796031385.0130649,
-        "acquired_at": null
+        "acquired_at": 1796031733.7236142
       }
     },
     {
@@ -411017,7 +411303,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T17:54:29Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -411034,7 +411320,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-27T18:16:36Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -411156,7 +411442,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:34:24Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -411278,7 +411564,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:51:40Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -411400,7 +411686,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T19:06:56Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -411522,7 +411808,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T19:24:01Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -411644,7 +411930,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T19:37:11Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -411766,7 +412052,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T19:54:17Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -411888,7 +412174,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T20:11:24Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -412010,7 +412296,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T20:23:28Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 11,
@@ -416951,8 +417237,8 @@
       "method": "V1",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 45,
-      "valid_rounds": 45,
+      "native_attempts": 46,
+      "valid_rounds": 46,
       "attempts": [
         {
           "number": 1,
@@ -416969,7 +417255,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-29T20:49:47Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -417196,7 +417482,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T21:15:21Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -417318,7 +417604,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T21:43:57Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -417440,7 +417726,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:02:31Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -417562,7 +417848,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:20:49Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -417684,7 +417970,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:39:59Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -422128,6 +422414,128 @@
           "correctness_passed": true,
           "finished_at": "2026-11-30T09:28:23Z",
           "review": null
+        },
+        {
+          "number": 46,
+          "outcome": "passed",
+          "timing": {
+            "p50_ms": 30.485750198364258,
+            "samples_ms": [
+              30.410579681396484,
+              30.6910400390625,
+              30.3918399810791,
+              30.58099937438965,
+              30.413400650024414,
+              30.313180923461914,
+              30.607559204101562,
+              30.72566032409668,
+              30.68828010559082,
+              31.299699783325195,
+              31.319360733032227,
+              31.210920333862305,
+              30.49224090576172,
+              30.633859634399414,
+              30.37816047668457,
+              30.304439544677734,
+              30.211599349975586,
+              30.607879638671875,
+              30.456300735473633,
+              30.54874038696289,
+              30.381999969482422,
+              30.367839813232422,
+              30.274259567260742,
+              30.60771942138672,
+              30.404399871826172,
+              30.3121395111084,
+              30.786840438842773,
+              30.880739212036133,
+              30.712379455566406,
+              31.309999465942383,
+              31.32080078125,
+              30.880380630493164,
+              30.032339096069336,
+              30.575300216674805,
+              30.307540893554688,
+              30.631540298461914,
+              30.35759925842285,
+              30.451400756835938,
+              30.595979690551758,
+              30.414039611816406,
+              30.158519744873047,
+              30.232479095458984,
+              30.066139221191406,
+              30.318920135498047,
+              30.423500061035156,
+              30.565500259399414,
+              30.712839126586914,
+              30.87574005126953,
+              30.726959228515625,
+              31.30035972595215,
+              31.2850399017334,
+              30.886280059814453,
+              30.36035919189453,
+              30.372520446777344,
+              30.320039749145508,
+              30.339679718017578,
+              30.093059539794922,
+              30.398040771484375,
+              30.511180877685547,
+              30.776399612426758,
+              30.275840759277344,
+              30.493980407714844,
+              30.0621395111084,
+              30.419340133666992,
+              30.2243595123291,
+              30.349700927734375,
+              30.535579681396484,
+              30.889720916748047,
+              30.479259490966797,
+              31.299280166625977,
+              31.317340850830078,
+              31.136520385742188,
+              30.518020629882812,
+              30.746179580688477,
+              30.470640182495117,
+              30.519420623779297,
+              30.154560089111328,
+              30.50783920288086,
+              30.40612030029297,
+              30.858539581298828,
+              30.341760635375977,
+              30.41547966003418,
+              30.2735595703125,
+              30.47015953063965,
+              30.387020111083984,
+              30.36713981628418,
+              30.47047996520996,
+              30.928640365600586,
+              30.694299697875977,
+              31.306079864501953,
+              31.322980880737305,
+              30.867080688476562,
+              30.6329402923584,
+              30.539260864257812,
+              30.264440536499023,
+              30.541719436645508,
+              30.205900192260742,
+              30.303239822387695,
+              30.42531967163086,
+              30.445819854736328
+            ],
+            "sample_count": 100
+          },
+          "pytorch": null,
+          "correct_trials": 5,
+          "total_trials": 5,
+          "native_outcome": "passed",
+          "job_id": "01a22bcf-77e6-783b-a81a-6da93c3a3279",
+          "job_status": "succeeded",
+          "native_number": 46,
+          "archived_retry": false,
+          "stage": null,
+          "correctness_passed": true,
+          "finished_at": "2026-11-30T09:42:07Z",
+          "review": null
         }
       ],
       "budget": 51,
@@ -422145,33 +422553,33 @@
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1/workspaces/20261129T203124149074Z-v1-r1-gpt-6.2-sol-medium-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1",
-      "native_state": "evaluating",
+      "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 47058.0768743027,
-        "net_duration_seconds": 46142.80717520517,
-        "probe_duration_seconds": 471.12671696022153,
-        "main_tokens": 286433552,
+        "duration_seconds": 47464.52802205086,
+        "net_duration_seconds": 46548.73785685104,
+        "probe_duration_seconds": 471.6471830625087,
+        "main_tokens": 289646491,
         "reviewer_tokens": 4530031,
         "probe_tokens": 137163,
         "main_native": {
-          "totalTokens": 286433552,
-          "inputTokens": 286304701,
-          "cachedInputTokens": 285523584,
-          "outputTokens": 128851,
-          "reasoningOutputTokens": 30340
+          "totalTokens": 289646491,
+          "inputTokens": 289516894,
+          "cachedInputTokens": 288732544,
+          "outputTokens": 129597,
+          "reasoningOutputTokens": 30417
         }
       },
       "pytorch_p50_ms": 2952.44482421875,
       "device_request": {
         "card": "imkdG",
-        "position": 1,
-        "ticket": 681,
-        "status": "running",
+        "position": 3,
+        "ticket": 684,
+        "status": "queued",
         "cell_id": "bv26--V1--FlashMLA--gpt-sol",
         "operation": "eval",
-        "queued_at": 1796030943.785661,
-        "acquired_at": 1796031341.8222568
+        "queued_at": 1796031749.7751596,
+        "acquired_at": null
       }
     },
     {
@@ -422425,7 +422833,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T03:38:50Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -428797,7 +429205,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:03:58Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -428919,7 +429327,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:19:54Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -429041,7 +429449,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:27:25Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -429163,7 +429571,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:34:45Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -429285,7 +429693,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:41:07Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -429407,7 +429815,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:47:27Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -429529,7 +429937,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:53:43Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -429651,7 +430059,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:59:15Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -429773,7 +430181,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T10:05:40Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -429895,7 +430303,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T10:12:51Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 11,
@@ -430017,7 +430425,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T10:20:03Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 12,
@@ -430139,7 +430547,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T10:27:11Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 13,
@@ -435064,7 +435472,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:30:30Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -435291,7 +435699,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T07:52:35Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -435413,7 +435821,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T08:08:42Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -435535,7 +435943,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T08:23:19Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -435657,7 +436065,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T08:36:24Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -435674,7 +436082,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:50:16Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -435691,7 +436099,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:01:52Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -435708,7 +436116,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:10:08Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -438675,7 +439083,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T17:32:00Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -438727,7 +439135,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T17:45:04Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -438779,7 +439187,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T17:52:46Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -438831,7 +439239,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:00:26Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -438883,7 +439291,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:10:21Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -438935,7 +439343,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:18:22Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -438987,7 +439395,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:26:04Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -439039,7 +439447,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:34:19Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -439091,7 +439499,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:42:47Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -439143,7 +439551,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T18:51:07Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 11,
@@ -441407,7 +441815,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-29T14:43:21Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -441494,7 +441902,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T14:56:56Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -441511,7 +441919,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-29T15:05:14Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -441563,7 +441971,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T15:13:50Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -441615,7 +442023,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T15:22:29Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -441667,7 +442075,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T15:30:31Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -441719,7 +442127,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T15:38:23Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -444017,7 +444425,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-26T18:35:54Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -444244,7 +444652,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-26T18:49:16Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -444366,7 +444774,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-26T19:09:22Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -444488,7 +444896,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-26T19:21:27Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -450494,7 +450902,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T08:55:53Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -450616,7 +451024,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T09:09:47Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -456551,7 +456959,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:24:20Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -456568,7 +456976,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:28:58Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -456585,7 +456993,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:53:38Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -456602,7 +457010,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:09:47Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -456619,7 +457027,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:24:23Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -456846,7 +457254,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T08:42:39Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -456968,7 +457376,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T08:54:41Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -456985,7 +457393,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:18:15Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -457002,7 +457410,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:26:47Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -459987,7 +460395,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T03:36:47Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -460109,7 +460517,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T03:47:35Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -466359,7 +466767,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T11:46:04Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -466481,7 +466889,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T12:01:07Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -466603,7 +467011,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T12:06:29Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -466725,7 +467133,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T12:22:28Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -466847,7 +467255,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T12:27:47Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -466969,7 +467377,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-27T12:34:41Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -472416,7 +472824,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:09:42Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -472433,7 +472841,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:16:29Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -472450,7 +472858,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:21:05Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -472677,7 +473085,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T08:43:15Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -472799,7 +473207,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T09:08:57Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -472921,7 +473329,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T09:20:58Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -472938,7 +473346,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:29:06Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -473060,7 +473468,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T09:46:33Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -473077,7 +473485,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T10:03:44Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -473094,7 +473502,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T10:06:38Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 11,
@@ -473111,7 +473519,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T10:10:36Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 12,
@@ -473128,7 +473536,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-28T10:19:49Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 13,
@@ -473145,7 +473553,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-28T10:31:54Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 14,
@@ -473162,7 +473570,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T11:07:46Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 15,
@@ -474589,7 +474997,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T23:25:49Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -474816,7 +475224,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T23:41:14Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -474938,7 +475346,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T23:53:20Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -475060,7 +475468,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T23:59:38Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -475182,7 +475590,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T00:06:42Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -475304,7 +475712,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T00:11:17Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -480856,7 +481264,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-29T22:02:59Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -480873,7 +481281,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-29T22:07:39Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -480890,7 +481298,7 @@
           "stage": "validate",
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:13:06Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -486826,7 +487234,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T23:45:03Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -487053,7 +487461,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T23:51:53Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -487175,7 +487583,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T00:05:12Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -487297,7 +487705,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T00:14:07Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -493093,7 +493501,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-29T22:15:43Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -493320,7 +493728,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:22:20Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -493442,7 +493850,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:35:17Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -493564,7 +493972,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:42:26Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -493686,7 +494094,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:46:30Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -493808,7 +494216,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T22:53:43Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -493930,7 +494338,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T23:00:06Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -494052,7 +494460,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T23:08:43Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -494174,7 +494582,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T23:15:07Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -499588,7 +499996,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T00:54:38Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -499710,7 +500118,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T01:07:13Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -499727,7 +500135,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-29T01:12:18Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -499849,7 +500257,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T01:19:22Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -499971,7 +500379,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T01:25:10Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -500093,7 +500501,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T01:32:15Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -500215,7 +500623,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T01:39:18Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -500337,7 +500745,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T01:46:23Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -506065,7 +506473,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-30T01:04:33Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -506082,7 +506490,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-30T01:18:29Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -506204,7 +506612,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-30T01:24:53Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -506326,7 +506734,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-30T01:31:21Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -506448,7 +506856,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-30T02:06:07Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -506570,7 +506978,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-30T02:13:14Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -512140,7 +512548,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T18:56:59Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -512262,7 +512670,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T19:08:48Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -512384,7 +512792,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T19:15:38Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -518722,7 +519130,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:19:15Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -518739,7 +519147,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-29T19:32:16Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -518861,7 +519269,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:38:22Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -518983,7 +519391,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:45:26Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -519105,7 +519513,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:52:27Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -519227,7 +519635,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:58:20Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -519349,7 +519757,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:05:24Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -519471,7 +519879,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:12:27Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -519593,7 +520001,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:19:29Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -523957,7 +524365,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:35:24Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -524079,7 +524487,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:35:42Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -524201,7 +524609,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:47:34Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -524323,7 +524731,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T21:01:10Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -529732,21 +530140,21 @@
         "duration_seconds": 51838.48962998018,
         "net_duration_seconds": 50813.93384873122,
         "probe_duration_seconds": 1024.555781248957,
-        "main_tokens": 132042632,
+        "main_tokens": 132235010,
         "reviewer_tokens": 1514890,
         "probe_tokens": 286846,
         "main_native": {
-          "totalTokens": 132042632,
-          "inputTokens": 131958309,
-          "cachedInputTokens": 131242496,
-          "outputTokens": 84323,
+          "totalTokens": 132235010,
+          "inputTokens": 132150612,
+          "cachedInputTokens": 131434368,
+          "outputTokens": 84398,
           "reasoningOutputTokens": 16855
         }
       },
       "pytorch_p50_ms": 3751.37060546875,
       "device_request": {
         "card": "imkdG",
-        "position": 3,
+        "position": 2,
         "ticket": 683,
         "status": "queued",
         "cell_id": "bv26--V1-no-arch--FlashKDA--gpt-astra",
@@ -529814,7 +530222,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-29T09:07:59Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -529831,7 +530239,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-29T09:17:27Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -530058,7 +530466,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T09:40:37Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -530180,7 +530588,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T10:05:33Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -530302,7 +530710,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T10:21:05Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -530424,7 +530832,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T10:35:34Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -530546,7 +530954,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T10:50:03Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -536117,7 +536525,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T21:01:39Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -536239,7 +536647,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T21:16:07Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -536361,7 +536769,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T21:20:45Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -536483,7 +536891,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T21:26:14Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -536605,7 +537013,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T21:29:52Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -536727,7 +537135,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T21:35:17Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -536849,7 +537257,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T21:40:41Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -536971,7 +537379,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T21:46:02Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -537093,7 +537501,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T21:51:24Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -542384,7 +542792,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:25:09Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -542506,7 +542914,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:37:55Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -542628,7 +543036,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:42:02Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -542750,7 +543158,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:53:14Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -542872,7 +543280,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:58:33Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -542994,7 +543402,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:02:31Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -543116,7 +543524,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:08:58Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -548739,7 +549147,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T07:06:13Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -548791,7 +549199,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T07:25:43Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -548843,7 +549251,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T07:34:29Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -551577,7 +551985,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-26T18:41:39Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -551699,7 +552107,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-26T19:01:13Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -551821,7 +552229,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-26T19:13:23Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -551943,7 +552351,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-26T19:25:28Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -552065,7 +552473,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-26T19:35:23Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -552187,7 +552595,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-26T19:47:38Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -552204,7 +552612,7 @@
           "stage": "run",
           "correctness_passed": false,
           "finished_at": "2026-11-26T19:56:41Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -552326,7 +552734,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-26T20:08:52Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -557634,7 +558042,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T18:55:44Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -557651,7 +558059,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-29T19:13:58Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -557773,7 +558181,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:25:05Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -557895,7 +558303,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:32:38Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -558017,7 +558425,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:41:00Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -558139,7 +558547,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:51:09Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -558261,7 +558669,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:59:56Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -558383,7 +558791,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:10:06Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -563674,7 +564082,7 @@
       "model": "deepseek-flash",
       "status": "paused",
       "native_attempts": 41,
-      "valid_rounds": 42,
+      "valid_rounds": 41,
       "attempts": [
         {
           "number": 1,
@@ -563691,7 +564099,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:18:13Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -563708,7 +564116,7 @@
           "stage": "build",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:23:19Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -563725,7 +564133,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:27:58Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -563742,7 +564150,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T07:54:45Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -563759,7 +564167,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:01:42Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -563776,7 +564184,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:16:21Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -563793,7 +564201,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:29:26Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -563810,7 +564218,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T08:49:25Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 9,
@@ -563827,7 +564235,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:00:58Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 10,
@@ -563844,7 +564252,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:13:04Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 11,
@@ -563861,7 +564269,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:19:19Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 12,
@@ -563878,7 +564286,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:27:48Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 13,
@@ -563895,7 +564303,7 @@
           "stage": "validate",
           "correctness_passed": false,
           "finished_at": "2026-11-28T09:39:36Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 14,
@@ -565918,7 +566326,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-28T21:12:58Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -572290,7 +572698,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:49:08Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 2,
@@ -572412,7 +572820,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T19:55:40Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 3,
@@ -572534,7 +572942,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:00:56Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 4,
@@ -572656,7 +573064,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:13:51Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 5,
@@ -572778,7 +573186,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:20:17Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 6,
@@ -572900,7 +573308,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:26:42Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 7,
@@ -573022,7 +573430,7 @@
           "stage": null,
           "correctness_passed": true,
           "finished_at": "2026-11-29T20:30:43Z",
-          "review": null
+          "review": "saved"
         },
         {
           "number": 8,
@@ -578508,31 +578916,31 @@
       {
         "card": "uYtpx",
         "position": 1,
-        "ticket": 1983,
+        "ticket": 1984,
         "status": "running",
-        "cell_id": "bv26--B2--FlashMLA--gpt-sol",
+        "cell_id": "bv26--B1--FlashMLA--gpt-sol",
         "operation": "eval",
-        "queued_at": 1796030595.9726336,
-        "acquired_at": 1796031260.7737923
+        "queued_at": 1796030886.649905,
+        "acquired_at": 1796031666.6751578
       },
       {
         "card": "uYtpx",
         "position": 2,
-        "ticket": 1984,
-        "status": "queued",
-        "cell_id": "bv26--B1--FlashMLA--gpt-sol",
-        "operation": "eval",
-        "queued_at": 1796030886.649905,
-        "acquired_at": null
-      },
-      {
-        "card": "uYtpx",
-        "position": 3,
         "ticket": 1985,
         "status": "queued",
         "cell_id": "bv26--B3--FlashMLA--gpt-sol",
         "operation": "eval",
         "queued_at": 1796031285.9791946,
+        "acquired_at": null
+      },
+      {
+        "card": "uYtpx",
+        "position": 3,
+        "ticket": 1986,
+        "status": "queued",
+        "cell_id": "bv26--B2--FlashMLA--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1796031703.6884758,
         "acquired_at": null
       },
       {
@@ -578548,26 +578956,16 @@
       {
         "card": "imkdG",
         "position": 1,
-        "ticket": 681,
+        "ticket": 682,
         "status": "running",
-        "cell_id": "bv26--V1--FlashMLA--gpt-sol",
+        "cell_id": "bv26--V1--FlashKDA--gpt-sol",
         "operation": "eval",
-        "queued_at": 1796030943.785661,
-        "acquired_at": 1796031341.8222568
+        "queued_at": 1796031385.0130649,
+        "acquired_at": 1796031733.7236142
       },
       {
         "card": "imkdG",
         "position": 2,
-        "ticket": 682,
-        "status": "queued",
-        "cell_id": "bv26--V1--FlashKDA--gpt-sol",
-        "operation": "eval",
-        "queued_at": 1796031385.0130649,
-        "acquired_at": null
-      },
-      {
-        "card": "imkdG",
-        "position": 3,
         "ticket": 683,
         "status": "queued",
         "cell_id": "bv26--V1-no-arch--FlashKDA--gpt-astra",
@@ -578576,38 +578974,38 @@
         "acquired_at": null
       },
       {
+        "card": "imkdG",
+        "position": 3,
+        "ticket": 684,
+        "status": "queued",
+        "cell_id": "bv26--V1--FlashMLA--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1796031749.7751596,
+        "acquired_at": null
+      },
+      {
         "card": "LxrgZ",
         "position": 1,
-        "ticket": 434,
+        "ticket": 435,
         "status": "running",
         "cell_id": "bv26--B1--HSTU--gpt-sol",
         "operation": "eval",
-        "queued_at": 1796031247.2626204,
-        "acquired_at": 1796031247.263275
+        "queued_at": 1796031760.4330583,
+        "acquired_at": 1796031760.4340599
       },
       {
         "card": "8MZlZ",
         "position": 1,
-        "ticket": 866,
+        "ticket": 867,
         "status": "running",
-        "cell_id": "bv26--B3--FlashKDA--gpt-sol",
+        "cell_id": "bv26--B1--FlashKDA--gpt-sol",
         "operation": "eval",
-        "queued_at": 1796031159.4402373,
-        "acquired_at": 1796031547.9988768
+        "queued_at": 1796031395.2188685,
+        "acquired_at": 1796031761.6515825
       },
       {
         "card": "8MZlZ",
         "position": 2,
-        "ticket": 867,
-        "status": "queued",
-        "cell_id": "bv26--B1--FlashKDA--gpt-sol",
-        "operation": "eval",
-        "queued_at": 1796031395.2188685,
-        "acquired_at": null
-      },
-      {
-        "card": "8MZlZ",
-        "position": 3,
         "ticket": 868,
         "status": "queued",
         "cell_id": "bv26--B2--FlashKDA--gpt-sol",
@@ -578619,5 +579017,5 @@
     "hold": false,
     "known": true
   },
-  "updated_at": "2026-11-30T09:39:55.143845+00:00"
+  "updated_at": "2026-11-30T09:43:38.213130+00:00"
 }
