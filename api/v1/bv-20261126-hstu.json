@@ -1,6 +1,6 @@
 {
   "dataset": "HSTU",
-  "updated_at": "2026-11-30T08:13:33.974904+00:00",
+  "updated_at": "2026-11-30T08:18:33.537427+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -7090,15 +7090,15 @@
         "duration_seconds": 33422.350387202576,
         "net_duration_seconds": 32728.955902548507,
         "probe_duration_seconds": 693.394484654069,
-        "main_tokens": 198553135,
+        "main_tokens": 201017637,
         "reviewer_tokens": 5029836,
         "probe_tokens": 179741,
         "main_native": {
-          "totalTokens": 198553135,
-          "inputTokens": 198428229,
-          "cachedInputTokens": 197579008,
-          "outputTokens": 124906,
-          "reasoningOutputTokens": 36175
+          "totalTokens": 201017637,
+          "inputTokens": 200892499,
+          "cachedInputTokens": 200041728,
+          "outputTokens": 125138,
+          "reasoningOutputTokens": 36194
         }
       },
       "pytorch_p50_ms": 4702.604248046875,
@@ -9580,8 +9580,8 @@
       "method": "B3",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 11,
-      "valid_rounds": 10,
+      "native_attempts": 12,
+      "valid_rounds": 11,
       "attempts": [
         {
           "number": 1,
@@ -10088,6 +10088,52 @@
           "native_outcome": "passed",
           "job_id": "01a22b77-c0c6-75d8-a166-af8b1634b20a",
           "job_status": "succeeded"
+        },
+        {
+          "number": 12,
+          "outcome": "passed",
+          "timing": {
+            "p50_ms": 113.3002700805664,
+            "samples_ms": [
+              113.30155944824219,
+              113.30697631835938,
+              113.4293212890625,
+              112.44512176513672,
+              113.63907623291016,
+              113.14105987548828,
+              113.03237915039062,
+              113.20777893066406,
+              113.32774353027344,
+              113.6484603881836,
+              113.6570816040039,
+              113.28646087646484,
+              113.40074157714844,
+              113.40181732177734,
+              113.18363952636719,
+              113.29898071289062,
+              113.29058074951172,
+              113.5459976196289,
+              113.64795684814453,
+              113.1836166381836,
+              113.28827667236328,
+              113.31153869628906,
+              113.4384765625,
+              112.46849822998047,
+              113.66043853759766,
+              113.18441772460938,
+              113.02481842041016,
+              113.21135711669922,
+              113.28665924072266,
+              113.61412048339844
+            ],
+            "sample_count": 30
+          },
+          "pytorch": null,
+          "correct_trials": 5,
+          "total_trials": 5,
+          "native_outcome": "passed",
+          "job_id": "01a22b80-2acf-7cfd-92bd-4f07be9147bb",
+          "job_status": "succeeded"
         }
       ],
       "budget": 51,
@@ -10100,38 +10146,38 @@
       "card": "RXVG3",
       "environment_id": "204e37e699434e5682bea05cfa7cfe38",
       "run_id": "3ab7dc316d0a47e5",
-      "stage": "evaluating",
+      "stage": "profiling",
       "started_at": "2026-11-30T06:18:06.768131+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/baselines-910C/B3/workspaces/20261130T061806768131Z-gpt-medium-hstu-silu-forward-sm90-b512-h4-d128-max4096-bf16-jagged-silu",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/baselines-910C/B3",
-      "native_state": "evaluating",
+      "native_state": "profiling",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 6658.697901636362,
-        "net_duration_seconds": 6172.425261236727,
-        "probe_duration_seconds": 486.27264039963484,
-        "main_tokens": 22229665,
+        "duration_seconds": 7115.611689733341,
+        "net_duration_seconds": 6629.278443433344,
+        "probe_duration_seconds": 486.333246299997,
+        "main_tokens": 23480783,
         "reviewer_tokens": 672893,
         "probe_tokens": 96270,
         "main_native": {
-          "totalTokens": 22229665,
-          "inputTokens": 22191365,
-          "cachedInputTokens": 22004608,
-          "outputTokens": 38300,
-          "reasoningOutputTokens": 10663
+          "totalTokens": 23480783,
+          "inputTokens": 23441892,
+          "cachedInputTokens": 23252608,
+          "outputTokens": 38891,
+          "reasoningOutputTokens": 10773
         }
       },
       "pytorch_p50_ms": 4737.53564453125,
       "device_request": {
         "card": "RXVG3",
         "position": 1,
-        "ticket": 1625,
+        "ticket": 1626,
         "status": "running",
         "cell_id": "bv26--B3--HSTU--gpt-sol",
-        "operation": "eval",
-        "queued_at": 1796026145.4192643,
-        "acquired_at": 1796026145.419786
+        "operation": "msprof",
+        "queued_at": 1796026602.1192553,
+        "acquired_at": 1796026602.1199324
       }
     },
     {
