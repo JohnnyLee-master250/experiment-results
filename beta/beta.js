@@ -40,33 +40,6 @@ let betaPreviewRoute=null;
 let betaControlsRendering=0;
 let betaBannerIntroduced=false;
 const betaAlignedSources=new Map();
-// Shared colours for model groupings and existing dashboard accents.
-const betaSeries={orange:'#f4780c',red:'#ce2e40',rose:'#eb6aad',violet:'#9a5bda',green:'#349f3a',teal:'#18abbe',blue:'#306fdb',gold:'#cdb500',umber:'#85591e',neutral:'#647b98'};
-// Colours still written as literals by the shared chart engine are remapped here.
-const betaPalette={'#526c89':betaSeries.neutral,'#0171c2':betaSeries.blue,'#0072b2':betaSeries.blue,'#e69a00':betaSeries.blue,'#d55e00':betaSeries.orange,'#cc79a7':betaSeries.rose,'#009e73':betaSeries.green,'#e69f00':betaSeries.gold,'#6f61a6':betaSeries.violet,'#8a56d6':betaSeries.neutral};
-Object.assign(COLORS,{B1:betaSeries.gold,B2:betaSeries.orange,B3:betaSeries.rose,V1:betaSeries.red,'V1-no-arch':betaSeries.violet,V0:betaSeries.green});
-Object.assign(REVISION_COLORS,{'B1-r2':betaSeries.umber,'B2-r2':betaSeries.red,'B3-r2':betaSeries.violet,'V0-r3':betaSeries.teal});
-// Grouped by task, colour names the model; its revised batch takes the neighbouring hue.
-Object.assign(MODEL_COLORS,{'Astra 6.2':betaSeries.blue,'Sol 6.2':betaSeries.green,'DeepSeek':betaSeries.orange});
-Object.assign(REVISION_MODEL_COLORS,{'Astra 6.2':betaSeries.violet,'Sol 6.2':betaSeries.teal,'DeepSeek':betaSeries.red});
-// Method buttons and their curves share one colour across result views.
-const curveMethodColors={
- B1:'#e46c12', B2:'#639c19', B3:'#9062e9',
- V1:'#e54c67', 'V1-no-arch':'#079aae',
- KL:betaSeries.blue, CannBot:'#079a73'
-};
-comparisonColor=function(run,scope=category){
- const label=methodLabel(run),method=run.baseMethod||run.method;
- if(comparisonGroupMode(scope)==='task'){
-  const models=Object.hasOwn(REVISION_COLORS,label)?REVISION_MODEL_COLORS:MODEL_COLORS;
-  return models[run.model]||(run.model==='Astra'?betaSeries.violet:betaSeries.neutral);
- }
- return curveMethodColors[label]||curveMethodColors[method]||betaSeries.neutral;
-};
-function betaTintCharts(){
- $$('#beta-results-view svg [stroke],#beta-results-view svg [fill]').forEach(el=>{for(const attr of ['stroke','fill']){const c=el.getAttribute(attr)?.toLowerCase();if(betaPalette[c])el.setAttribute(attr,betaPalette[c]);}});
-}
-
 function betaUpdateTitle(){
  const title=manifest?.datasets.find(d=>d.id===datasetId)?.title||datasetId;
  const section=betaConfig.result_sections.find(s=>s.id===category)?.label;
@@ -277,8 +250,8 @@ function betaDecorateControls(){
   label.classList.add('beta-pill');label.classList.toggle('beta-pill-disabled',input.disabled);
   if(label.classList.contains('chip')&&input.dataset.alignedRun)for(const node of label.childNodes)if(node.nodeType===Node.TEXT_NODE&&node.nodeValue.includes('Aligned KL'))node.nodeValue=node.nodeValue.replace('Aligned KL','KL');
   const info=betaControlInfo(label);label.classList.toggle('beta-running',!!info?.ids.some(id=>running.has(id)));
-  if(!label.style.getPropertyValue('--color'))label.style.setProperty('--color',label.classList.contains('kl-reference-toggle')?(input.dataset.matchedKind==='same'?'#D55E00':input.dataset.matchedKind==='reduced'?'#6F61A6':'#CC79A7'):'#526c89');
-  const raw=label.style.getPropertyValue('--color').trim().toLowerCase(),color=betaPalette[raw]||raw;label.style.setProperty('--color',color);label.style.setProperty('--series-fill',color);label.style.removeProperty('color');
+  if(!label.style.getPropertyValue('--color'))label.style.setProperty('--color',label.classList.contains('kl-reference-toggle')?(input.dataset.matchedKind==='same'?'#D55E00':input.dataset.matchedKind==='reduced'?'#6F61A6':'#CC79A7'):seriesPalette.neutral);
+  const raw=label.style.getPropertyValue('--color').trim().toLowerCase(),color=raw;label.style.setProperty('--color',color);label.style.setProperty('--series-fill',color);label.style.removeProperty('color');
  });
  betaSyncSelectChoices();
 }
@@ -365,7 +338,7 @@ function betaSyncSliders(){
  });
 }
 function betaHighlightCurves(){
- betaTintCharts();
+
  const scope=betaPreview?.scope,root=!scope?null:scope==='bv'?$('#bv-panel'):scope==='kl'?$('#kl-body'):$(scope);
  const selector=scope==='kl'?'path[data-chart-key="kl-best"],path[data-chart-key="kl-measurements"],path[data-run]':'path[data-run],path[data-aligned-curve]';
  const paths=root?[...root.querySelectorAll(selector)].filter(p=>scope==='kl'?betaPreview.ids.includes(klRun?.id):betaPreview.ids.includes(p.dataset.run||p.dataset.alignedCurve)):[];
@@ -800,9 +773,7 @@ if(typeof document!=='undefined')(()=>{
  const state={round:maxRound,selected:null,baseline:null,group:'model',layout:'kernel',datasets:[],kl:null,catalog:[],version:null,pending:null,load:0};
  // Same palette and rule as the curve pages: grouped by model, colour names the
  // task version; grouped by task, colour names the model.
- const versionColors={...curveMethodColors,CAKE:curveMethodColors.CannBot};
- const modelColors={'Astra 6':betaSeries.violet,'Sol 6.1':betaSeries.teal,'Astra 6.2':betaSeries.blue,'Sol 6.2':betaSeries.green,'DeepSeek':betaSeries.orange};
- const color=s=>(state.group==='task'?modelColors[s.model]:(versionColors[s.version]||(s.generation?REVISION_COLORS[s.version]||COLORS[s.method]:null)))||betaSeries.neutral;
+ const color=s=>state.group==='task'?modelSeriesColor(s.model):methodSeriesColor(s.version||s.method);
  const delta=v=>v===null?'—':(Math.abs(v)<.05?'0':(v>0?'+':'−')+Math.abs(v).toFixed(1))+'%';
  const num=v=>v>=1000?v.toLocaleString('en',{maximumFractionDigits:1}):Number(v.toPrecision(5)).toString();
  const shortModel=s=>s.model==='DeepSeek'?'DeepSeek':s.model;
@@ -896,6 +867,7 @@ if(typeof document!=='undefined')(()=>{
    for(const [index,r] of rows.entries()){let row=[...bars.children].find(el=>el.dataset.barKey===r.key);if(!row){row=document.createElement('div');row.className='comparison-bar-row';row.dataset.barKey=r.key;row.innerHTML='<span class="comparison-label"></span><div class="comparison-track"><span class="comparison-bar-a"></span><span class="comparison-bar-b"></span><span class="comparison-bar-break" aria-hidden="true">//</span><span class="comparison-values"><b></b><em></em></span></div>';bars.append(row);}
     row.dataset.generation=r.generation||'';row.classList.toggle('generation-divider',r.generation==='old'&&rows[index-1]?.generation==='new');
     row.dataset.modelBand=modelBand(r)||'';
+    if(row.dataset.modelBand)row.style.setProperty('--model-band-color',modelSeriesColor(r.model));
     row.classList.toggle('band-start',Boolean(r.generation||modelBand(r))&&index===0);
     row.classList.toggle('band-end',Boolean(r.generation||modelBand(r))&&index===rows.length-1);
     row.style.order=index;row.style.setProperty('--bar-color',r.color);row.classList.toggle('is-empty',r.value===null);row.classList.toggle('is-reference',r.isBaseline);
@@ -966,7 +938,7 @@ window.cannbotDashboard=(()=>{
  let snapshot=null,pending=null,dataset=null,model='Astra 6.2',scope='kernel';
  const root=()=>document.querySelector('#beta-cannbot-view');
  const q=id=>root().querySelector(id);
- const colors={'Astra 6.2':'#007aff','Sol 6.2':'#e83291','DeepSeek':'#00a477'};
+
  const labels={prepared:'待运行',not_run:'待运行',queued:'等待中',waiting:'等待中',paused:'暂停',running:'运行中',complete:'已完成',blocked:'暂停'};
  const outcomes={passed:'通过',failed:'候选失败'};
  const rounds=run=>run.rounds_completed??(run.started_at?'—':0);
@@ -986,7 +958,7 @@ window.cannbotDashboard=(()=>{
  }
  let lastWidth=0;
  const views=new Map();
- function chartRun(run,color=colors[run.model]||'#526c89'){
+ function chartRun(run,color=comparisonColor({...run,baseMethod:'CAKE'},'cake')){
   const points=(run.evaluations||[]).filter(p=>p.counted!==false&&Number.isInteger(p.evaluation_index)).map(p=>{
    const y=p.outcome==='passed'&&Number.isFinite(p.latency_ms)&&p.latency_ms>0?p.latency_ms:null;
    const name='评测 '+p.evaluation_index+' · 第 '+(p.round??'—')+' 轮 · 候选 '+(p.candidate??'—');
@@ -1079,7 +1051,7 @@ window.cannbotDashboard=(()=>{
   drawChart();q('#cake-evaluation-count').textContent=run.evaluations.length+' 次';
   q('#cake-evaluations').innerHTML=run.evaluations.length?`<table><thead><tr><th>评测</th><th>轮次 / 候选</th><th>状态</th><th>P50 ms</th></tr></thead><tbody>${run.evaluations.map(p=>`<tr><td>${p.evaluation_index==null?'—':p.evaluation_index}</td><td>${p.round??'—'} / ${p.candidate??'—'}</td><td>${outcomes[p.outcome]}</td><td>${fmt(p.latency_ms)}</td></tr>`).join('')}</tbody></table>`:'<div class="cake-empty"><span class="cake-empty-mark">—</span><strong>尚无已结算的有效轮</strong></div>';
   const rows=snapshot.runs.filter(r=>scope==='all'||r.dataset===dataset);
-  q('#cake-tasks').innerHTML=`<table><thead><tr><th>Kernel</th><th>模型 / effort</th><th>状态</th><th>有效轮</th><th>有效评测</th><th>开始 SGT</th><th>完成 SGT</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.dataset)}</td><td><span class="cake-model-dot" style="background:${colors[r.model]}"></span>${esc(r.model)} <small>${esc(r.effort)}</small></td><td><span class="status ${r.status==='complete'?'complete':'not_run'}">${labels[r.status]||esc(r.status)}</span></td><td>${rounds(r)} / ${r.round_budget}</td><td>${r.valid_evaluations}</td><td>${date(r.started_at)}</td><td>${date(r.finished_at)}</td></tr>`).join('')}</tbody></table>`;
+  q('#cake-tasks').innerHTML=`<table><thead><tr><th>Kernel</th><th>模型 / effort</th><th>状态</th><th>有效轮</th><th>有效评测</th><th>开始 SGT</th><th>完成 SGT</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.dataset)}</td><td><span class="cake-model-dot" style="background:${modelSeriesColor(r.model)}"></span>${esc(r.model)} <small>${esc(r.effort)}</small></td><td><span class="status ${r.status==='complete'?'complete':'not_run'}">${labels[r.status]||esc(r.status)}</span></td><td>${rounds(r)} / ${r.round_budget}</td><td>${r.valid_evaluations}</td><td>${date(r.started_at)}</td><td>${date(r.finished_at)}</td></tr>`).join('')}</tbody></table>`;
   q('#cake-workspaces').innerHTML=rows.map(r=>`<div class="cake-workspace-row"><strong>${esc(r.dataset)} · ${esc(r.model)}</strong><code>${esc(r.workspace_path||"—")}</code><button type="button" ${r.workspace_path?"":"disabled"} data-cake-copy="${esc(r.id)}">复制</button></div>`).join('');
   root().querySelectorAll('[data-cake-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(snapshot.runs.find(r=>r.id===b.dataset.cakeCopy).workspace_path);b.textContent='已复制';}catch{b.textContent='复制失败';}});
   root().querySelectorAll('[data-cake-scope]').forEach(b=>{const on=b.dataset.cakeScope===scope;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));b.onclick=()=>{scope=b.dataset.cakeScope;render();};});

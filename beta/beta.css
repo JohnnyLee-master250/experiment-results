@@ -674,13 +674,7 @@ body[data-beta-view=queue] [data-beta-banner-queue]{display:none}
   .beta .comparison-ranked { --plot-label: 162px; }
 }
 
-.beta .comparison-bar-row[data-model-band="astra"] { --model-band-rgb: 146 102 210; }
-.beta .comparison-bar-row[data-model-band="sol"] { --model-band-rgb: 218 159 55; }
-.beta .comparison-bar-row[data-model-band="deepseek"] { --model-band-rgb: 104 178 135; }
 .beta .comparison-bar-row[data-model-band]:not([data-model-band=""]) {
- background-image: linear-gradient(90deg,rgb(var(--model-band-rgb) / var(--band-alpha,.12)),rgb(var(--model-band-rgb) / var(--band-mid,.055)) 75%,transparent);
+ background-image: linear-gradient(90deg,color-mix(in srgb,var(--model-band-color) var(--band-alpha,8%),transparent),color-mix(in srgb,var(--model-band-color) var(--band-mid,4%),transparent) 75%,transparent);
 }
-[data-theme=dark] .comparison-bar-row[data-model-band] { --band-alpha: .19; --band-mid: .09; }
-[data-theme=light] .comparison-bar-row[data-model-band="astra"] { --model-band-rgb: 190 157 248; }
-[data-theme=light] .comparison-bar-row[data-model-band="sol"] { --model-band-rgb: 250 198 96; }
-[data-theme=light] .comparison-bar-row[data-model-band="deepseek"] { --model-band-rgb: 139 216 169; }
+[data-theme=dark] .comparison-bar-row[data-model-band] { --band-alpha: 19%; --band-mid: 9%; }

@@ -1,7 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const FRONTEND_VERSION=$('meta[name="frontend-version"]')?.content;
-const COLORS={B1:'#0072B2',B2:'#D55E00',B3:'#CC79A7',V0:'#009E73'};
 const LABELS={running:'正在跑',complete:'已完成',paused:'已暂停',not_run:'未跑',no_data:'无数据',ended:'已结束',blocked:'待处理',waiting:'等待中',awaiting_audit:'待验收'};
 const MODELS=['Astra 6.2','Sol 6.2','DeepSeek'];
 const METHODS=['B1','B2','B3','V1','V1-no-arch'];
@@ -123,14 +122,10 @@ function datasetJSON(meta,version=manifest.updated_at){
  return getJSON(`./api/v1/${meta.url}?v=${encodeURIComponent(version)}`).then(d=>{if(d.updated_at!==version)throw Error('发布版本尚在同步');if(manifest.updated_at===version)cache.set(meta.id,d);return d;});
 }
 function publishedKL(version=manifest.updated_at){return klData?.updated_at===version?Promise.resolve(klData):getJSON(`./api/v1/${manifest.kl.url}?v=${encodeURIComponent(version)}`);}
-const MODEL_COLORS={'Astra 6.2':'#0071e3','Sol 6.2':'#009b68','DeepSeek':'#b87a00'};
-const REVISION_COLORS={'B1-r2':'#0086b3','B2-r2':'#e63d37','B3-r2':'#784be7','V0-r3':'#0071e3'};
-const REVISION_MODEL_COLORS={'Astra 6.2':'#784be7','Sol 6.2':'#009ca8','DeepSeek':'#8d9500'};
 function comparisonColor(run,scope=category){
- const revised=['bv','aligned'].includes(scope)&&Object.hasOwn(REVISION_COLORS,methodLabel(run));
- if(comparisonGroupMode(scope)==='task')return (revised?REVISION_MODEL_COLORS[run.model]:MODEL_COLORS[run.model])||'#526c89';
- return (revised?REVISION_COLORS[methodLabel(run)]:COLORS[run.baseMethod||run.method])||(['KL','Aligned KL'].includes(run.baseMethod||run.method)?'#e69a00':'#526c89');
+ return comparisonGroupMode(scope)==='task'?modelSeriesColor(run.model):methodSeriesColor(run.baseMethod||run.method_version||run.method);
 }
+
 function resetBVView(){
  roundWindows.delete('bv:'+datasetId);clearLatencyWindows('bv');clearCostWindows('bv');costRange=null;Object.assign(state,{xmin:1,xmax:roundBudget(),ymode:'all',ymin:null,ymax:null});syncRange();showNotice('');renderCharts();
 }
@@ -461,7 +456,7 @@ function renderRunning(){
   if(r.method==='CAKE')return cakeRunningLink(r,true);
   const href=`?${new URLSearchParams({dataset:r.dataset,run:r.id,category:runCategory(r)})}`;
  const phase={reviewing:'审查中',evaluating:'评测中',profiling:'测量中',ready:'运行中',initializing:'准备中',finished:'收尾中',queued:'排队中'}[r.phase]||'运行中';
-  return `<a class="running-link ${focusedRun===r.id?'current':''}" href="${esc(href)}" data-category-target="${runCategory(r)}" data-running="${esc(r.id)}" data-target="${esc(r.dataset)}" style="--color:${COLORS[r.method]||'#526c89'}" title="${esc(r.model+' / '+r.effort)} · 已记录 ${r.reported_attempts}/${r.budget} 轮；待审查记录不代表独立完成"><span class="swatch"></span><strong>${esc(r.dataset)} · ${esc(r.model)} ${esc(methodDisplayLabel(r))}</strong><span class="running-round">${r.category==='kl'?(r.valid_rounds??r.current_apply??r.reported_attempts):r.reported_attempts}<span> / ${r.budget} ${r.category==='kl'?(r.valid_rounds!=null?'有效 Apply · 执行 '+r.current_apply:'Apply')+' · r'+(r.internal_round??0):'轮'}</span></span><span class="running-phase">${/^card[123]$/.test(r.card_id||'')?'卡 '+r.card_id.slice(4)+' · ':r.environment_name?esc(r.environment_name)+' · ':''}${phase}</span><span aria-hidden="true">↗</span></a>`;
+  return `<a class="running-link ${focusedRun===r.id?'current':''}" href="${esc(href)}" data-category-target="${runCategory(r)}" data-running="${esc(r.id)}" data-target="${esc(r.dataset)}" style="--color:${methodSeriesColor(r.method)}" title="${esc(r.model+' / '+r.effort)} · 已记录 ${r.reported_attempts}/${r.budget} 轮；待审查记录不代表独立完成"><span class="swatch"></span><strong>${esc(r.dataset)} · ${esc(r.model)} ${esc(methodDisplayLabel(r))}</strong><span class="running-round">${r.category==='kl'?(r.valid_rounds??r.current_apply??r.reported_attempts):r.reported_attempts}<span> / ${r.budget} ${r.category==='kl'?(r.valid_rounds!=null?'有效 Apply · 执行 '+r.current_apply:'Apply')+' · r'+(r.internal_round??0):'轮'}</span></span><span class="running-phase">${/^card[123]$/.test(r.card_id||'')?'卡 '+r.card_id.slice(4)+' · ':r.environment_name?esc(r.environment_name)+' · ':''}${phase}</span><span aria-hidden="true">↗</span></a>`;
  }).join('')||'<span class="running-empty">当前没有运行中的实验，各组状态见下方</span>';
  const paused=manifest.paused_runs||[];
  const pausedScroll=$('#paused-links').scrollTop;
