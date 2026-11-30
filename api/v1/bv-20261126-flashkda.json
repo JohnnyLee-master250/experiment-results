@@ -1,6 +1,6 @@
 {
   "dataset": "FlashKDA",
-  "updated_at": "2026-11-30T01:23:27.836677+00:00",
+  "updated_at": "2026-11-30T01:29:01.025345+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -23850,7 +23850,7 @@
       "dataset": "FlashKDA",
       "method": "V1",
       "model": "gpt-6.2-sol",
-      "status": "running",
+      "status": "needs_reconciliation",
       "native_attempts": 3,
       "valid_rounds": 1,
       "attempts": [
@@ -24113,34 +24113,24 @@
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1/workspaces/20261129T234120565783Z-v1-r1-gpt-6.2-sol-medium-flashkda-forward-sm90-b1-t8192-h96-d128-bf16-fp32-state",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1",
-      "native_state": "profiling",
+      "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 6029.979776352644,
-        "net_duration_seconds": 5954.940904295072,
+        "duration_seconds": 6384.667406402528,
+        "net_duration_seconds": 6309.628534344956,
         "probe_duration_seconds": 75.03887205757201,
-        "main_tokens": 19000065,
+        "main_tokens": 21158432,
         "reviewer_tokens": 458087,
         "probe_tokens": 27757,
         "main_native": {
-          "totalTokens": 19000065,
-          "inputTokens": 18962847,
-          "cachedInputTokens": 18765824,
-          "outputTokens": 37218,
-          "reasoningOutputTokens": 4147
+          "totalTokens": 21158432,
+          "inputTokens": 21119236,
+          "cachedInputTokens": 20907136,
+          "outputTokens": 39196,
+          "reasoningOutputTokens": 4429
         }
       },
-      "pytorch_p50_ms": 3898.06201171875,
-      "device_request": {
-        "card": "imkdG",
-        "position": 1,
-        "ticket": 573,
-        "status": "running",
-        "cell_id": "bv26--V1--FlashKDA--gpt-sol",
-        "operation": "msprof",
-        "queued_at": 1796001103.8542662,
-        "acquired_at": 1796001710.2818458
-      }
+      "pytorch_p50_ms": 3898.06201171875
     },
     {
       "dataset": "FlashKDA",
@@ -24164,7 +24154,7 @@
       "dataset": "FlashKDA",
       "method": "V1-no-arch",
       "model": "gpt-6.2-astra",
-      "status": "running",
+      "status": "needs_reconciliation",
       "native_attempts": 15,
       "valid_rounds": 14,
       "attempts": [
@@ -25930,21 +25920,21 @@
         "duration_seconds": 22240.79421947524,
         "net_duration_seconds": 22035.021212037653,
         "probe_duration_seconds": 205.77300743758678,
-        "main_tokens": 60183428,
+        "main_tokens": 61138208,
         "reviewer_tokens": 748004,
         "probe_tokens": 109237,
         "main_native": {
-          "totalTokens": 60183428,
-          "inputTokens": 60143805,
-          "cachedInputTokens": 59977856,
-          "outputTokens": 39623,
-          "reasoningOutputTokens": 6768
+          "totalTokens": 61138208,
+          "inputTokens": 61098404,
+          "cachedInputTokens": 60931968,
+          "outputTokens": 39804,
+          "reasoningOutputTokens": 6822
         }
       },
       "pytorch_p50_ms": 3751.37060546875,
       "device_request": {
         "card": "imkdG",
-        "position": 3,
+        "position": 2,
         "ticket": 575,
         "status": "queued",
         "cell_id": "bv26--V1-no-arch--FlashKDA--gpt-astra",
