@@ -168,3 +168,15 @@
 #theme-toggle.theme-switching g { transition: none; }
 .theme-revealing::view-transition { pointer-events: none; }
 .theme-wash { mask-image: radial-gradient(circle at var(--theme-origin), transparent 17px, black 22px); }
+
+/* Only the collapsed navigation uses glass. */
+.beta .beta-header:has(.beta-menu.open) {
+  background: var(--night-panel, #fff);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.beta .beta-backdrop {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
