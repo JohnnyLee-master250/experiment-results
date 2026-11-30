@@ -690,13 +690,13 @@ window.workspaceDirectory=(()=>{
 const ComparisonModel=(()=>{
  const version=r=>r.method==='KL'?'KL':r.method_version||(/^B[0-3]$/.test(r.method)?r.method+'-r1':r.method==='V0'?'V0-r2':r.method);
  const key=r=>[r.model,r.effort||'',version(r)].join('|');
- const supported=r=>r.method==='KL'||showBVRun(r);
- const points=r=>r.method==='KL'?(r.aligned?.points||[]).filter(p=>p.counted).map(p=>({round:p.round,latency:p.accepted&&p.status==='passed'?p.latency_ms:null})): (r.search||[]).map(p=>({round:p.round,latency:p.status==='passed'?p.timing?.mean_ms:null}));
+ const supported=r=>r.method==='KL'||r.method==='CAKE'||showBVRun(r);
+ const points=r=>r.method==='CAKE'?(r.evaluations||[]).filter(p=>p.counted!==false&&Number.isInteger(p.evaluation_index)&&Number.isInteger(p.round)).map(p=>({round:p.round,latency:p.outcome==='passed'?p.latency_ms:null})):r.method==='KL'?(r.aligned?.points||[]).filter(p=>p.counted).map(p=>({round:p.round,latency:p.accepted&&p.status==='passed'?p.latency_ms:null})): (r.search||[]).map(p=>({round:p.round,latency:p.status==='passed'?p.timing?.mean_ms:null}));
  const display=r=>{const v=version(r);return r.model!=='Astra 6.2'&&/^B\d-r\d+$/.test(v)?v.split('-r')[0]:v;};
  function measure(r,n){
   if(!r)return {value:null,state:'不适用',coverage:0};
   const ps=points(r),coverage=Math.min(n,Math.max(0,...ps.map(p=>p.round))),active=r.status==='running';
-  const budget=r.method==='KL'?Infinity:Number(r.budget||30);
+  const budget=['KL','CAKE'].includes(r.method)?Infinity:Number(r.budget||30);
   if(n>budget)return {value:null,state:'不适用',reason:'超出原轮次预算',coverage};
   const eligible=ps.filter(p=>Number.isFinite(p.round)&&p.round<=n&&p.round>0&&Number.isFinite(p.latency)&&p.latency>0);
   if(eligible.length){const best=eligible.reduce((a,p)=>p.latency<a.latency?p:a);return {value:best.latency,round:best.round,coverage,state:active?'正在运行':r.status==='complete'?'已完成':r.status==='paused'||r.status==='blocked'?'已暂停':r.status==='waiting'?'等待接续':'已保存'};}
@@ -707,7 +707,7 @@ const ComparisonModel=(()=>{
  function catalog(datasets,kl){
   const map=new Map();for(const d of datasets)for(const r of d.runs.filter(supported))if(!map.has(key(r)))map.set(key(r),{...r,key:key(r),version:version(r),label:r.model+' · '+display(r)});
   for(const r of kl.runs){const v={...r,method:'KL'};if(supported(v)&&!map.has(key(v)))map.set(key(v),{...v,key:key(v),version:'KL',label:v.model+' · KL'});}
-  const models=['Astra 6.2','Sol 6.2','DeepSeek','Astra'],methods=[...currentMethods,'KL'];
+  const models=['Astra 6.2','Sol 6.2','DeepSeek','Astra'],methods=[...currentMethods,'KL','CAKE'];
   return [...map.values()].sort((a,b)=>models.indexOf(a.model)-models.indexOf(b.model)||methods.indexOf(a.version)-methods.indexOf(b.version));
  }
  function scale(values){
@@ -800,14 +800,14 @@ if(typeof document!=='undefined')(()=>{
  const state={round:maxRound,selected:null,baseline:null,group:'model',layout:'kernel',datasets:[],kl:null,catalog:[],version:null,pending:null,load:0};
  // Same palette and rule as the curve pages: grouped by model, colour names the
  // task version; grouped by task, colour names the model.
- const versionColors=curveMethodColors;
+ const versionColors={...curveMethodColors,CAKE:curveMethodColors.CannBot};
  const modelColors={'Astra 6':betaSeries.violet,'Sol 6.1':betaSeries.teal,'Astra 6.2':betaSeries.blue,'Sol 6.2':betaSeries.green,'DeepSeek':betaSeries.orange};
  const color=s=>(state.group==='task'?modelColors[s.model]:(versionColors[s.version]||(s.generation?REVISION_COLORS[s.version]||COLORS[s.method]:null)))||betaSeries.neutral;
  const delta=v=>v===null?'—':(Math.abs(v)<.05?'0':(v>0?'+':'−')+Math.abs(v).toFixed(1))+'%';
  const num=v=>v>=1000?v.toLocaleString('en',{maximumFractionDigits:1}):Number(v.toPrecision(5)).toString();
  const shortModel=s=>s.model==='DeepSeek'?'DeepSeek':s.model;
  const label=s=>s.generation?s.label:shortModel(s)+' · '+ComparisonModel.display(s);
- host.innerHTML=`<section class="comparison-settings" aria-label="对比设置"><div class="comparison-setting"><label for="comparison-round">截止轮次</label><div class="comparison-cutoff"><input id="comparison-round" type="range" min="5" max="${maxRound}" step="1" value="${maxRound}" aria-label="截止轮次"><output id="comparison-round-value">r${maxRound}</output></div></div><div class="comparison-setting comparison-reference"><label for="comparison-baseline">参照基线</label><select id="comparison-baseline" aria-label="参照基线"></select></div><button class="chart-reset" id="comparison-reset" aria-label="重置结果对比" title="重置">↻</button></section><section class="comparison-selection"><div class="comparison-selection-head"><div class="comparison-selection-title"><strong>对比任务</strong><span id="comparison-selected-count"></span></div><div class="comparison-selection-actions"><div class="segments" aria-label="对比任务分组"><button data-bar-group="model" class="selected" aria-pressed="true">按模型</button><button data-bar-group="task" aria-pressed="false">按任务</button></div><button id="comparison-all" class="comparison-group-toggle" aria-pressed="true">全部</button></div></div><div id="comparison-series-body" class="comparison-series-body open"><div><div id="comparison-series" class="comparison-series"></div></div></div></section><div class="comparison-caption"><div class="segments comparison-layout" aria-label="对比图组织"><button data-bar-layout="kernel" class="selected" aria-pressed="true">按 Kernel</button><button data-bar-layout="task" aria-pressed="false">按任务</button></div><span id="comparison-measure-label">最快延迟 · ms ↓</span><span title="(本组延迟 / 基线延迟 − 1) × 100。B/V均值，历史KL分组中位数，6.2 KL为P50，详见各组计时协议；百分比仅表示所示数值比，环境与计时口径有差异。">− 更快 / + 更慢 <span aria-hidden="true">ⓘ</span></span></div><div id="comparison-loading" role="status"></div><div id="comparison-grid" class="comparison-grid"></div>`;
+ host.innerHTML=`<section class="comparison-settings" aria-label="对比设置"><div class="comparison-setting"><label for="comparison-round">截止轮次</label><div class="comparison-cutoff"><input id="comparison-round" type="range" min="5" max="${maxRound}" step="1" value="${maxRound}" aria-label="截止轮次"><output id="comparison-round-value">r${maxRound}</output></div></div><div class="comparison-setting comparison-reference"><label for="comparison-baseline">参照基线</label><select id="comparison-baseline" aria-label="参照基线"></select></div><button class="chart-reset" id="comparison-reset" aria-label="重置结果对比" title="重置">↻</button></section><section class="comparison-selection"><div class="comparison-selection-head"><div class="comparison-selection-title"><strong>对比任务</strong><span id="comparison-selected-count"></span></div><div class="comparison-selection-actions"><div class="segments" aria-label="对比任务分组"><button data-bar-group="model" class="selected" aria-pressed="true">按模型</button><button data-bar-group="task" aria-pressed="false">按任务</button></div><button id="comparison-all" class="comparison-group-toggle" aria-pressed="true">全部</button></div></div><div id="comparison-series-body" class="comparison-series-body open"><div><div id="comparison-series" class="comparison-series"></div></div></div></section><div class="comparison-caption"><div class="segments comparison-layout" aria-label="对比图组织"><button data-bar-layout="kernel" class="selected" aria-pressed="true">按 Kernel</button><button data-bar-layout="task" aria-pressed="false">按任务</button></div><span id="comparison-measure-label">最快延迟 · ms ↓</span><span title="(本组延迟 / 基线延迟 − 1) × 100。B/V均值，历史KL分组中位数，6.2 KL和CAKE为P50，CAKE按候选所属轮次取最快有效评测，详见各组计时协议；百分比仅表示所示数值比，环境与计时口径有差异。">− 更快 / + 更慢 <span aria-hidden="true">ⓘ</span></span></div><div id="comparison-loading" role="status"></div><div id="comparison-grid" class="comparison-grid"></div>`;
  const optimalKey='@optimal-by-model';
  const slider=host.querySelector('#comparison-round'),baseline=host.querySelector('#comparison-baseline'),status=host.querySelector('#comparison-loading');
  const originalHint=host.querySelector('.comparison-caption span[title]').title;
@@ -926,9 +926,26 @@ if(typeof document!=='undefined')(()=>{
    host.querySelector('.comparison-caption span[title]').title=generations?'同一 kernel 内按截止轮次取最快候选 P50。百分比为（本组 P50 / 基线 P50 − 1）× 100。设备和采样协议可能不同。':originalHint;
   }if(state.version===version){paint();return;}if(state.pending===version)return;state.pending=version;const seq=++state.load;
   status.innerHTML='<span class="result-spinner" aria-hidden="true"></span> 加载中…';host.setAttribute('aria-busy','true');
-  try{const [datasets,kl,archive]=await Promise.all([Promise.all(manifest.datasets.map(d=>datasetJSON(d,stamp))),publishedKL(stamp),generations?loadGenerationArchive():null]);
-   if(seq!==state.load||manifest.updated_at!==stamp)return;if(kl.updated_at!==stamp||datasets.some(d=>d.updated_at!==stamp))throw Error('数据版本尚在同步');
-   state.datasets=datasets;state.kl=kl;if(generations){const merged=generationData(datasets,kl,archive);state.datasets=merged.datasets;state.catalog=merged.catalog;}else state.catalog=ComparisonModel.catalog(datasets,kl);state.version=version;
+  try{const [datasets,kl,archive,cake]=await Promise.all([Promise.all(manifest.datasets.map(d=>datasetJSON(d,stamp))),publishedKL(stamp),generations?loadGenerationArchive():null,!generations&&manifest.cannbot?.url?getJSON('./api/v1/'+manifest.cannbot.url+'?v='+encodeURIComponent(stamp)):null]);
+   if(seq!==state.load||manifest.updated_at!==stamp)return;if((cake&&cake.updated_at!==stamp)||kl.updated_at!==stamp||datasets.some(d=>d.updated_at!==stamp))throw Error('数据版本尚在同步');
+   state.datasets=datasets;state.kl=kl;if(generations){const merged=generationData(datasets,kl,archive);state.datasets=merged.datasets;state.catalog=merged.catalog;}else{
+    if(cake){
+     state.datasets=datasets.map(d=>{
+      const groups=new Map();
+      for(const run of cake.runs.filter(r=>r.dataset===d.id)){
+       const key=ComparisonModel.key(run),previous=groups.get(key);
+       if(!previous){groups.set(key,run);continue;}
+       const active=previous.status==='running'?previous:run;
+       groups.set(key,{...active,evaluations:[...(previous.evaluations||[]),...(run.evaluations||[])]});
+      }
+      for(const slot of (cake.slots||[]).filter(r=>r.dataset===d.id)){
+       if(!groups.has(ComparisonModel.key(slot)))groups.set(ComparisonModel.key(slot),slot);
+      }
+      return {...d,runs:[...d.runs,...groups.values()]};
+     });
+    }
+    state.catalog=ComparisonModel.catalog(state.datasets,kl);
+   }state.version=version;
    if(!state.baseline)state.selected=new Set(state.catalog.map(r=>r.key));if(state.baseline!==optimalKey&&!state.catalog.some(r=>r.key===state.baseline))state.baseline=defaultBaseline();controls();paint();status.textContent='';
   }catch(error){if(seq===state.load){status.innerHTML='暂未加载 <button type="button">重试</button>';status.querySelector('button').onclick=ensure;status.title=error.message;}}
   finally{if(seq===state.load){state.pending=null;host.removeAttribute('aria-busy');}}
