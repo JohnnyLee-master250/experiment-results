@@ -827,7 +827,7 @@ if(typeof document!=='undefined')(()=>{
   host.querySelector('#comparison-selected-count').textContent=state.selected.size+' / '+state.catalog.length;
  }
  function controls(){
-  baseline.replaceChildren(...state.catalog.map(r=>new Option(r.label,r.key)));if(!state.generations)baseline.add(new Option('同基模最优延迟',optimalKey),0);
+  baseline.replaceChildren(...state.catalog.map(r=>new Option(r.label,r.key)));if(!state.generations)baseline.add(new Option('Optimal Latency',optimalKey),0);
   baseline.value=state.baseline;
   const groups=host.querySelector('#comparison-series');groups.replaceChildren();
   const groupName=r=>state.group==='model'?r.model:(r.methodLabel||r.version);
@@ -880,6 +880,7 @@ if(typeof document!=='undefined')(()=>{
   for(const d of data){
    let card=[...grid.children].find(c=>c.dataset.comparisonDataset===d.id);if(!card){card=document.createElement('article');card.className='comparison-card';card.dataset.comparisonDataset=d.id;card.innerHTML=`<header><h2>${esc(d.title)}</h2><span class="comparison-scale-label"></span></header><div class="comparison-plot" role="img"><div class="comparison-guides" aria-hidden="true"></div><div class="comparison-baseline-area"><div class="comparison-baseline-line" aria-hidden="true"><span>基线</span></div></div><div class="comparison-bars"></div></div><div class="comparison-axis"></div><div class="comparison-empty-note"></div>`;grid.append(card);}
    card.classList.toggle('comparison-task-card',d.percent);
+   card.classList.toggle('comparison-ranked',state.baseline===optimalKey && !d.percent);
    const rows=d.rows,ref=d.percent?{value:0,state:''}:state.baseline===optimalKey?{}:rows[0]?.baseline||{},values=rows.filter(r=>r.value!==null).map(r=>r.value),scale=ComparisonModel.scale([...values.map(Math.abs),...(!d.percent&&ref.value>0?[ref.value]:[])]),negative=d.percent&&values.some(v=>v<0),positive=values.some(v=>v>0),origin=negative?(positive?.5:1):0;
    const project=v=>d.percent?origin+(v<0?-origin:1-origin)*scale.map(Math.abs(v)):scale.map(v);
    const plot=card.querySelector('.comparison-plot'),bars=card.querySelector('.comparison-bars');
