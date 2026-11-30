@@ -1,7 +1,7 @@
 'use strict';
 const betaConfig=JSON.parse(document.querySelector('#beta-navigation').textContent);
 function betaRequestedView(url=new URL(location)){
- const explicit=url.searchParams.get('view');if(['results','comparison','generations','logs','queue','workspaces','cannbot'].includes(explicit))return explicit;
+ const explicit=url.searchParams.get('view');if(['results','comparison','generations','logs','queue','progress','workspaces','cannbot'].includes(explicit))return explicit;
  return url.hash||['category','dataset','run','edition','apply','axis'].some(key=>url.searchParams.has(key))?'results':'queue';
 }
 function betaRetainDefaultView(url,view){
@@ -43,7 +43,7 @@ const betaAlignedSources=new Map();
 function betaUpdateTitle(){
  const title=manifest?.datasets.find(d=>d.id===datasetId)?.title||datasetId;
  const section=betaConfig.result_sections.find(s=>s.id===category)?.label;
- $('#beta-title').textContent=betaView==='cannbot'?'CannBot · CAKE':betaView==='generations'?'新旧对照':betaView==='comparison'?'结果对比':betaView==='workspaces'?'工作树路径':betaView==='logs'?'完成日志':betaView==='queue'?'队列情况':title+(section?' · '+section:'');
+ $('#beta-title').textContent=betaView==='progress'?'进度看板':betaView==='cannbot'?'CannBot · CAKE':betaView==='generations'?'新旧对照':betaView==='comparison'?'结果对比':betaView==='workspaces'?'工作树路径':betaView==='logs'?'完成日志':betaView==='queue'?'队列情况':title+(section?' · '+section:'');
  const metadata=$('#beta-run-meta');if(!metadata)return;
  const r=category==='kl'&&betaView==='results'&&!betaFuture&&klRun?.dataset===datasetId?klRun:null;
  betaMarkMenus();
@@ -96,9 +96,10 @@ function betaScheduleMenu(id,delay=320){
 function betaCloseMenu(){betaOpenMenu(null);}
 function betaShowView(view,push=false){
  const previous=betaView;
- betaView=['results','comparison','generations','logs','queue','workspaces','cannbot'].includes(view)?view:'results';
+ betaView=['results','comparison','generations','logs','queue','progress','workspaces','cannbot'].includes(view)?view:'results';
  if(betaView!=='results'&&betaPreview){betaPreview=null;betaHighlightCurves();}
  $('#beta-results-view').hidden=betaView!=='results'||betaFuture;
+ $('#beta-progress-view').hidden=betaView!=='progress';if(betaView==='progress')window.renderProgressBoard?.();
  $('#beta-workspaces-view').hidden=betaView!=='workspaces';
  $('#beta-cannbot-view').hidden=betaView!=='cannbot';
  if(betaView==='cannbot')window.cannbotDashboard?.ensure();
