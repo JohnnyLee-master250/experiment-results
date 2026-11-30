@@ -807,6 +807,7 @@ if(typeof document!=='undefined')(()=>{
  const shortModel=s=>s.model==='DeepSeek'?'DeepSeek':s.model;
  const label=s=>s.generation?s.label:shortModel(s)+' · '+ComparisonModel.display(s);
  host.innerHTML=`<section class="comparison-settings" aria-label="对比设置"><div class="comparison-setting"><label for="comparison-round">截止轮次</label><div class="comparison-cutoff"><input id="comparison-round" type="range" min="5" max="50" step="1" value="30" aria-label="截止轮次"><output id="comparison-round-value">r30</output></div></div><div class="comparison-setting comparison-reference"><label for="comparison-baseline">参照基线</label><select id="comparison-baseline" aria-label="参照基线"></select></div><button class="chart-reset" id="comparison-reset" aria-label="重置结果对比" title="重置">↻</button></section><section class="comparison-selection"><div class="comparison-selection-head"><div class="comparison-selection-title"><strong>对比任务</strong><span id="comparison-selected-count"></span></div><div class="comparison-selection-actions"><div class="segments" aria-label="对比任务分组"><button data-bar-group="model" class="selected" aria-pressed="true">按模型</button><button data-bar-group="task" aria-pressed="false">按任务</button></div><button id="comparison-all" class="comparison-group-toggle" aria-pressed="true">全部</button></div></div><div id="comparison-series-body" class="comparison-series-body open"><div><div id="comparison-series" class="comparison-series"></div></div></div></section><div class="comparison-caption"><div class="segments comparison-layout" aria-label="对比图组织"><button data-bar-layout="kernel" class="selected" aria-pressed="true">按 Kernel</button><button data-bar-layout="task" aria-pressed="false">按任务</button></div><span id="comparison-measure-label">最快延迟 · ms ↓</span><span title="(本组延迟 / 基线延迟 − 1) × 100。B/V均值，历史KL分组中位数，6.2 KL为P50，详见各组计时协议；百分比仅表示所示数值比，环境与计时口径有差异。">− 更快 / + 更慢 <span aria-hidden="true">ⓘ</span></span></div><div id="comparison-loading" role="status"></div><div id="comparison-grid" class="comparison-grid"></div>`;
+ const optimalKey='@optimal-by-model';
  const slider=host.querySelector('#comparison-round'),baseline=host.querySelector('#comparison-baseline'),status=host.querySelector('#comparison-loading');
  const originalHint=host.querySelector('.comparison-caption span[title]').title;
  function defaultBaseline(){
@@ -826,7 +827,8 @@ if(typeof document!=='undefined')(()=>{
   host.querySelector('#comparison-selected-count').textContent=state.selected.size+' / '+state.catalog.length;
  }
  function controls(){
-  baseline.replaceChildren(...state.catalog.map(r=>new Option(r.label,r.key)));baseline.value=state.baseline;
+  baseline.replaceChildren(...state.catalog.map(r=>new Option(r.label,r.key)));if(!state.generations)baseline.add(new Option('同基模最优延迟',optimalKey),0);
+  baseline.value=state.baseline;
   const groups=host.querySelector('#comparison-series');groups.replaceChildren();
   const groupName=r=>state.group==='model'?r.model:(r.methodLabel||r.version);
   const names=[...new Set(state.catalog.map(groupName))];
@@ -839,30 +841,26 @@ if(typeof document!=='undefined')(()=>{
   }syncControls();betaScheduleSliders();
  }
  function rowsFor(d){if(state.generations)return generationRows(state,d,color);const runs=[...d.runs,...state.kl.runs.filter(r=>r.dataset===d.id).map(r=>({...r,method:'KL'}))],byKey=new Map(runs.map(r=>[ComparisonModel.key(r),r]));const ref=byKey.get(state.baseline);
+  if(state.baseline===optimalKey){
+   const models=new Map();
+   for(const series of state.catalog){
+    if(!models.has(series.model))models.set(series.model,[]);
+    const run=byKey.get(series.key);
+    models.get(series.model).push({...ComparisonModel.measure(run,state.round),key:series.key,label:label(series),fullLabel:series.label,color:color(series),run});
+   }
+   return [...models.values()].flatMap(rows=>{
+    rows.sort((a,b)=>(a.value??Infinity)-(b.value??Infinity)||a.key.localeCompare(b.key));
+    const best=rows[0],baseline={value:best.value,state:best.state};
+    let rank=0;
+    return rows.map((r,i)=>{
+     if(i===0||r.value!==rows[i-1].value)rank=i+1;
+     return {...r,label:r.value===null?r.label:'#'+rank+' '+r.label,baseline,isBaseline:r.value!==null&&r.value===best.value,delta:r.value===null?null:(r.value/best.value-1)*100};
+    }).filter(r=>state.selected.has(r.key));
+   });
+  }
   return state.catalog.filter(s=>state.selected.has(s.key)).map(s=>({...ComparisonModel.compare(byKey.get(s.key),ref,state.round),key:s.key,label:label(s),fullLabel:s.label,color:color(s),run:byKey.get(s.key),isBaseline:s.key===state.baseline}));
  }
- function rankingPanels(dataset){
-  const groups=new Map();
-  for(const row of rowsFor(dataset)){
-   const series=state.catalog.find(s=>s.key===row.key);
-   const model=series.model;
-   if(!groups.has(model))groups.set(model,[]);
-   groups.get(model).push({...row,label:ComparisonModel.display(series)});
-  }
-  return [...groups].map(([model,rows])=>{
-   rows.sort((a,b)=>(a.value??Infinity)-(b.value??Infinity)||a.key.localeCompare(b.key));
-   let rank=0;
-   rows.forEach((row,index)=>{
-    if(row.value===null)return;
-    if(!index||row.value!==rows[index-1].value)rank=index+1;
-    row.label='#'+rank+' '+row.label;
-    row.fullLabel=row.label+' · '+row.fullLabel;
-   });
-   return {id:'rank|'+dataset.id+'|'+model,title:dataset.id+' · '+model,rows,percent:false};
-  });
- }
  function panels(){
-  if(state.layout==='rank')return state.datasets.flatMap(rankingPanels);
   if(state.layout==='kernel')return state.datasets.map(d=>({id:d.id,title:d.id,rows:rowsFor(d),percent:false}));
   const byDataset=state.datasets.map(d=>({id:d.id,rows:rowsFor(d)}));
   if(state.generations){
@@ -882,7 +880,7 @@ if(typeof document!=='undefined')(()=>{
   for(const d of data){
    let card=[...grid.children].find(c=>c.dataset.comparisonDataset===d.id);if(!card){card=document.createElement('article');card.className='comparison-card';card.dataset.comparisonDataset=d.id;card.innerHTML=`<header><h2>${esc(d.title)}</h2><span class="comparison-scale-label"></span></header><div class="comparison-plot" role="img"><div class="comparison-guides" aria-hidden="true"></div><div class="comparison-baseline-area"><div class="comparison-baseline-line" aria-hidden="true"><span>基线</span></div></div><div class="comparison-bars"></div></div><div class="comparison-axis"></div><div class="comparison-empty-note"></div>`;grid.append(card);}
    card.classList.toggle('comparison-task-card',d.percent);
-   const rows=d.rows,ref=d.percent?{value:0,state:''}:rows[0]?.baseline||{},values=rows.filter(r=>r.value!==null).map(r=>r.value),scale=ComparisonModel.scale([...values.map(Math.abs),...(!d.percent&&ref.value>0?[ref.value]:[])]),negative=d.percent&&values.some(v=>v<0),positive=values.some(v=>v>0),origin=negative?(positive?.5:1):0;
+   const rows=d.rows,ref=d.percent?{value:0,state:''}:state.baseline===optimalKey?{}:rows[0]?.baseline||{},values=rows.filter(r=>r.value!==null).map(r=>r.value),scale=ComparisonModel.scale([...values.map(Math.abs),...(!d.percent&&ref.value>0?[ref.value]:[])]),negative=d.percent&&values.some(v=>v<0),positive=values.some(v=>v>0),origin=negative?(positive?.5:1):0;
    const project=v=>d.percent?origin+(v<0?-origin:1-origin)*scale.map(Math.abs(v)):scale.map(v);
    const plot=card.querySelector('.comparison-plot'),bars=card.querySelector('.comparison-bars');
    card._comparisonRows=rows;card._comparisonScale={max:scale.max,gap:scale.gap,baseline:ref.value,origin};
@@ -907,7 +905,7 @@ if(typeof document!=='undefined')(()=>{
    const tick=(x,v)=>`<span style="left:${x*100}%;${x===0?'transform:none':x===1?'transform:translateX(-100%)':scale.gap&&x===.7?'transform:translateX(-100%)':''}">${v}</span>`;
    const guides=card.querySelector('.comparison-guides');while(guides.children.length<ticks.length)guides.append(document.createElement('i'));while(guides.children.length>ticks.length)guides.lastElementChild.remove();ticks.forEach(([x],i)=>guides.children[i].style.left=(x*100)+'%');const axis=card.querySelector('.comparison-axis');axis.innerHTML=ticks.map(([x,v])=>tick(x,v)).join('');if(scale.gap){for(const sign of d.percent?[(negative?-1:null),(positive?1:null)].filter(x=>x!==null):[1])axis.innerHTML+=`<i style="left:${project(sign*(scale.gap.low+scale.gap.high)/2)*100}%" title="${esc(card.querySelector('.comparison-scale-label').title)}">//</i>`;}
    axis.hidden=!values.length;
-   card.querySelector('.comparison-empty-note').textContent=!rows.length?'选择对比任务':!d.percent&&!(ref.value>0)?'基线 · '+(ref.state||'不适用'):'';
+   card.querySelector('.comparison-empty-note').textContent=!rows.length?'选择对比任务':!d.percent&&state.baseline!==optimalKey&&!(ref.value>0)?'基线 · '+(ref.state||'不适用'):'';
   }
   if(!data.length){const note=document.createElement('p');note.className='comparison-empty-note';note.textContent='选择对比任务';grid.append(note);}
  }
@@ -915,17 +913,6 @@ if(typeof document!=='undefined')(()=>{
   if(!manifest||!['comparison','generations'].includes(betaView))return;
   const generations=betaView==='generations',stamp=manifest.updated_at,version=betaView+'|'+stamp;
   if(state.generations!==generations){
-   const layouts=host.querySelector('.comparison-layout');
-   if(generations){
-    layouts.querySelector('[data-bar-layout="rank"]')?.remove();
-    if(state.layout==='rank')state.layout='kernel';
-   }else if(!layouts.querySelector('[data-bar-layout="rank"]')){
-    const button=document.createElement('button');
-    button.type='button';button.dataset.barLayout='rank';button.textContent='最佳延迟排名';
-    button.title='同一 Kernel、同一基模内，按截止轮次内的最快有效延迟排名';
-    layouts.append(button);
-   }
-   syncLayout();
    state.generations=generations;state.version=null;state.selected=new Set();state.baseline=null;state.catalog=[];
    host.querySelector('#comparison-grid').replaceChildren();host.querySelector('#comparison-series').replaceChildren();baseline.replaceChildren();
    host.querySelector('.comparison-caption span[title]').title=generations?'同一 kernel 内按截止轮次取最快候选 P50。百分比为（本组 P50 / 基线 P50 − 1）× 100。设备和采样协议可能不同。':originalHint;
@@ -934,7 +921,7 @@ if(typeof document!=='undefined')(()=>{
   try{const [datasets,kl,archive]=await Promise.all([Promise.all(manifest.datasets.map(d=>datasetJSON(d,stamp))),publishedKL(stamp),generations?loadGenerationArchive():null]);
    if(seq!==state.load||manifest.updated_at!==stamp)return;if(kl.updated_at!==stamp||datasets.some(d=>d.updated_at!==stamp))throw Error('数据版本尚在同步');
    state.datasets=datasets;state.kl=kl;if(generations){const merged=generationData(datasets,kl,archive);state.datasets=merged.datasets;state.catalog=merged.catalog;}else state.catalog=ComparisonModel.catalog(datasets,kl);state.version=version;
-   if(!state.baseline)state.selected=new Set(state.catalog.map(r=>r.key));if(!state.catalog.some(r=>r.key===state.baseline))state.baseline=defaultBaseline();controls();paint();status.textContent='';
+   if(!state.baseline)state.selected=new Set(state.catalog.map(r=>r.key));if(state.baseline!==optimalKey&&!state.catalog.some(r=>r.key===state.baseline))state.baseline=defaultBaseline();controls();paint();status.textContent='';
   }catch(error){if(seq===state.load){status.innerHTML='暂未加载 <button type="button">重试</button>';status.querySelector('button').onclick=ensure;status.title=error.message;}}
   finally{if(seq===state.load){state.pending=null;host.removeAttribute('aria-busy');}}
  }
@@ -945,19 +932,7 @@ if(typeof document!=='undefined')(()=>{
  host.querySelector('#comparison-all').onclick=()=>{state.selected=state.selected.size===state.catalog.length?new Set():new Set(state.catalog.map(r=>r.key));syncControls();paint();};
  document.querySelectorAll('[data-generations-preset]').forEach(button=>button.onclick=()=>{state.round=Number(button.dataset.generationsPreset);betaShowView('generations',true);betaCloseMenu();paint();});
  document.querySelectorAll('[data-comparison-preset]').forEach(button=>button.onclick=()=>{state.round=Number(button.dataset.comparisonPreset);betaShowView('comparison',true);betaCloseMenu();paint();});
- function syncLayout(){
-  host.querySelectorAll('[data-bar-layout]').forEach(button=>{
-   const selected=button.dataset.barLayout===state.layout;
-   button.classList.toggle('selected',selected);
-   button.setAttribute('aria-pressed',String(selected));
-  });
-  betaScheduleSliders();
- }
- host.querySelector('.comparison-layout').onclick=event=>{
-  const button=event.target.closest('[data-bar-layout]');
-  if(!button||button.dataset.barLayout===state.layout)return;
-  state.layout=button.dataset.barLayout;syncLayout();paint();
- };
+ host.querySelectorAll('[data-bar-layout]').forEach(b=>b.onclick=()=>{if(state.layout===b.dataset.barLayout)return;state.layout=b.dataset.barLayout;host.querySelectorAll('[data-bar-layout]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});paint();betaScheduleSliders();});
  window.resultComparison={ensure,state,rowsFor,panels,paint};if(['comparison','generations'].includes(betaView))ensure();
 })();
 
