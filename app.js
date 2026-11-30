@@ -76,7 +76,7 @@ function date(v,short=false){if(!v)return '—';return new Intl.DateTimeFormat('
 function badge(s){return `<span class="badge ${esc(s)}">${esc(LABELS[s]||s)}</span>`;}
 function selected(){return data.runs.filter(r=>visible.has(r.id)&&r.method!=='B0');}
 function usable(r){return r.method!=='B0'&&(axisMode==='round'?(r.search.length>0||r.formal):r.search.some(p=>p.axes));}
-function value(p){return p.timing?.mean_ms??null;}
+function value(p){return p.timing?.p50_ms??null;}
 function candidates(r){return r.search.filter(p=>p.timing&&p.role==='candidate');}
 function series(r){
  let best=null;
@@ -551,7 +551,7 @@ function renderSummary(){
  $('#summary tbody').innerHTML=data.runs.filter(r=>r.method!=='B0').map(r=>{
   const best=r.search.find(p=>p.round===r.search_best_round),range=best?.timing?`${fmt(best.timing.p10_ms,4)}–${fmt(best.timing.p90_ms,4)}`:'—';
   const group=previous&&previous!==r.model?'group-line':'';previous=r.model;
-  return `<tr class="${group}" style="--color:${comparisonColor(r,'bv')}"><td><input class="row-check" type="checkbox" data-row="${r.id}" aria-label="显示 ${r.model} ${r.method}" ${visible.has(r.id)?'checked':''} ${usable(r)?'':'disabled'}></td><td><span class="model-label">${r.model}</span><span class="effort-label">${esc(r.effort)}</span></td><td><span class="swatch"></span> ${methodDisplayLabel(r)}</td><td>${badge(r.status)}</td><td>${r.reported_attempts} / ${r.budget}</td><td class="date">${date(r.finished_at)}</td><td class="num">${fmt(r.search_best_ms)}</td><td class="num">${range}</td><td class="num">${fmt(r.formal?.mean_ms)}</td><td class="num">${r.formal&&r.formal_pytorch?fmt(r.formal_pytorch.mean_ms/r.formal.mean_ms,3)+'×':'—'}</td></tr>`;
+  return `<tr class="${group}" style="--color:${comparisonColor(r,'bv')}"><td><input class="row-check" type="checkbox" data-row="${r.id}" aria-label="显示 ${r.model} ${r.method}" ${visible.has(r.id)?'checked':''} ${usable(r)?'':'disabled'}></td><td><span class="model-label">${r.model}</span><span class="effort-label">${esc(r.effort)}</span></td><td><span class="swatch"></span> ${methodDisplayLabel(r)}</td><td>${badge(r.status)}</td><td>${r.reported_attempts} / ${r.budget}</td><td class="date">${date(r.finished_at)}</td><td class="num">${fmt(r.search_best_ms)}</td><td class="num">${range}</td><td class="num">${fmt(r.formal?.p50_ms)}</td><td class="num">${r.formal&&r.formal_pytorch?fmt(r.formal_pytorch.p50_ms/r.formal.p50_ms,3)+'×':'—'}</td></tr>`;
  }).join('');
  $$('[data-row]').forEach(e=>e.onchange=()=>toggle(e.dataset.row,e.checked));
 
@@ -565,7 +565,7 @@ function renderRounds(){
  const rows=roundRows();$('#round-count').textContent=`${rows.length} 条`;
  $('#rounds tbody').innerHTML=rows.map(({r,p})=>{
   const m=p.timing,status={passed:'通过',failed:'失败',excluded:'基础设施中断'}[p.status];
-  return `<tr><td>${r.model}</td><td>${methodDisplayLabel(r)}</td><td>${p.round}${p.role==='b0'?' · 初始':''}</td><td>${status||'—'}</td><td class="date">${{saved:'已保存',pending:'待完成',not_required:'不适用',historical:'历史记录'}[p.review]||'—'}</td><td class="num">${fmt(m?.mean_ms)}</td><td class="num">${fmt(m?.p10_ms)}</td><td class="num">${fmt(m?.p90_ms)}</td><td class="num">${m?`<button class="sample-button" data-sample="${r.id}|${p.round}" aria-label="${r.model} ${r.method} 第 ${p.round} 轮样本">${m.sample_count}</button>`:'—'}</td><td class="num">${fmt(p.pytorch?.mean_ms)}</td><td class="num">${m&&p.pytorch?fmt(p.pytorch.mean_ms/m.mean_ms,3)+'×':'—'}</td></tr>`;
+  return `<tr><td>${r.model}</td><td>${methodDisplayLabel(r)}</td><td>${p.round}${p.role==='b0'?' · 初始':''}</td><td>${status||'—'}</td><td class="date">${{saved:'已保存',pending:'待完成',not_required:'不适用',historical:'历史记录'}[p.review]||'—'}</td><td class="num">${fmt(m?.p50_ms)}</td><td class="num">${fmt(m?.p10_ms)}</td><td class="num">${fmt(m?.p90_ms)}</td><td class="num">${m?`<button class="sample-button" data-sample="${r.id}|${p.round}" aria-label="${r.model} ${r.method} 第 ${p.round} 轮样本">${m.sample_count}</button>`:'—'}</td><td class="num">${fmt(p.pytorch?.p50_ms)}</td><td class="num">${m&&p.pytorch?fmt(p.pytorch.p50_ms/m.p50_ms,3)+'×':'—'}</td></tr>`;
  }).join('')||'<tr><td colspan="11" class="empty">没有符合筛选条件的数据</td></tr>';
  $$('[data-sample]').forEach(b=>b.onclick=()=>{const[id,n]=b.dataset.sample.split('|'),r=data.runs.find(r=>r.id===id),p=r.search.find(p=>p.round===+n);openMeasurement(measurementInfo(r,{...p,y:value(p)},{color:comparisonColor(r,'bv')}));});
 }
@@ -577,13 +577,13 @@ function ticks(lo,hi,count){
 function tickFmt(v){if(v===0)return '0';if(Math.abs(v)>=1000)return String(+v.toFixed(0));if(Math.abs(v)>=10)return String(+v.toFixed(2));return String(+v.toFixed(5));}
 function bounds(runs,detail,windowRange=[state.xmin,state.xmax]){
  const [lowRound,highRound]=windowRange;
- const measured=runs.flatMap(r=>r.search.filter(p=>p.timing&&p.round>=lowRound&&p.round<=highRound).map(p=>p.timing.mean_ms)).concat(runs.map(r=>r.formal?.mean_ms).filter(Number.isFinite));
+ const measured=runs.flatMap(r=>r.search.filter(p=>p.timing&&p.round>=lowRound&&p.round<=highRound).map(p=>p.timing.p50_ms)).concat(runs.map(r=>r.formal?.p50_ms).filter(Number.isFinite));
  if(!detail){const vals=[...measured,...runs.flatMap(r=>series(r).filter(p=>p.round>=lowRound&&p.round<=highRound&&p.y!=null).map(p=>p.y))];return [0,Math.max(...vals,1e-3)*1.06];}
  if(state.ymode==='manual'&&Number.isFinite(state.ymin)&&Number.isFinite(state.ymax)&&state.ymax>state.ymin)return [state.ymin,state.ymax];
  let values=[];
  if(state.ymode==='all'){
   runs.forEach(r=>series(r).filter(p=>p.round>=lowRound&&p.round<=highRound&&p.y!=null).forEach(p=>values.push(p.y)));
-  if(state.xmax===roundBudget())runs.forEach(r=>{if(r.formal)values.push(r.formal.mean_ms);});
+  if(state.xmax===roundBudget())runs.forEach(r=>{if(r.formal)values.push(r.formal.p50_ms);});
  }else{
   values=runs.map(r=>{const pts=series(r).filter(p=>p.y!=null&&p.round<=highRound);return pts.length?pts[pts.length-1].y:null;}).filter(Number.isFinite);
   // Zoom the lower terminal cluster, retaining at least three series where available.
@@ -605,9 +605,9 @@ function renderChart(el,detail){
  if(axisMode!=='round') {
   const runs=selected().filter(r=>r.search.some(p=>p.axes));
   const lines=runs.map(r=>({name:r.model+' '+methodDisplayLabel(r),id:r.id,color:comparisonColor(r,'bv'),dash:seriesDash(r),
-   points:r.search.map(p=>({name:'r'+p.round,axes:p.axes,y:p.timing?.mean_ms??null,timing:p.timing,measurement:measurementInfo(r,{...p,y:p.timing?.mean_ms}),status:p.status}))}));
+   points:r.search.map(p=>({name:'r'+p.round,axes:p.axes,y:p.timing?.p50_ms??null,timing:p.timing,measurement:measurementInfo(r,{...p,y:p.timing?.p50_ms}),status:p.status}))}));
   for(const [i,r] of runs.entries())if(r.formal && r.formal_axes)
-   lines[i].points.push({formal:true,name:'正式结果',axes:r.formal_axes,y:r.formal.mean_ms,timing:r.formal,measurement:measurementInfo(r,{formal:true,y:r.formal.mean_ms,timing:r.formal})});
+   lines[i].points.push({formal:true,name:'正式结果',axes:r.formal_axes,y:r.formal.p50_ms,timing:r.formal,measurement:measurementInfo(r,{formal:true,y:r.formal.p50_ms,timing:r.formal})});
   const opts={best:mode==='best',zoom:detail&&state.ymode==='focus',range:detail?costRange:null,scope:'bv',redraw:renderCharts,readout:$('#hover-readout')};
   if(detail&&state.ymode==='manual')opts.yRange=[state.ymin,state.ymax];
   const domain=costChart(el,lines,opts);
@@ -618,7 +618,7 @@ function renderChart(el,detail){
  const [xmin,xmax]=comparisonWindow('bv',roundBudget()),withFinal=xmax===roundBudget()&&runs.some(r=>r.formal),finalAt=roundBudget()+(W<500?5:2),xend=withFinal?finalAt+.9:xmax+.25;
  const bandBounds=runs.flatMap(r=>bandPoints(r.search.map(p=>({...p,y:value(p)})),mode==='best').filter(p=>p.round>=xmin&&p.round<=xmax).flatMap(p=>bandValues(p.bandTiming,'bv'))),baseBounds=bounds(runs,detail,[xmin,xmax]);
  if(bandBounds.length&&state.ymode!=='manual'){baseBounds[0]=Math.min(baseBounds[0],Math.min(...bandBounds)*.98);baseBounds[1]=Math.max(baseBounds[1],Math.max(...bandBounds)*1.04);}
- const scale=latencyScale(el,'bv',latencyWindow(el,'bv',baseBounds),[...runs.flatMap(r=>series(r).filter(p=>p.round>=xmin&&p.round<=xmax).flatMap(p=>[p.y,value(p)])),...bandBounds,...(withFinal?runs.map(r=>r.formal?.mean_ms):[])],top,top+h),{min:ymin,max:ymax}=scale,sx=x=>left+(x-xmin)/(xend-xmin)*w,sy=scale.project;
+ const scale=latencyScale(el,'bv',latencyWindow(el,'bv',baseBounds),[...runs.flatMap(r=>series(r).filter(p=>p.round>=xmin&&p.round<=xmax).flatMap(p=>[p.y,value(p)])),...bandBounds,...(withFinal?runs.map(r=>r.formal?.p50_ms):[])],top,top+h),{min:ymin,max:ymax}=scale,sx=x=>left+(x-xmin)/(xend-xmin)*w,sy=scale.project;
  const id=detail?'detail':'overview',clip=`clip-${id}`,yticks=scale.ticks,xticks=ticks(xmin,xmax,W<500?4:7).filter(Number.isInteger);
  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><clipPath id="${clip}"><rect x="${left}" y="${top}" width="${w}" height="${h}"/></clipPath></defs>`;
  svg+=yticks.map(v=>`<line data-chart-key="y-grid:${v}" x1="${left}" x2="${W-right}" y1="${sy(v)}" y2="${sy(v)}" stroke="#edf0f4"/><text data-chart-key="y-tick:${v}" x="${left-10}" y="${sy(v)+4}" text-anchor="end">${latencyTick(v)}</text>`).join('');
@@ -643,13 +643,13 @@ function renderChart(el,detail){
     const yy=top+h-5;svg+=`<path d="M${sx(p.round)-2},${yy-2}l4 4m0 -4l-4 4" fill="none" stroke="${col}" opacity=".6"/>`;
    }
   }
-  if(r.formal&&scale.valid(r.formal.mean_ms))svg+=`<path${measurementMarker(measurementInfo(r,{formal:true,y:r.formal.mean_ms,timing:r.formal}))} class="formal-star" d="${star(sx(finalAt),sy(r.formal.mean_ms),detail?6:5)}" fill="${col}" stroke="white" stroke-width=".7"/>`;
+  if(r.formal&&scale.valid(r.formal.p50_ms))svg+=`<path${measurementMarker(measurementInfo(r,{formal:true,y:r.formal.p50_ms,timing:r.formal}))} class="formal-star" d="${star(sx(finalAt),sy(r.formal.p50_ms),detail?6:5)}" fill="${col}" stroke="white" stroke-width=".7"/>`;
   svg+='</g>';
  }
  svg+=`</g><line data-chart-key="crosshair" class="crosshair" x1="0" x2="0" y1="${top}" y2="${top+h}" stroke="#8d9aaa" stroke-dasharray="3 3" visibility="hidden"/></svg>`;
  if(!runs.length)svg+=`<div style="position:absolute;inset:45% 0;text-align:center;color:#76818f;font-size:12px">选择曲线</div>`;
  renderChartMarkup(el,svg);
- bindMeasurementChart(el,runs.flatMap(r=>[...r.search.filter(p=>p.timing).map(p=>measurementInfo(r,{...p,y:value(p)},{color:comparisonColor(r,'bv')})),...(r.formal?[measurementInfo(r,{formal:true,y:r.formal.mean_ms,timing:r.formal},{color:comparisonColor(r,'bv')})]:[])]),'bv',renderCharts);
+ bindMeasurementChart(el,runs.flatMap(r=>[...r.search.filter(p=>p.timing).map(p=>measurementInfo(r,{...p,y:value(p)},{color:comparisonColor(r,'bv')})),...(r.formal?[measurementInfo(r,{formal:true,y:r.formal.p50_ms,timing:r.formal},{color:comparisonColor(r,'bv')})]:[])]),'bv',renderCharts);
  configureRoundBrush(el,{scope:'bv',maximum:roundBudget(),min:xmin,max:xmax,ymin,ymax,logY:scale.log,invertY:scale.invert,width:W,height:H,left,right:sx(xmax),top,bottom:top+h,redraw:renderCharts});
  if(detail){
   const clipped=runs.filter(r=>{const p=series(r).filter(p=>p.y!=null&&p.round>=xmin&&p.round<=xmax);return p.length&&!p.some(p=>p.y>=ymin&&p.y<=ymax);}).length;
@@ -666,7 +666,7 @@ function renderReadout(n){
  if(axisMode!=='round')return;
  $('#hover-readout').innerHTML=`<span><strong>${n===roundBudget()+2?'正式结果 ★':'第 '+n+' 轮'}</strong></span>`+selected().map(r=>{
   const p=n===roundBudget()+2?null:r.search.find(p=>p.round===n),m=n===roundBudget()+2?r.formal:p?.timing;
-  return `<span style="--color:${comparisonColor(r,'bv')}"><i class="swatch"></i>${r.model} ${methodDisplayLabel(r)} <strong>${fmt(m?.mean_ms)}</strong>${m?' ms':''}</span>`;
+  return `<span style="--color:${comparisonColor(r,'bv')}"><i class="swatch"></i>${r.model} ${methodDisplayLabel(r)} <strong>${fmt(m?.p50_ms)}</strong>${m?' ms':''}</span>`;
  }).join('');
 }
 function renderCharts(){if(!data)return;renderChart($('#detail'),true);renderReadout(roundBudget()+2);}
@@ -685,9 +685,9 @@ function download(filename,content,type){
 }
 function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
 $('#csv').onclick=()=>{
- const head=['dataset','model','effort','method','round','role','status','review','mean_ms','p10_ms','p90_ms','samples','pytorch_ms','pytorch_speedup','finished_at','elapsed_seconds','reported_tokens'];
- const rows=roundRows().map(({r,p})=>[data.id,r.model,r.effort,methodLabel(r),p.round,p.role,p.status,p.review,p.timing?.mean_ms,p.timing?.p10_ms,p.timing?.p90_ms,p.timing?.sample_count,p.pytorch?.mean_ms,p.timing&&p.pytorch?p.pytorch.mean_ms/p.timing.mean_ms:null,r.finished_at,p.axes?.elapsed_s,p.axes?.tokens]);
- selected().filter(r=>$('#round-run').value==='all'||$('#round-run').value===r.id).forEach(r=>{if(r.formal&&['all','passed'].includes($('#round-status').value))rows.push([data.id,r.model,r.effort,methodLabel(r),'Final','candidate','passed','independent',r.formal.mean_ms,r.formal.p10_ms,r.formal.p90_ms,r.formal.sample_count,r.formal_pytorch?.mean_ms,r.formal_pytorch?r.formal_pytorch.mean_ms/r.formal.mean_ms:null,r.finished_at,r.formal_axes?.elapsed_s,r.formal_axes?.tokens]);});
+ const head=['dataset','model','effort','method','round','role','status','review','p50_ms','p10_ms','p90_ms','samples','pytorch_p50_ms','pytorch_speedup','finished_at','elapsed_seconds','reported_tokens'];
+ const rows=roundRows().map(({r,p})=>[data.id,r.model,r.effort,methodLabel(r),p.round,p.role,p.status,p.review,p.timing?.p50_ms,p.timing?.p10_ms,p.timing?.p90_ms,p.timing?.sample_count,p.pytorch?.p50_ms,p.timing&&p.pytorch?p.pytorch.p50_ms/p.timing.p50_ms:null,r.finished_at,p.axes?.elapsed_s,p.axes?.tokens]);
+ selected().filter(r=>$('#round-run').value==='all'||$('#round-run').value===r.id).forEach(r=>{if(r.formal&&['all','passed'].includes($('#round-status').value))rows.push([data.id,r.model,r.effort,methodLabel(r),'Final','candidate','passed','independent',r.formal.p50_ms,r.formal.p10_ms,r.formal.p90_ms,r.formal.sample_count,r.formal_pytorch?.p50_ms,r.formal_pytorch?r.formal_pytorch.p50_ms/r.formal.p50_ms:null,r.finished_at,r.formal_axes?.elapsed_s,r.formal_axes?.tokens]);});
  download(`${data.id}-selected.csv`,'\ufeff'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
 };
 $('#json').onclick=()=>download(`${data.id}-complete.json`,JSON.stringify(data,null,2),'application/json');
@@ -834,7 +834,7 @@ function sampleStats(timing){
  if(measurementStatsCache.has(timing))return measurementStatsCache.get(timing);
  const a=timing.samples_ms;if(!a.every(v=>Number.isFinite(v)&&v>0)||timing.sample_count!==a.length)return null;
  const sorted=[...a].sort((a,b)=>a-b),q=p=>{const i=(sorted.length-1)*p,l=Math.floor(i);return sorted[l]+(sorted[Math.min(l+1,sorted.length-1)]-sorted[l])*(i-l);};
- const result={samples:a,n:a.length,min:sorted[0],max:sorted.at(-1),p10:q(.1),p90:q(.9),q25:q(.25),q75:q(.75),median:q(.5),mean:a.reduce((s,v)=>s+v,0)/a.length,groups:timing.group_sizes||[a.length]};
+ const result={samples:a,n:a.length,min:sorted[0],max:sorted.at(-1),p10:q(.1),p90:q(.9),q25:q(.25),q75:q(.75),median:q(.5),groups:timing.group_sizes||[a.length]};
  measurementStatsCache.set(timing,result);return result;
 }
 function bandState(scope){if(!measurementBands.has(scope))measurementBands.set(scope,{extent:false,percentile:false});return measurementBands.get(scope);}
@@ -870,7 +870,7 @@ function sampleBandSVG(points,x,y,color,scope,key,best=false){
 }
 function measurementInfo(run,point,extra={}){
  const kl=run.method==='KL'||run.baseMethod==='KL'||extra.kl;
- return {dataset:datasetId,run:run.id,model:run.model||run.name,effort:run.effort||'',method:kl?'KL':methodDisplayLabel(run),round:point.round,apply:point.apply,inner:point.inner_sequence,center:point.y??point.timing?.mean_ms??point.latency_ms,timing:point.timing||null,formal:!!point.formal,...extra};
+ return {dataset:datasetId,run:run.id,model:run.model||run.name,effort:run.effort||'',method:kl?'KL':methodDisplayLabel(run),round:point.round,apply:point.apply,inner:point.inner_sequence,center:point.y??point.timing?.p50_ms??point.latency_ms,timing:point.timing||null,formal:!!point.formal,...extra};
 }
 function measurementLabel(info){if(info.pointLabel)return [info.model,info.method,info.pointLabel].join(' · ');return [info.model,info.method,info.formal?'Final':info.apply?`A${info.apply}${info.round?' · r'+info.round:''}${info.inner?' · #'+info.inner:''}`:'r'+info.round].filter(Boolean).join(' · ');}
 function measurementKey(info){return [info.dataset,info.run,info.formal?'formal':info.apply||'',info.pointKey??(info.inner||info.round||'delivered')].join('|');}
@@ -883,7 +883,7 @@ function bindMeasurementChart(el,entries,scope,redraw){
  }
  const b=bandState(scope),bandMode=b.percentile?'percentile':b.extent?'extent':'off';
  if(!bar.querySelector('[data-band-mode]')){
-  bar.querySelector('.speed-display-settings').innerHTML=`<div class="measurement-band-switches"><div class="segments measurement-range-modes" role="radiogroup" aria-label="测量波动范围"><button data-band-mode="off" role="radio">关闭</button><button data-band-mode="extent" role="radio" title="完整样本的最快至最慢">最快–最慢</button><button data-band-mode="percentile" role="radio" title="完整样本第10至第90百分位；不是均值置信区间">P10–P90</button></div><button data-log-y title="对数纵轴；仅显示正延迟，原始数据不变">对数纵轴</button></div>`;
+  bar.querySelector('.speed-display-settings').innerHTML=`<div class="measurement-band-switches"><div class="segments measurement-range-modes" role="radiogroup" aria-label="测量波动范围"><button data-band-mode="off" role="radio">关闭</button><button data-band-mode="extent" role="radio" title="完整样本的最快至最慢">最快–最慢</button><button data-band-mode="percentile" role="radio" title="完整样本第10至第90百分位">P10–P90</button></div><button data-log-y title="对数纵轴；仅显示正延迟，原始数据不变">对数纵轴</button></div>`;
   const capsule=document.createElement('button');capsule.className='measurement-capsule';capsule.setAttribute('aria-haspopup','dialog');capsule.innerHTML='<span class="measurement-selection-label"></span><span class="measurement-plus" aria-hidden="true">＋</span>';
   bar.querySelector('.speed-detail-actions').prepend(capsule);
  }
@@ -949,7 +949,7 @@ function openMeasurement(info){
   const close=()=>{if(!dialog.open||dialog.classList.contains('closing'))return;dialog.classList.add('closing');setTimeout(()=>{dialog.close();dialog.classList.remove('closing');document.body.classList.remove('measurement-modal-open');},matchMedia('(prefers-reduced-motion: reduce)').matches?0:160);};
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('click',e=>{if(e.target===dialog)close();});dialog._close=close;
  }
- const s=sampleStats(info.timing),centerLabel=info.statisticLabel||({device_event_p50:'device-event P50',p50:'P50 · 100 samples',median:'中位数',median_of_group_medians:'组中位数的中位数',arithmetic_mean:'均值'})[info.timing?.statistic]||(info.method==='KL'?'中位数':'均值');
+ const s=sampleStats(info.timing),centerLabel='P50';
  dialog.innerHTML=`<div class="measurement-sheet"><button class="measurement-close" aria-label="关闭测量详情">×</button><header><p>${esc(info.dataset+' · '+info.method)}</p><h2 id="measurement-title">${esc(info.model)}${info.effort?' <small>'+esc(info.effort)+'</small>':''} <span>${info.pointLabel?esc(info.pointLabel):info.formal?'Final':info.apply?'Apply '+info.apply+' · '+(info.round?'r'+info.round:info.inner?'#'+info.inner:'交付'):'r'+info.round}</span></h2><div class="measurement-metrics"><span><b>${fmt(info.center)}</b>ms · ${centerLabel}</span>${s?`<span><b>${s.n}</b>samples</span><span><b>${fmt(s.min)}–${fmt(s.max)}</b>最快–最慢 ms</span><span><b>${fmt(s.p10)}–${fmt(s.p90)}</b>P10–P90 ms</span>`:''}</div></header>${measurementPlots(info)}${s?'<button class="measurement-download">样本 CSV ↓</button>':''}</div>`;
  dialog.querySelector('.measurement-close').onclick=dialog._close;
  if(s)dialog.querySelector('.measurement-download').onclick=()=>{let group=1,end=s.groups[0];const rows=s.samples.map((v,i)=>{while(i>=end){end+=s.groups[group++];}return [i+1,group,v].join(',');});download(`${info.dataset}-${info.model}-${info.method}-${info.pointKey!=null?'eval'+info.pointKey:info.round||'apply'+info.apply}-samples.csv`,'sample,group,latency_ms\n'+rows.join('\n'),'text/csv');};
