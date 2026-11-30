@@ -535,7 +535,7 @@ $$('[data-beta-nav]').forEach(b=>{
  // A mouse has already previewed the menu on hover, so its click commits the
  // view and clears the page. Touch has no hover: the first tap opens the menu
  // and a second tap on the same item closes it. Keyboard activation opens it.
- b.onclick=e=>{const id=b.dataset.betaNav,press=e.detail>0?betaNavPress:null;betaNavPress=null;betaShowView(id,true);if(press&&(press.type==='mouse'||press.open))betaCloseMenu();else betaOpenMenu(id);};
+ b.onclick=e=>{const id=b.dataset.betaNav,press=e.detail>0?betaNavPress:null;betaNavPress=null;if(id==='colors'){if(press?.type==='mouse'||press?.open){location.assign(document.querySelector('#beta-menu-colors').dataset.editor)}else betaOpenMenu(id);return}betaShowView(id,true);if(press&&(press.type==='mouse'||press.open))betaCloseMenu();else betaOpenMenu(id);};
  b.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();betaOpenMenu(b.dataset.betaNav);$('#beta-menu-'+b.dataset.betaNav).querySelector('button,a')?.focus();}};
 });
 $('#beta-menu-surface').onpointerenter=betaCancelMenuIntent;

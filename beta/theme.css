@@ -129,7 +129,7 @@
 .beta .beta-pill:not(.beta-pill-disabled):is(:has(input:checked),:has(input:indeterminate)),
 .beta .beta-pill:not(.beta-pill-disabled):not(.beta-hover-suppressed):hover,
 .beta .comparison-toggle:is([aria-pressed=true],:hover:not(.hover-muted)) {
-  background: var(--series-fill,#526c89); border-color: var(--series-fill,#526c89); filter: none;
+  background: var(--series-fill,#526c89); border-color: var(--series-fill,#526c89);
 }
 
 /* In daylight, empty series controls use tinted paper and a colored outline. */
@@ -157,8 +157,12 @@
 [data-theme=light] .beta :is(.dataset-tabs,.beta-select-segments) button.no-results:not(.selected):not([aria-current=true]) {
   color: #5e606a;
 }
-.beta .chip.beta-pill:has(input:checked):not(.beta-hover-suppressed):hover,
-.beta .chip.beta-pill:has(input:indeterminate):not(.beta-hover-suppressed):hover { filter: none; }
+@media (hover: hover) and (pointer: fine) {
+  .beta .beta-pill:not(.beta-pill-disabled,.beta-hover-suppressed):hover,
+  .beta .comparison-toggle:enabled:not(.hover-muted):hover {
+    filter: brightness(1.08);
+  }
+}
 
 .beta .beta-pill:is(:has(input:checked),:has(input:indeterminate)),
 .beta .comparison-toggle[aria-pressed=true] {

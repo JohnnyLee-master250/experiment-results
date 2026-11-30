@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><script>try{document.documentElement.dataset.theme=localStorage.getItem("experiment-results.theme")==="dark"?"dark":"light"}catch{}</script><meta name="frontend-version" content="current-layout-20261127"><script>
+// Run links always open at the page top, including retained older hash URLs.
+if(new URL(location).searchParams.has('run')){const entry=new URL(location);entry.hash='';history.replaceState(null,'',entry);}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('pageshow', () => {
+  if (!location.hash) window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+});
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f7f9"><title>颜色定制 · 实验结果</title><link rel="stylesheet" href="./style.css?v=layout-2" onerror="this.onerror=null;this.href=this.href.split('?')[0]+'?layout-retry=2'"><meta name="beta-version" content="current-nav-20261127"><link rel="stylesheet" href="./beta/beta.css?v=palette"><link rel="stylesheet" href="./beta/theme.css?v=palette-studio"><script src="./beta/theme.js?v=2" defer></script><link rel="stylesheet" href="beta/palette.css"></head>
+<body class="beta palette-editor" data-api-base="./"><header class="beta-header" id="beta-header">
+ <div class="beta-nav-inner">
+  <div class="beta-home-status"><a href="./?view=queue">实验结果</a></div>
+  <nav class="beta-main-nav" aria-label="主导航">
+   <button type="button" data-page="results">速度曲线</button>
+   <button type="button" data-page="comparison">结果对比</button>
+   <button type="button" data-page="generations">新旧对照</button>
+   <button type="button" data-page="logs">完成日志</button>
+   <button type="button" data-page="queue">队列情况</button>
+   <button type="button" data-page="workspaces">工作树路径</button>
+  <button data-beta-nav="colors" aria-controls="beta-menu-colors" aria-current="page" aria-expanded="false">颜色定制</button></nav>
+  <div class="beta-nav-status" id="beta-nav-status" aria-label="数据更新与下载">
+   <button id="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="开启深色模式">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+     <g class="theme-moon"><path d="M19.9 14.3a8.45 8.45 0 0 1-10.2-10.2 8.5 8.5 0 1 0 10.2 10.2Z"/><path d="M17.6 3.35c.28 1.65.82 2.19 2.47 2.47-1.65.29-2.19.83-2.47 2.48-.29-1.65-.83-2.19-2.48-2.48 1.65-.28 2.19-.82 2.48-2.47Z" stroke-width="1.15"/></g>
+     <g class="theme-sun"><circle cx="12" cy="12" r="4.05"/><path d="M12 2.25v2.1m0 15.3v2.1M2.25 12h2.1m15.3 0h2.1M5.1 5.1l1.49 1.49m10.82 10.82 1.49 1.49M5.1 18.9l1.49-1.49M17.41 6.59l1.49-1.49"/></g>
+    </svg>
+   </button>
+  </div>
+ </div>
+<div class="beta-menu-surface" id="beta-menu-surface"><div class="beta-menu" id="beta-menu-colors" data-editor="./colors.html" inert aria-hidden="true"><div class="beta-menu-inner"><div class="beta-menu-column" data-scheme-list></div><div class="beta-menu-column"><button type="button" data-new-scheme>＋ 新建配色</button></div></div></div></div></header><div class="beta-backdrop" id="beta-backdrop" hidden></div><main class="studio">
+<div class="studio-title"><h1>颜色定制</h1><span id="draft-status" role="status"></span></div>
+<div class="studio-grid"><div class="editor-card choose"><section class="scheme-zone" aria-label="配色方案"><div class="section-head"><h2>配色方案</h2><div class="scheme-actions"><button id="rename">重命名</button><button id="delete">删除</button></div></div><div id="schemes"></div></section>
+<section class="objects"><div class="section-head"><h2>配色对象</h2><button id="all">全选</button></div><div class="switch" id="groups"><button data-group="models">基模</button><button data-group="methods">任务</button></div><div id="targets"></div><div class="summary"><span id="selection"></span><span id="mixed"></span></div></section></div>
+<section class="editor-card mixer"><div class="section-head"><h2>调色板</h2><span id="color-chip"></span></div>
+<div class="mix-columns"><div class="wheel-col"><div id="wheel"><canvas id="disc" aria-label="色相环和饱和度、明度色盘；也可使用右侧数值输入"></canvas><i id="h-handle"></i><i id="sv-handle"></i></div><div class="history-head"><span>最近用色</span><button id="clear">清除</button></div><div id="history"></div></div>
+<div class="controls"><div class="switch" id="channels"><button data-mode="HSB">HSB</button><button data-mode="RGB">RGB</button></div><div id="sliders"></div><label class="hex">HEX <input id="hex" maxlength="7" spellcheck="false" autocomplete="off"><button id="copy" type="button" aria-label="复制色值">复制</button></label><small id="error" role="status"></small></div></div>
+<div class="actions"><button id="undo">撤销</button><button id="apply">应用到当前方案</button></div></section>
+<section class="editor-card preview"><div class="section-head"><h2>图表预览</h2><div class="switch" id="preview-tabs"><button data-chart="results">速度曲线</button><button data-chart="comparison">结果对比</button></div></div><div id="preview-series" aria-label="选择预览系列"></div><figure id="preview"><figcaption></figcaption><svg role="img" aria-label="GQA 实验配色预览"></svg></figure></section></div>
+</main>
+<dialog id="ask"><form method="dialog"><h2 id="ask-title"></h2><input id="ask-name" maxlength="40" placeholder="方案名称"><div class="actions"><button value="cancel" formnovalidate>取消</button><button id="confirm" value="ok">确定</button></div></form></dialog>
+<script src="beta/series-colors.js" defer></script><script src="beta/palette-store.js" defer></script><script src="beta/palette-wheel.js" defer></script><script src="beta/palette-preview.js" defer></script><script src="beta/palette-editor.js" defer></script></body></html>
