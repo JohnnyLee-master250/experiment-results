@@ -1,6 +1,6 @@
 {
   "dataset": "MQA",
-  "updated_at": "2026-11-30T04:03:27.026603+00:00",
+  "updated_at": "2026-11-30T04:08:26.467710+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -55498,7 +55498,7 @@
       "method": "V1-no-arch",
       "model": "gpt-6.2-sol",
       "status": "running",
-      "native_attempts": 44,
+      "native_attempts": 45,
       "valid_rounds": 42,
       "attempts": [
         {
@@ -60499,6 +60499,17 @@
           "native_outcome": "passed",
           "job_id": "01a22a9c-035c-7124-a7d5-d8e8a28fc36b",
           "job_status": "succeeded"
+        },
+        {
+          "number": 45,
+          "outcome": "unclassified",
+          "timing": null,
+          "pytorch": null,
+          "correct_trials": 0,
+          "total_trials": 5,
+          "native_outcome": "failed",
+          "job_id": "01a22aa1-3c2e-799f-be70-4f8d005f5ad2",
+          "job_status": "failed"
         }
       ],
       "budget": 51,
@@ -60516,24 +60527,34 @@
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch/workspaces/20261129T215357338578Z-v1-r1-no-arch-gpt-6.2-sol-medium-deepgemm-mqa-h800-sq2048-sk8192-h32-d64-fp8",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-RXVG3/kernel-bridge/V1-no-arch",
-      "native_state": "reviewing",
+      "native_state": "ready",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 22106.61126970686,
-        "net_duration_seconds": 21875.12442592345,
-        "probe_duration_seconds": 231.4868437834084,
-        "main_tokens": 102530072,
-        "reviewer_tokens": 3389100,
+        "duration_seconds": 22361.62225334905,
+        "net_duration_seconds": 22129.916307592764,
+        "probe_duration_seconds": 231.70594575628638,
+        "main_tokens": 105263581,
+        "reviewer_tokens": 4101547,
         "probe_tokens": 82355,
         "main_native": {
-          "totalTokens": 102530072,
-          "inputTokens": 102459025,
-          "cachedInputTokens": 101908608,
-          "outputTokens": 71047,
-          "reasoningOutputTokens": 12878
+          "totalTokens": 105263581,
+          "inputTokens": 105189646,
+          "cachedInputTokens": 104632960,
+          "outputTokens": 73935,
+          "reasoningOutputTokens": 13640
         }
       },
-      "pytorch_p50_ms": 27.410240173339844
+      "pytorch_p50_ms": 27.410240173339844,
+      "device_request": {
+        "card": "RXVG3",
+        "position": 2,
+        "ticket": 1577,
+        "status": "queued",
+        "cell_id": "bv26--V1-no-arch--MQA--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1796011599.739306,
+        "acquired_at": null
+      }
     },
     {
       "dataset": "MQA",
