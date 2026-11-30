@@ -796,7 +796,8 @@ function generationRows(state,dataset,color){
 if(typeof module!=='undefined')module.exports=ComparisonModel;
 if(typeof document!=='undefined')(()=>{
  const host=document.querySelector('#beta-comparison-view');if(!host)return;
- const state={round:30,selected:null,baseline:null,group:'model',layout:'kernel',datasets:[],kl:null,catalog:[],version:null,pending:null,load:0};
+ const maxRound=51;
+ const state={round:maxRound,selected:null,baseline:null,group:'model',layout:'kernel',datasets:[],kl:null,catalog:[],version:null,pending:null,load:0};
  // Same palette and rule as the curve pages: grouped by model, colour names the
  // task version; grouped by task, colour names the model.
  const versionColors=curveMethodColors;
@@ -806,7 +807,7 @@ if(typeof document!=='undefined')(()=>{
  const num=v=>v>=1000?v.toLocaleString('en',{maximumFractionDigits:1}):Number(v.toPrecision(5)).toString();
  const shortModel=s=>s.model==='DeepSeek'?'DeepSeek':s.model;
  const label=s=>s.generation?s.label:shortModel(s)+' · '+ComparisonModel.display(s);
- host.innerHTML=`<section class="comparison-settings" aria-label="对比设置"><div class="comparison-setting"><label for="comparison-round">截止轮次</label><div class="comparison-cutoff"><input id="comparison-round" type="range" min="5" max="50" step="1" value="30" aria-label="截止轮次"><output id="comparison-round-value">r30</output></div></div><div class="comparison-setting comparison-reference"><label for="comparison-baseline">参照基线</label><select id="comparison-baseline" aria-label="参照基线"></select></div><button class="chart-reset" id="comparison-reset" aria-label="重置结果对比" title="重置">↻</button></section><section class="comparison-selection"><div class="comparison-selection-head"><div class="comparison-selection-title"><strong>对比任务</strong><span id="comparison-selected-count"></span></div><div class="comparison-selection-actions"><div class="segments" aria-label="对比任务分组"><button data-bar-group="model" class="selected" aria-pressed="true">按模型</button><button data-bar-group="task" aria-pressed="false">按任务</button></div><button id="comparison-all" class="comparison-group-toggle" aria-pressed="true">全部</button></div></div><div id="comparison-series-body" class="comparison-series-body open"><div><div id="comparison-series" class="comparison-series"></div></div></div></section><div class="comparison-caption"><div class="segments comparison-layout" aria-label="对比图组织"><button data-bar-layout="kernel" class="selected" aria-pressed="true">按 Kernel</button><button data-bar-layout="task" aria-pressed="false">按任务</button></div><span id="comparison-measure-label">最快延迟 · ms ↓</span><span title="(本组延迟 / 基线延迟 − 1) × 100。B/V均值，历史KL分组中位数，6.2 KL为P50，详见各组计时协议；百分比仅表示所示数值比，环境与计时口径有差异。">− 更快 / + 更慢 <span aria-hidden="true">ⓘ</span></span></div><div id="comparison-loading" role="status"></div><div id="comparison-grid" class="comparison-grid"></div>`;
+ host.innerHTML=`<section class="comparison-settings" aria-label="对比设置"><div class="comparison-setting"><label for="comparison-round">截止轮次</label><div class="comparison-cutoff"><input id="comparison-round" type="range" min="5" max="${maxRound}" step="1" value="${maxRound}" aria-label="截止轮次"><output id="comparison-round-value">r${maxRound}</output></div></div><div class="comparison-setting comparison-reference"><label for="comparison-baseline">参照基线</label><select id="comparison-baseline" aria-label="参照基线"></select></div><button class="chart-reset" id="comparison-reset" aria-label="重置结果对比" title="重置">↻</button></section><section class="comparison-selection"><div class="comparison-selection-head"><div class="comparison-selection-title"><strong>对比任务</strong><span id="comparison-selected-count"></span></div><div class="comparison-selection-actions"><div class="segments" aria-label="对比任务分组"><button data-bar-group="model" class="selected" aria-pressed="true">按模型</button><button data-bar-group="task" aria-pressed="false">按任务</button></div><button id="comparison-all" class="comparison-group-toggle" aria-pressed="true">全部</button></div></div><div id="comparison-series-body" class="comparison-series-body open"><div><div id="comparison-series" class="comparison-series"></div></div></div></section><div class="comparison-caption"><div class="segments comparison-layout" aria-label="对比图组织"><button data-bar-layout="kernel" class="selected" aria-pressed="true">按 Kernel</button><button data-bar-layout="task" aria-pressed="false">按任务</button></div><span id="comparison-measure-label">最快延迟 · ms ↓</span><span title="(本组延迟 / 基线延迟 − 1) × 100。B/V均值，历史KL分组中位数，6.2 KL为P50，详见各组计时协议；百分比仅表示所示数值比，环境与计时口径有差异。">− 更快 / + 更慢 <span aria-hidden="true">ⓘ</span></span></div><div id="comparison-loading" role="status"></div><div id="comparison-grid" class="comparison-grid"></div>`;
  const optimalKey='@optimal-by-model';
  const slider=host.querySelector('#comparison-round'),baseline=host.querySelector('#comparison-baseline'),status=host.querySelector('#comparison-loading');
  const originalHint=host.querySelector('.comparison-caption span[title]').title;
@@ -874,7 +875,7 @@ if(typeof document!=='undefined')(()=>{
  }
  function paint(){
   if(!state.version)return;const grid=host.querySelector('#comparison-grid');
-  host.querySelector('#comparison-round-value').textContent='r'+state.round;slider.value=state.round;slider.style.setProperty('--cutoff-fill',(state.round-5)/45*100+'%');
+  host.querySelector('#comparison-round-value').textContent='r'+state.round;slider.value=state.round;slider.style.setProperty('--cutoff-fill',(state.round-5)/(maxRound-5)*100+'%');
   host.querySelector('#comparison-measure-label').textContent=state.layout==='task'?'相对基线 · %':state.generations?'最快 P50 · ms ↓':'最快延迟 · ms ↓';
   const data=panels(),keepCards=new Set(data.map(p=>p.id));[...grid.children].forEach(c=>{if(!keepCards.has(c.dataset.comparisonDataset))c.remove();});
   for(const d of data){
@@ -928,7 +929,7 @@ if(typeof document!=='undefined')(()=>{
  }
  let frame;slider.oninput=()=>{state.round=Number(slider.value);host.querySelector('#comparison-round-value').textContent='r'+state.round;cancelAnimationFrame(frame);frame=requestAnimationFrame(paint);};
  baseline.onchange=()=>{state.baseline=baseline.value;paint();};
- host.querySelector('#comparison-reset').onclick=()=>{cancelAnimationFrame(frame);state.round=30;state.baseline=defaultBaseline();state.selected=new Set(state.catalog.map(r=>r.key));controls();paint();};
+ host.querySelector('#comparison-reset').onclick=()=>{cancelAnimationFrame(frame);state.round=maxRound;state.baseline=defaultBaseline();state.selected=new Set(state.catalog.map(r=>r.key));controls();paint();};
  host.querySelectorAll('[data-bar-group]').forEach(b=>b.onclick=()=>{state.group=b.dataset.barGroup;host.querySelectorAll('[data-bar-group]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});controls();paint();});
  host.querySelector('#comparison-all').onclick=()=>{state.selected=state.selected.size===state.catalog.length?new Set():new Set(state.catalog.map(r=>r.key));syncControls();paint();};
  document.querySelectorAll('[data-generations-preset]').forEach(button=>button.onclick=()=>{state.round=Number(button.dataset.generationsPreset);betaShowView('generations',true);betaCloseMenu();paint();});
