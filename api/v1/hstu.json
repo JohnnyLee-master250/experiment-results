@@ -5049,8 +5049,8 @@
       "method": "B2",
       "method_version": "B2",
       "status": "running",
-      "phase": "ready",
-      "native_stage": "ready",
+      "phase": "evaluating",
+      "native_stage": "evaluating",
       "native_attempts": 11,
       "reported_attempts": 10,
       "valid_rounds": 10,
@@ -5066,7 +5066,16 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": null,
+      "device_request": {
+        "card": "LxrgZ",
+        "position": 1,
+        "ticket": 378,
+        "status": "running",
+        "cell_id": "bv26--B2--HSTU--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1795999728.496135,
+        "acquired_at": 1795999728.4966626
+      },
       "source_id": "bv-20261126-local-001",
       "search": [
         {
@@ -5616,18 +5625,18 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 6915.681296505034,
-        "net_duration_seconds": 6801.386339472607,
+        "duration_seconds": 6949.5833940487355,
+        "net_duration_seconds": 6835.288437016308,
         "probe_duration_seconds": 114.29495703242719,
-        "main_tokens": 27103556,
+        "main_tokens": 28431021,
         "reviewer_tokens": 585053,
         "probe_tokens": 55278,
         "main_native": {
-          "totalTokens": 27103556,
-          "inputTokens": 27061326,
-          "cachedInputTokens": 26879232,
-          "outputTokens": 42230,
-          "reasoningOutputTokens": 12379
+          "totalTokens": 28431021,
+          "inputTokens": 28386202,
+          "cachedInputTokens": 28198400,
+          "outputTokens": 44819,
+          "reasoningOutputTokens": 13909
         }
       },
       "search_best_round": 11,
@@ -16059,7 +16068,7 @@
       "excluded_records": 0
     }
   ],
-  "updated_at": "2026-11-30T00:48:25.079790+00:00",
+  "updated_at": "2026-11-30T00:53:25.348097+00:00",
   "bv_20261126": {
     "api": "bv-20261126-hstu.json",
     "slots": [
@@ -16198,8 +16207,8 @@
         "method": "B2",
         "method_version": "B2",
         "status": "running",
-        "phase": "ready",
-        "native_stage": "ready",
+        "phase": "evaluating",
+        "native_stage": "evaluating",
         "native_attempts": 11,
         "reported_attempts": 10,
         "valid_rounds": 10,
@@ -16215,7 +16224,16 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": null,
+        "device_request": {
+          "card": "LxrgZ",
+          "position": 1,
+          "ticket": 378,
+          "status": "running",
+          "cell_id": "bv26--B2--HSTU--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1795999728.496135,
+          "acquired_at": 1795999728.4966626
+        },
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -21801,29 +21819,39 @@
         "card": "LxrgZ",
         "environment_id": "2fe846731400422db33c202d63a696ec",
         "run_id": "a614b84af315f83e",
-        "stage": "ready",
+        "stage": "evaluating",
         "started_at": "2026-11-29T22:52:58.971813+00:00",
         "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/baselines-910C/B2/workspaces/20261129T225258971813Z-gpt-medium-hstu-silu-forward-sm90-b512-h4-d128-max4096-bf16-jagged-silu",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ",
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-LxrgZ/baselines-910C/B2",
-        "native_state": "ready",
+        "native_state": "evaluating",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 6915.681296505034,
-          "net_duration_seconds": 6801.386339472607,
+          "duration_seconds": 6949.5833940487355,
+          "net_duration_seconds": 6835.288437016308,
           "probe_duration_seconds": 114.29495703242719,
-          "main_tokens": 27103556,
+          "main_tokens": 28431021,
           "reviewer_tokens": 585053,
           "probe_tokens": 55278,
           "main_native": {
-            "totalTokens": 27103556,
-            "inputTokens": 27061326,
-            "cachedInputTokens": 26879232,
-            "outputTokens": 42230,
-            "reasoningOutputTokens": 12379
+            "totalTokens": 28431021,
+            "inputTokens": 28386202,
+            "cachedInputTokens": 28198400,
+            "outputTokens": 44819,
+            "reasoningOutputTokens": 13909
           }
         },
-        "pytorch_p50_ms": 4702.604248046875
+        "pytorch_p50_ms": 4702.604248046875,
+        "device_request": {
+          "card": "LxrgZ",
+          "position": 1,
+          "ticket": 378,
+          "status": "running",
+          "cell_id": "bv26--B2--HSTU--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1795999728.496135,
+          "acquired_at": 1795999728.4966626
+        }
       },
       {
         "dataset": "HSTU",
