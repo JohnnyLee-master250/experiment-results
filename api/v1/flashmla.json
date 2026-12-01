@@ -57686,7 +57686,7 @@
       "method": "V1-no-arch",
       "method_version": "V1-no-arch",
       "status": "running",
-      "phase": "reviewing",
+      "phase": "evaluating",
       "native_stage": "l3_search",
       "native_attempts": 45,
       "reported_attempts": 45,
@@ -57703,7 +57703,16 @@
       "finished_at": null,
       "independently_complete": false,
       "verified_at": null,
-      "device_request": null,
+      "device_request": {
+        "card": "EIv1P",
+        "position": 1,
+        "ticket": 341,
+        "status": "running",
+        "cell_id": "bv26--V1-no-arch--FlashMLA--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1796111159.058363,
+        "acquired_at": 1796111159.0589855
+      },
       "source_id": "bv-20261126-local-001",
       "search": [
         {
@@ -58346,7 +58355,7 @@
           "counted": true,
           "native_number": 6,
           "receipt_number": 6,
-          "review": null,
+          "review": "saved",
           "stage": "iteration",
           "finished_at": "2026-11-30T13:22:04Z",
           "correctness_passed": true,
@@ -62988,18 +62997,18 @@
       "timing_protocol": "cold_flush_queue_ahead_v1",
       "ranking_statistic": "p50_ms",
       "cost": {
-        "duration_seconds": 75045.76894299686,
-        "net_duration_seconds": 54848.75449960555,
+        "duration_seconds": 75281.61935250647,
+        "net_duration_seconds": 55084.604909115165,
         "probe_duration_seconds": 993.1380899306387,
-        "main_tokens": 294752079,
-        "reviewer_tokens": 3360515,
+        "main_tokens": 297586931,
+        "reviewer_tokens": 4084161,
         "probe_tokens": 377012,
         "main_native": {
-          "totalTokens": 294752079,
-          "inputTokens": 294638922,
-          "cachedInputTokens": 293801344,
-          "outputTokens": 113157,
-          "reasoningOutputTokens": 20594
+          "totalTokens": 297586931,
+          "inputTokens": 297472242,
+          "cachedInputTokens": 296631424,
+          "outputTokens": 114689,
+          "reasoningOutputTokens": 21216
         }
       },
       "search_best_round": 45,
@@ -63008,7 +63017,7 @@
       "excluded_records": 0
     }
   ],
-  "updated_at": "2026-12-01T07:43:40.022767+00:00",
+  "updated_at": "2026-12-01T07:48:39.934416+00:00",
   "slots": [
     {
       "id": "bv26--B1--FlashMLA--deepseek",
@@ -63658,7 +63667,7 @@
         "method": "V1-no-arch",
         "method_version": "V1-no-arch",
         "status": "running",
-        "phase": "reviewing",
+        "phase": "evaluating",
         "native_stage": "l3_search",
         "native_attempts": 45,
         "reported_attempts": 45,
@@ -63675,7 +63684,16 @@
         "finished_at": null,
         "independently_complete": false,
         "verified_at": null,
-        "device_request": null,
+        "device_request": {
+          "card": "EIv1P",
+          "position": 1,
+          "ticket": 341,
+          "status": "running",
+          "cell_id": "bv26--V1-no-arch--FlashMLA--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1796111159.058363,
+          "acquired_at": 1796111159.0589855
+        },
         "source_id": "bv-20261126-local-001"
       },
       {
@@ -119838,7 +119856,7 @@
             "stage": "iteration",
             "correctness_passed": true,
             "finished_at": "2026-11-30T13:22:04Z",
-            "review": null
+            "review": "saved"
           },
           {
             "number": 7,
@@ -124194,24 +124212,34 @@
         "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1-no-arch/workspaces/20261130T105117903492Z-v1-r1-no-arch-gpt-6.2-sol-medium-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal",
         "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG",
         "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1-no-arch",
-        "native_state": "reviewing",
+        "native_state": "evaluating",
         "finished_at": null,
         "cost": {
-          "duration_seconds": 75045.76894299686,
-          "net_duration_seconds": 54848.75449960555,
+          "duration_seconds": 75281.61935250647,
+          "net_duration_seconds": 55084.604909115165,
           "probe_duration_seconds": 993.1380899306387,
-          "main_tokens": 294752079,
-          "reviewer_tokens": 3360515,
+          "main_tokens": 297586931,
+          "reviewer_tokens": 4084161,
           "probe_tokens": 377012,
           "main_native": {
-            "totalTokens": 294752079,
-            "inputTokens": 294638922,
-            "cachedInputTokens": 293801344,
-            "outputTokens": 113157,
-            "reasoningOutputTokens": 20594
+            "totalTokens": 297586931,
+            "inputTokens": 297472242,
+            "cachedInputTokens": 296631424,
+            "outputTokens": 114689,
+            "reasoningOutputTokens": 21216
           }
         },
-        "pytorch_p50_ms": 2337.0582275390625
+        "pytorch_p50_ms": 2337.0582275390625,
+        "device_request": {
+          "card": "EIv1P",
+          "position": 1,
+          "ticket": 341,
+          "status": "running",
+          "cell_id": "bv26--V1-no-arch--FlashMLA--gpt-sol",
+          "operation": "eval",
+          "queued_at": 1796111159.058363,
+          "acquired_at": 1796111159.0589855
+        }
       },
       {
         "dataset": "FlashMLA",
