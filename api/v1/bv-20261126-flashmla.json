@@ -1,6 +1,6 @@
 {
   "dataset": "FlashMLA",
-  "updated_at": "2026-12-01T04:38:41.025854+00:00",
+  "updated_at": "2026-12-01T06:38:41.233609+00:00",
   "protocol": "cold_flush_queue_ahead_v1",
   "cells": [
     {
@@ -55396,7 +55396,7 @@
       "dataset": "FlashMLA",
       "method": "V1-no-arch",
       "model": "gpt-6.2-sol",
-      "status": "needs_reconciliation",
+      "status": "running",
       "native_attempts": 37,
       "valid_rounds": 37,
       "attempts": [
@@ -59502,32 +59502,42 @@
       "id": "bv26--V1-no-arch--FlashMLA--gpt-sol",
       "effort": "medium",
       "schedule_index": 98,
-      "card": "imkdG",
-      "environment_id": "41a832c5c8be46e6a39fcd54e51992f9",
+      "card": "EIv1P",
+      "environment_id": "bb6c73612d3745f5a8ca4e5d80935dd8",
       "run_id": "ffab219349f53b97",
       "stage": "l3_search",
       "started_at": "2026-11-30T10:51:17.903492+00:00",
       "workspace_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1-no-arch/workspaces/20261130T105117903492Z-v1-r1-no-arch-gpt-6.2-sol-medium-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal",
       "worktree_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG",
       "method_path": "/home/lbh24/codex-workspace/bv-20261126-local-001/card-imkdG/kernel-bridge/V1-no-arch",
-      "native_state": "ready",
+      "native_state": "evaluating",
       "finished_at": null,
       "cost": {
-        "duration_seconds": 63906.22383985855,
-        "net_duration_seconds": 43993.15608098793,
+        "duration_seconds": 71063.73465703428,
+        "net_duration_seconds": 51150.66689816366,
         "probe_duration_seconds": 709.191405409947,
-        "main_tokens": 261155453,
+        "main_tokens": 263484543,
         "reviewer_tokens": 3360515,
         "probe_tokens": 266636,
         "main_native": {
-          "totalTokens": 261155453,
-          "inputTokens": 261053862,
-          "cachedInputTokens": 260568704,
-          "outputTokens": 101591,
-          "reasoningOutputTokens": 18178
+          "totalTokens": 263484543,
+          "inputTokens": 263381338,
+          "cachedInputTokens": 262575104,
+          "outputTokens": 103205,
+          "reasoningOutputTokens": 18359
         }
       },
-      "pytorch_p50_ms": 2337.0582275390625
+      "pytorch_p50_ms": 2337.0582275390625,
+      "device_request": {
+        "card": "EIv1P",
+        "position": 1,
+        "ticket": 333,
+        "status": "running",
+        "cell_id": "bv26--V1-no-arch--FlashMLA--gpt-sol",
+        "operation": "eval",
+        "queued_at": 1796106941.337698,
+        "acquired_at": 1796106941.3382277
+      }
     },
     {
       "dataset": "FlashMLA",
