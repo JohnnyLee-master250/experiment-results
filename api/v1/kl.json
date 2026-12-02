@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_captured_at": "2026-12-02T14:53:55.301561+00:00",
+  "source_captured_at": "2026-12-02T14:58:46.232907+00:00",
   "queue_cards": [],
   "measurement": "per_run",
   "runs": [
@@ -22,7 +22,7 @@
       "apply_timeout_seconds": 1800,
       "max_retries": 3,
       "evaluation_timeout_seconds": 1800,
-      "valid_rounds": 7,
+      "valid_rounds": 8,
       "started_at": "2026-12-02T11:12:20.878622+00:00",
       "finished_at": null,
       "independently_complete": false,
@@ -2875,11 +2875,11 @@
         {
           "apply": 8,
           "native_index": 7,
-          "status": "running",
+          "status": "completed",
           "started_at": "2026-12-02T14:28:07.107990+00:00",
-          "ended_at": null,
-          "elapsed_seconds": 1500.0248791277409,
-          "reused_snapshots": 1,
+          "ended_at": "2026-12-02T14:57:13.758597+00:00",
+          "elapsed_seconds": 1746.6506213843822,
+          "reused_snapshots": 2,
           "candidates": [
             {
               "accepted": false,
@@ -3060,9 +3060,174 @@
                 "tokens_complete": false
               },
               "reference_ms": null
+            },
+            {
+              "accepted": false,
+              "stage": "compile",
+              "timing": null,
+              "timing_status": "not_measured",
+              "correctness_passed": false,
+              "latency_ms": null,
+              "reference_latency_ms": null,
+              "sequence": 4,
+              "status": "infrastructure_error",
+              "reused": false,
+              "recorded_at": "2026-12-02T14:44:20.589039+00:00",
+              "axes": {
+                "elapsed_s": 13093.961,
+                "tokens": 19294218,
+                "missing_responses": 6,
+                "disputed": false,
+                "tokens_complete": false
+              },
+              "reference_ms": null
             }
           ],
           "evaluations": 3,
+          "infrastructure_errors": 1,
+          "delivered": {
+            "accepted": true,
+            "stage": null,
+            "timing": {
+              "samples_ms": [
+                33.07872009277344,
+                33.10786056518555,
+                33.14970016479492,
+                33.11800003051758,
+                33.059181213378906,
+                33.10416030883789,
+                33.15711975097656,
+                33.10955810546875,
+                33.06692123413086,
+                33.09415817260742,
+                33.15092086791992,
+                33.1242790222168,
+                33.088741302490234,
+                33.12242126464844,
+                33.149078369140625,
+                33.10919952392578,
+                33.065879821777344,
+                33.10097885131836,
+                33.146541595458984,
+                33.11777877807617,
+                33.09859848022461,
+                33.11117935180664,
+                33.160919189453125,
+                33.111820220947266,
+                33.075218200683594,
+                33.10493850708008,
+                33.14817810058594,
+                33.107059478759766,
+                33.071258544921875,
+                33.08702087402344,
+                33.15093994140625,
+                33.10028076171875,
+                33.081298828125,
+                33.10477828979492,
+                33.140201568603516,
+                33.11785888671875,
+                33.083961486816406,
+                33.096519470214844,
+                33.1788215637207,
+                33.12574005126953,
+                33.08607864379883,
+                33.115318298339844,
+                33.15961837768555,
+                33.12643814086914,
+                33.072181701660156,
+                33.108158111572266,
+                33.10963821411133,
+                33.062660217285156,
+                33.1067008972168,
+                33.13764190673828,
+                33.16611862182617,
+                33.06568145751953,
+                33.1168212890625,
+                33.17127990722656,
+                33.10723876953125,
+                33.08597946166992,
+                33.10087966918945,
+                33.14656066894531,
+                33.12044143676758,
+                33.0723991394043,
+                33.11249923706055,
+                33.1823616027832,
+                33.117000579833984,
+                33.09123992919922,
+                33.09008026123047,
+                33.14860153198242,
+                33.11709976196289,
+                33.08607864379883,
+                33.10866165161133,
+                33.14146041870117,
+                33.1156005859375,
+                33.11082077026367,
+                33.10581970214844,
+                33.174339294433594,
+                33.122501373291016,
+                33.08440017700195,
+                33.112239837646484,
+                33.15140151977539,
+                33.11824035644531,
+                33.074581146240234,
+                33.096160888671875,
+                33.146240234375,
+                33.12350082397461,
+                33.060279846191406,
+                33.11568069458008,
+                33.144020080566406,
+                33.1309814453125,
+                33.06074142456055,
+                33.11296081542969,
+                33.154258728027344,
+                33.12977981567383,
+                33.08169937133789,
+                33.116119384765625,
+                33.16780090332031,
+                33.111778259277344,
+                33.06938171386719,
+                33.11445999145508,
+                33.14244079589844,
+                33.12049865722656,
+                33.07188034057617
+              ],
+              "group_sizes": [
+                100
+              ],
+              "sample_count": 100,
+              "min_ms": 33.059181213378906,
+              "max_ms": 33.1823616027832,
+              "p10_ms": 33.072151565551756,
+              "p90_ms": 33.15168724060059,
+              "center_ms": 33.112030029296875,
+              "statistic": "p50",
+              "sample_order": "recorded_sample",
+              "p50_ms": 33.112030029296875
+            },
+            "timing_status": "available",
+            "correctness_passed": true,
+            "latency_ms": 33.112030029296875,
+            "reference_latency_ms": null,
+            "reference_ms": null
+          },
+          "axes": {
+            "elapsed_s": 13128.444,
+            "tokens": 19446532,
+            "missing_responses": 6,
+            "disputed": false,
+            "tokens_complete": false
+          }
+        },
+        {
+          "apply": 9,
+          "native_index": 8,
+          "status": "running",
+          "started_at": null,
+          "ended_at": null,
+          "elapsed_seconds": null,
+          "reused_snapshots": 0,
+          "candidates": [],
+          "evaluations": 0,
           "infrastructure_errors": 0,
           "delivered": null
         }
@@ -3070,7 +3235,7 @@
       "aligned": {
         "schema_version": 1,
         "count": 26,
-        "excluded_count": 3,
+        "excluded_count": 4,
         "timing_statistic": "median",
         "points": [
           {
@@ -5032,6 +5197,26 @@
               "p50_ms": 33.112030029296875
             },
             "timing_status": "available"
+          },
+          {
+            "round": null,
+            "apply": 8,
+            "inner_sequence": 4,
+            "recorded_at": "2026-12-02T14:44:20.589039+00:00",
+            "status": "infrastructure_error",
+            "counted": false,
+            "accepted": false,
+            "latency_ms": null,
+            "best_ms": null,
+            "axes": {
+              "elapsed_s": 13093.961,
+              "tokens": 19294218,
+              "missing_responses": 6,
+              "disputed": false,
+              "tokens_complete": false
+            },
+            "timing": null,
+            "timing_status": "not_measured"
           }
         ]
       }
@@ -8617,7 +8802,7 @@
           "status": "running",
           "started_at": "2026-12-02T14:43:47.636862+00:00",
           "ended_at": null,
-          "elapsed_seconds": 300.00011909380555,
+          "elapsed_seconds": 600.0104825552553,
           "reused_snapshots": 0,
           "candidates": [
             {
@@ -8642,16 +8827,39 @@
               "reported_latency_ms": 21.25320053100586,
               "reported_reference_ms": 18.818039894104004,
               "reference_ms": null
+            },
+            {
+              "accepted": false,
+              "stage": "performance",
+              "timing": null,
+              "timing_status": "not_measured",
+              "correctness_passed": true,
+              "latency_ms": null,
+              "reference_latency_ms": null,
+              "sequence": 2,
+              "status": "failed",
+              "reused": false,
+              "recorded_at": "2026-12-02T14:47:58.791649+00:00",
+              "axes": {
+                "elapsed_s": 13124.217,
+                "tokens": 32104308,
+                "missing_responses": 2,
+                "disputed": false,
+                "tokens_complete": false
+              },
+              "reported_latency_ms": 39.474470138549805,
+              "reported_reference_ms": 18.78870964050293,
+              "reference_ms": null
             }
           ],
-          "evaluations": 1,
+          "evaluations": 2,
           "infrastructure_errors": 0,
           "delivered": null
         }
       ],
       "aligned": {
         "schema_version": 1,
-        "count": 40,
+        "count": 41,
         "excluded_count": 2,
         "timing_statistic": "median",
         "points": [
@@ -10984,6 +11192,26 @@
               "elapsed_s": 12739.606,
               "tokens": 31749915,
               "missing_responses": 1,
+              "disputed": false,
+              "tokens_complete": false
+            },
+            "timing": null,
+            "timing_status": "not_measured"
+          },
+          {
+            "round": 41,
+            "apply": 9,
+            "inner_sequence": 2,
+            "recorded_at": "2026-12-02T14:47:58.791649+00:00",
+            "status": "failed",
+            "counted": true,
+            "accepted": false,
+            "latency_ms": null,
+            "best_ms": 18.679059982299805,
+            "axes": {
+              "elapsed_s": 13124.217,
+              "tokens": 32104308,
+              "missing_responses": 2,
               "disputed": false,
               "tokens_complete": false
             },
@@ -14636,7 +14864,7 @@
           "status": "running",
           "started_at": "2026-12-02T14:45:07.348816+00:00",
           "ended_at": null,
-          "elapsed_seconds": 300.00007626228034,
+          "elapsed_seconds": 600.0065973866731,
           "reused_snapshots": 0,
           "candidates": [
             {
@@ -111067,7 +111295,7 @@
       "run_id": "upload-hel19-cbaacbbac14a77d61e6ca182"
     }
   ],
-  "updated_at": "2026-12-02T14:53:55.301561+00:00",
+  "updated_at": "2026-12-02T14:58:46.232907+00:00",
   "collaborator_measurements": [],
   "registered_sources": [],
   "slots": [
