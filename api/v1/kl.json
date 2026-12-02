@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_captured_at": "2026-12-02T22:50:19.785573+00:00",
+  "source_captured_at": "2026-12-02T22:53:42.394788+00:00",
   "queue_cards": [],
   "measurement": "per_run",
   "runs": [
@@ -67609,16 +67609,16 @@
       "queue_position": 7,
       "card_id": "TYSDC",
       "environment_name": "DevEnvC_TYSDC",
-      "status": "blocked",
-      "phase": "待对账",
+      "status": "complete",
+      "phase": "已完成",
       "budget": 10,
       "apply_timeout_seconds": 1800,
       "max_retries": 3,
       "evaluation_timeout_seconds": 1800,
       "valid_rounds": 10,
       "started_at": "2026-12-02T17:52:30.698152+00:00",
-      "finished_at": null,
-      "independently_complete": false,
+      "finished_at": "2026-12-02T22:49:05.852550+00:00",
+      "independently_complete": true,
       "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-Based/work",
       "applies": [
         {
@@ -82577,7 +82577,7 @@
           "status": "running",
           "started_at": "2026-12-02T22:40:17.161104+00:00",
           "ended_at": null,
-          "elapsed_seconds": 300.0000992640853,
+          "elapsed_seconds": 600.0044375155121,
           "reused_snapshots": 0,
           "candidates": [
             {
@@ -82602,17 +82602,38 @@
               "reported_latency_ms": 2.1989099979400635,
               "reported_reference_ms": 2.017650008201599,
               "reference_ms": null
+            },
+            {
+              "accepted": false,
+              "stage": "compile",
+              "timing": null,
+              "timing_status": "not_measured",
+              "correctness_passed": false,
+              "latency_ms": null,
+              "reference_latency_ms": null,
+              "sequence": 2,
+              "status": "infrastructure_error",
+              "reused": false,
+              "recorded_at": "2026-12-02T22:44:45.582865+00:00",
+              "axes": {
+                "elapsed_s": 5992.576,
+                "tokens": 18060560,
+                "missing_responses": 41,
+                "disputed": false,
+                "tokens_complete": false
+              },
+              "reference_ms": null
             }
           ],
           "evaluations": 1,
-          "infrastructure_errors": 0,
+          "infrastructure_errors": 1,
           "delivered": null
         }
       ],
       "aligned": {
         "schema_version": 1,
         "count": 24,
-        "excluded_count": 0,
+        "excluded_count": 1,
         "timing_statistic": "median",
         "points": [
           {
@@ -84014,6 +84035,26 @@
             },
             "timing": null,
             "timing_status": "not_measured"
+          },
+          {
+            "round": null,
+            "apply": 4,
+            "inner_sequence": 2,
+            "recorded_at": "2026-12-02T22:44:45.582865+00:00",
+            "status": "infrastructure_error",
+            "counted": false,
+            "accepted": false,
+            "latency_ms": null,
+            "best_ms": null,
+            "axes": {
+              "elapsed_s": 5992.576,
+              "tokens": 18060560,
+              "missing_responses": 41,
+              "disputed": false,
+              "tokens_complete": false
+            },
+            "timing": null,
+            "timing_status": "not_measured"
           }
         ]
       }
@@ -84073,7 +84114,21 @@
       "finished_at": null,
       "independently_complete": false,
       "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/sol-Mega/work",
-      "applies": [],
+      "applies": [
+        {
+          "apply": 1,
+          "native_index": 0,
+          "status": "running",
+          "started_at": null,
+          "ended_at": null,
+          "elapsed_seconds": null,
+          "reused_snapshots": 0,
+          "candidates": [],
+          "evaluations": 0,
+          "infrastructure_errors": 0,
+          "delivered": null
+        }
+      ],
       "aligned": {
         "schema_version": 1,
         "count": 0,
@@ -84092,20 +84147,34 @@
       "queue_group": "kl-20261202",
       "source_id": "kl-20261202",
       "queue_position": 11,
-      "card_id": null,
-      "environment_name": null,
-      "status": "waiting",
-      "phase": "等待调度",
+      "card_id": "TYSDC",
+      "environment_name": "DevEnvC_TYSDC",
+      "status": "running",
+      "phase": "优化中",
       "budget": 10,
       "apply_timeout_seconds": 1800,
       "max_retries": 3,
       "evaluation_timeout_seconds": 1800,
       "valid_rounds": 0,
-      "started_at": null,
+      "started_at": "2026-12-02T22:51:19.448085+00:00",
       "finished_at": null,
       "independently_complete": false,
-      "workspace_path": null,
-      "applies": [],
+      "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-MQA/work",
+      "applies": [
+        {
+          "apply": 1,
+          "native_index": 0,
+          "status": "running",
+          "started_at": null,
+          "ended_at": null,
+          "elapsed_seconds": null,
+          "reused_snapshots": 0,
+          "candidates": [],
+          "evaluations": 0,
+          "infrastructure_errors": 0,
+          "delivered": null
+        }
+      ],
       "aligned": {
         "schema_version": 1,
         "count": 0,
@@ -192968,6 +193037,13 @@
       "kind": "started"
     },
     {
+      "id": "kl-20261202-astra-based:completed:2026-12-02T22:49:05.852550+00:00",
+      "run_id": "kl-20261202-astra-based",
+      "dataset": "Based",
+      "at": "2026-12-02T22:49:05.852550+00:00",
+      "kind": "completed"
+    },
+    {
       "id": "kl-20261202-sol-based:started:2026-12-02T21:09:34.959129+00:00",
       "run_id": "kl-20261202-sol-based",
       "dataset": "Based",
@@ -192979,6 +193055,13 @@
       "run_id": "kl-20261202-sol-mega",
       "dataset": "Mega",
       "at": "2026-12-02T22:49:30.576679+00:00",
+      "kind": "started"
+    },
+    {
+      "id": "kl-20261202-astra-mqa:started:2026-12-02T22:51:19.448085+00:00",
+      "run_id": "kl-20261202-astra-mqa",
+      "dataset": "MQA",
+      "at": "2026-12-02T22:51:19.448085+00:00",
       "kind": "started"
     },
     {
@@ -193096,7 +193179,7 @@
       "run_id": "upload-hel19-cbaacbbac14a77d61e6ca182"
     }
   ],
-  "updated_at": "2026-12-02T22:50:19.785573+00:00",
+  "updated_at": "2026-12-02T22:53:42.394788+00:00",
   "collaborator_measurements": [],
   "registered_sources": [],
   "slots": [
