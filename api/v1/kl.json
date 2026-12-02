@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_captured_at": "2026-12-02T16:13:43.395351+00:00",
+  "source_captured_at": "2026-12-02T16:20:26.727993+00:00",
   "queue_cards": [],
   "measurement": "per_run",
   "runs": [
@@ -16,16 +16,16 @@
       "queue_position": 1,
       "card_id": "imkdG",
       "environment_name": "DevEnvC_imkdG",
-      "status": "blocked",
-      "phase": "待对账",
+      "status": "complete",
+      "phase": "已完成",
       "budget": 10,
       "apply_timeout_seconds": 1800,
       "max_retries": 3,
       "evaluation_timeout_seconds": 1800,
       "valid_rounds": 10,
       "started_at": "2026-12-02T11:12:20.878622+00:00",
-      "finished_at": null,
-      "independently_complete": false,
+      "finished_at": "2026-12-02T15:53:14.381840+00:00",
+      "independently_complete": true,
       "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-Sonny/work",
       "applies": [
         {
@@ -6535,16 +6535,16 @@
       "queue_position": 2,
       "card_id": "LxrgZ",
       "environment_name": "DevEnvC_LxrgZ",
-      "status": "blocked",
-      "phase": "待对账",
+      "status": "complete",
+      "phase": "已完成",
       "budget": 10,
       "apply_timeout_seconds": 1800,
       "max_retries": 3,
       "evaluation_timeout_seconds": 1800,
       "valid_rounds": 10,
       "started_at": "2026-12-02T11:12:19.946035+00:00",
-      "finished_at": null,
-      "independently_complete": false,
+      "finished_at": "2026-12-02T15:41:07.898060+00:00",
+      "independently_complete": true,
       "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/sol-Sonny/work",
       "applies": [
         {
@@ -18794,19 +18794,43 @@
           "apply": 9,
           "native_index": 8,
           "status": "running",
-          "started_at": null,
+          "started_at": "2026-12-02T16:13:16.094591+00:00",
           "ended_at": null,
-          "elapsed_seconds": null,
+          "elapsed_seconds": 300.002096677199,
           "reused_snapshots": 0,
-          "candidates": [],
-          "evaluations": 0,
+          "candidates": [
+            {
+              "accepted": false,
+              "stage": "performance",
+              "timing": null,
+              "timing_status": "not_measured",
+              "correctness_passed": true,
+              "latency_ms": null,
+              "reference_latency_ms": null,
+              "sequence": 1,
+              "status": "failed",
+              "reused": false,
+              "recorded_at": "2026-12-02T16:15:53.119286+00:00",
+              "axes": {
+                "elapsed_s": 17907.002,
+                "tokens": 23387443,
+                "missing_responses": 11,
+                "disputed": false,
+                "tokens_complete": false
+              },
+              "reported_latency_ms": 0.06938000023365021,
+              "reported_reference_ms": 0.06429000198841095,
+              "reference_ms": null
+            }
+          ],
+          "evaluations": 1,
           "infrastructure_errors": 0,
           "delivered": null
         }
       ],
       "aligned": {
         "schema_version": 1,
-        "count": 51,
+        "count": 52,
         "excluded_count": 3,
         "timing_statistic": "median",
         "points": [
@@ -22535,6 +22559,26 @@
               "p50_ms": 0.06695999950170517
             },
             "timing_status": "available"
+          },
+          {
+            "round": 52,
+            "apply": 9,
+            "inner_sequence": 1,
+            "recorded_at": "2026-12-02T16:15:53.119286+00:00",
+            "status": "failed",
+            "counted": true,
+            "accepted": false,
+            "latency_ms": null,
+            "best_ms": 0.06320999935269356,
+            "axes": {
+              "elapsed_s": 17907.002,
+              "tokens": 23387443,
+              "missing_responses": 11,
+              "disputed": false,
+              "tokens_complete": false
+            },
+            "timing": null,
+            "timing_status": "not_measured"
           }
         ]
       }
@@ -22549,19 +22593,19 @@
       "queue_group": "kl-20261202",
       "source_id": "kl-20261202",
       "queue_position": 4,
-      "card_id": null,
-      "environment_name": null,
-      "status": "waiting",
-      "phase": "等待调度",
+      "card_id": "imkdG",
+      "environment_name": "DevEnvC_imkdG",
+      "status": "running",
+      "phase": "优化中",
       "budget": 10,
       "apply_timeout_seconds": 1800,
       "max_retries": 3,
       "evaluation_timeout_seconds": 1800,
       "valid_rounds": 0,
-      "started_at": null,
+      "started_at": "2026-12-02T16:19:54.787414+00:00",
       "finished_at": null,
       "independently_complete": false,
-      "workspace_path": null,
+      "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/sol-GQA/work",
       "applies": [],
       "aligned": {
         "schema_version": 1,
@@ -22581,19 +22625,19 @@
       "queue_group": "kl-20261202",
       "source_id": "kl-20261202",
       "queue_position": 5,
-      "card_id": null,
-      "environment_name": null,
-      "status": "waiting",
-      "phase": "等待调度",
+      "card_id": "LxrgZ",
+      "environment_name": "DevEnvC_LxrgZ",
+      "status": "running",
+      "phase": "优化中",
       "budget": 10,
       "apply_timeout_seconds": 1800,
       "max_retries": 3,
       "evaluation_timeout_seconds": 1800,
       "valid_rounds": 0,
-      "started_at": null,
+      "started_at": "2026-12-02T16:19:43.719718+00:00",
       "finished_at": null,
       "independently_complete": false,
-      "workspace_path": null,
+      "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-GDN/work",
       "applies": [],
       "aligned": {
         "schema_version": 1,
@@ -129829,6 +129873,13 @@
       "kind": "started"
     },
     {
+      "id": "kl-20261202-astra-sonny:completed:2026-12-02T15:53:14.381840+00:00",
+      "run_id": "kl-20261202-astra-sonny",
+      "dataset": "Sonny",
+      "at": "2026-12-02T15:53:14.381840+00:00",
+      "kind": "completed"
+    },
+    {
       "id": "kl-20261202-sol-sonny:started:2026-12-02T11:12:19.946035+00:00",
       "run_id": "kl-20261202-sol-sonny",
       "dataset": "Sonny",
@@ -129836,10 +129887,31 @@
       "kind": "started"
     },
     {
+      "id": "kl-20261202-sol-sonny:completed:2026-12-02T15:41:07.898060+00:00",
+      "run_id": "kl-20261202-sol-sonny",
+      "dataset": "Sonny",
+      "at": "2026-12-02T15:41:07.898060+00:00",
+      "kind": "completed"
+    },
+    {
       "id": "kl-20261202-astra-gqa:started:2026-12-02T11:12:38.950917+00:00",
       "run_id": "kl-20261202-astra-gqa",
       "dataset": "GQA",
       "at": "2026-12-02T11:12:38.950917+00:00",
+      "kind": "started"
+    },
+    {
+      "id": "kl-20261202-sol-gqa:started:2026-12-02T16:19:54.787414+00:00",
+      "run_id": "kl-20261202-sol-gqa",
+      "dataset": "GQA",
+      "at": "2026-12-02T16:19:54.787414+00:00",
+      "kind": "started"
+    },
+    {
+      "id": "kl-20261202-astra-gdn:started:2026-12-02T16:19:43.719718+00:00",
+      "run_id": "kl-20261202-astra-gdn",
+      "dataset": "GDN",
+      "at": "2026-12-02T16:19:43.719718+00:00",
       "kind": "started"
     },
     {
@@ -129951,7 +130023,7 @@
       "run_id": "upload-hel19-cbaacbbac14a77d61e6ca182"
     }
   ],
-  "updated_at": "2026-12-02T16:13:43.395351+00:00",
+  "updated_at": "2026-12-02T16:20:26.727993+00:00",
   "collaborator_measurements": [],
   "registered_sources": [],
   "slots": [
