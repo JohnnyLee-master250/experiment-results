@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_captured_at": "2026-12-03T09:46:08.952922+00:00",
+  "source_captured_at": "2026-12-03T09:48:50.457572+00:00",
   "queue_cards": [],
   "measurement": "per_run",
   "runs": [
@@ -121576,8 +121576,8 @@
       "queue_position": 13,
       "card_id": "TYSDC",
       "environment_name": "DevEnvC_TYSDC",
-      "status": "paused",
-      "phase": "已暂停",
+      "status": "running",
+      "phase": "优化中",
       "budget": 10,
       "apply_timeout_seconds": 1800,
       "max_retries": 3,
@@ -122580,22 +122580,15 @@
         {
           "apply": 2,
           "native_index": 1,
-          "status": "paused",
+          "status": "running",
           "started_at": "2026-12-03T04:03:08.027408+00:00",
-          "ended_at": "2026-12-03T04:03:39.341997+00:00",
-          "elapsed_seconds": 31.31460559181869,
+          "ended_at": null,
+          "elapsed_seconds": null,
           "reused_snapshots": 0,
           "candidates": [],
           "evaluations": 0,
           "infrastructure_errors": 0,
-          "delivered": null,
-          "axes": {
-            "elapsed_s": 1747.047,
-            "tokens": 6264062,
-            "missing_responses": 1,
-            "disputed": false,
-            "tokens_complete": false
-          }
+          "delivered": null
         }
       ],
       "aligned": {
@@ -242753,6 +242746,53 @@
       "max_retries": 3
     },
     {
+      "id": "upload-hel19-75c5acd2393c0060e42f856d",
+      "source_id": "hel19-upload-v1",
+      "dataset": "FlashKDA",
+      "model": "Astra 6.2",
+      "model_id": "gpt-6.2-astra",
+      "method": "KL",
+      "method_version": "KL",
+      "effort": "high",
+      "budget": 10,
+      "status": "running",
+      "phase": "running",
+      "card_id": "A",
+      "environment_name": "A",
+      "queue_position": null,
+      "workspace_path": "/home/hel19/workspace/projects/agentic-kernel-migration/baselines-910C/klineage-910c/workspaces/opt/20261203T094536623042Z-gpt-high-flashkda-forward-sm90-b1-t8192-h96-d128-bf16-fp32-state",
+      "started_at": "2026-12-03T09:45:36.623042+00:00",
+      "finished_at": null,
+      "verified_at": null,
+      "independently_complete": false,
+      "edition": "collaborator-v1",
+      "queue_group": "hel19-upload-v1",
+      "external_source": true,
+      "cost": {},
+      "problem_id": "flashkda-forward-sm90",
+      "verification_id": null,
+      "independent_result": null,
+      "applies": [],
+      "aligned": {
+        "schema_version": 1,
+        "count": 0,
+        "excluded_count": 0,
+        "points": []
+      },
+      "valid_rounds": 0,
+      "reported_attempts": 0,
+      "apply_execution_count": 0,
+      "applies_delivered": 0,
+      "timing_statistic": "device_event",
+      "timing_label": "Device event",
+      "data_quality": {
+        "status": "reported"
+      },
+      "apply_timeout_seconds": 2700,
+      "evaluation_timeout_seconds": 2700,
+      "max_retries": 3
+    },
+    {
       "id": "upload-hel19-2644b756e63b69d117ff4b08",
       "source_id": "hel19-upload-v1",
       "dataset": "FlashKDA",
@@ -243104,13 +243144,19 @@
       "at": "2026-12-03T03:22:37.663180+00:00"
     },
     {
+      "id": "upload-hel19-75c5acd2393c0060e42f856d-8cbc420bd993fbbc",
+      "run_id": "upload-hel19-75c5acd2393c0060e42f856d",
+      "kind": "started",
+      "at": "2026-12-03T09:45:36.623042+00:00"
+    },
+    {
       "id": "upload-hel19-2644b756e63b69d117ff4b08-1b28a172004a9085",
       "run_id": "upload-hel19-2644b756e63b69d117ff4b08",
       "kind": "started",
       "at": "2026-12-03T06:54:43.802368+00:00"
     }
   ],
-  "updated_at": "2026-12-03T09:46:08.952922+00:00",
+  "updated_at": "2026-12-03T09:48:50.457572+00:00",
   "collaborator_measurements": [],
   "registered_sources": [],
   "slots": [
