@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_captured_at": "2026-12-03T12:09:27.334829+00:00",
+  "source_captured_at": "2026-12-03T12:13:43.123761+00:00",
   "queue_cards": [],
   "measurement": "per_run",
   "runs": [
@@ -139320,8 +139320,8 @@
           "status": "running",
           "started_at": "2026-12-03T11:42:30.688148+00:00",
           "ended_at": null,
-          "elapsed_seconds": 1500.0338315367699,
-          "reused_snapshots": 1,
+          "elapsed_seconds": 1800.0439907517284,
+          "reused_snapshots": 3,
           "candidates": [
             {
               "accepted": false,
@@ -139568,7 +139568,33 @@
               "reference_ms": null
             },
             {
+              "accepted": false,
+              "stage": "performance",
+              "timing": null,
+              "timing_status": "not_measured",
+              "correctness_passed": true,
+              "latency_ms": 1.8250300288200378,
+              "reference_latency_ms": 1.597469985485077,
               "sequence": 6,
+              "status": "failed",
+              "reused": false,
+              "recorded_at": "2026-12-03T11:56:57.792887+00:00",
+              "axes": {
+                "elapsed_s": 10326.753,
+                "tokens": 25153729,
+                "missing_responses": 2,
+                "disputed": false,
+                "tokens_complete": false
+              },
+              "counted": true,
+              "budget_reason": "candidate_p50",
+              "evaluation_round": 31,
+              "statistic": "p50",
+              "evaluation_id": "85b8695001f8e6d5e2a15c9a",
+              "reference_ms": 1.597469985485077
+            },
+            {
+              "sequence": 7,
               "status": "unknown",
               "accepted": false,
               "reused": false,
@@ -139580,20 +139606,6 @@
               "budget_reason": "attribution_pending",
               "evaluation_round": null,
               "evaluation_id": "392b4ffe3246ea69731e2c84"
-            },
-            {
-              "sequence": 7,
-              "status": "unknown",
-              "accepted": false,
-              "reused": false,
-              "recorded_at": "2026-12-03T11:56:57.793957+00:00",
-              "latency_ms": null,
-              "timing": null,
-              "stage": null,
-              "counted": false,
-              "budget_reason": "attribution_pending",
-              "evaluation_round": null,
-              "evaluation_id": "85b8695001f8e6d5e2a15c9a"
             },
             {
               "sequence": 8,
@@ -139610,16 +139622,16 @@
               "evaluation_id": "d63856dfb945c5c66f64c733"
             }
           ],
-          "evaluations": 4,
+          "evaluations": 5,
           "infrastructure_errors": 0,
           "delivered": null,
-          "attribution_pending": 4
+          "attribution_pending": 3
         }
       ],
       "aligned": {
         "schema_version": 1,
-        "count": 30,
-        "excluded_count": 10,
+        "count": 31,
+        "excluded_count": 9,
         "timing_statistic": "median",
         "points": [
           {
@@ -142221,25 +142233,37 @@
             "reference_ms": null
           },
           {
-            "sequence": 7,
-            "status": "unknown",
-            "accepted": false,
-            "reused": false,
-            "recorded_at": "2026-12-03T11:56:57.793957+00:00",
-            "latency_ms": null,
-            "timing": null,
-            "stage": null,
-            "counted": false,
-            "budget_reason": "attribution_pending",
-            "evaluation_round": null,
-            "round": null,
+            "round": 31,
             "apply": 6,
-            "inner_sequence": 7,
-            "best_ms": null,
-            "evaluation_id": "85b8695001f8e6d5e2a15c9a"
+            "inner_sequence": 6,
+            "recorded_at": "2026-12-03T11:56:57.792887+00:00",
+            "status": "failed",
+            "counted": true,
+            "accepted": false,
+            "latency_ms": 1.8250300288200378,
+            "best_ms": 1.5470600128173828,
+            "axes": {
+              "elapsed_s": 10326.753,
+              "tokens": 25153729,
+              "missing_responses": 2,
+              "disputed": false,
+              "tokens_complete": false
+            },
+            "timing": null,
+            "timing_status": "not_measured",
+            "stage": "performance",
+            "correctness_passed": true,
+            "reference_latency_ms": 1.597469985485077,
+            "sequence": 6,
+            "reused": false,
+            "budget_reason": "candidate_p50",
+            "evaluation_round": 31,
+            "statistic": "p50",
+            "evaluation_id": "85b8695001f8e6d5e2a15c9a",
+            "reference_ms": 1.597469985485077
           },
           {
-            "sequence": 6,
+            "sequence": 7,
             "status": "unknown",
             "accepted": false,
             "reused": false,
@@ -142252,7 +142276,7 @@
             "evaluation_round": null,
             "round": null,
             "apply": 6,
-            "inner_sequence": 6,
+            "inner_sequence": 7,
             "best_ms": null,
             "evaluation_id": "392b4ffe3246ea69731e2c84"
           },
@@ -142276,7 +142300,7 @@
           }
         ],
         "infrastructure_errors": 0,
-        "attribution_pending": 10,
+        "attribution_pending": 9,
         "reused_jobs": 0,
         "budget_definition": "candidate_job_evidence_v1"
       }
@@ -268000,7 +268024,7 @@
       "at": "2026-12-03T06:54:43.802368+00:00"
     }
   ],
-  "updated_at": "2026-12-03T12:09:27.334829+00:00",
+  "updated_at": "2026-12-03T12:13:43.123761+00:00",
   "collaborator_measurements": [],
   "registered_sources": [],
   "slots": [
