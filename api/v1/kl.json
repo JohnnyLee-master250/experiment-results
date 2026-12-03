@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_captured_at": "2026-12-03T09:48:50.457572+00:00",
+  "source_captured_at": "2026-12-03T09:53:47.627478+00:00",
   "queue_cards": [],
   "measurement": "per_run",
   "runs": [
@@ -94266,19 +94266,44 @@
           "apply": 5,
           "native_index": 4,
           "status": "running",
-          "started_at": null,
+          "started_at": "2026-12-03T09:44:26.761383+00:00",
           "ended_at": null,
-          "elapsed_seconds": null,
+          "elapsed_seconds": 300.0088490732014,
           "reused_snapshots": 0,
-          "candidates": [],
-          "evaluations": 0,
+          "candidates": [
+            {
+              "accepted": false,
+              "stage": "performance",
+              "timing": null,
+              "timing_status": "not_measured",
+              "correctness_passed": true,
+              "latency_ms": null,
+              "reference_latency_ms": null,
+              "sequence": 1,
+              "status": "failed",
+              "reused": false,
+              "recorded_at": "2026-12-03T09:49:02.926006+00:00",
+              "job_id": "f2ea94f3f3e0402d96f3eeff51627dc0",
+              "axes": {
+                "elapsed_s": 6984.405,
+                "tokens": 11275820,
+                "missing_responses": 3,
+                "disputed": false,
+                "tokens_complete": false
+              },
+              "reported_latency_ms": 0.07115999981760979,
+              "reported_reference_ms": 0.0657999999821186,
+              "reference_ms": null
+            }
+          ],
+          "evaluations": 1,
           "infrastructure_errors": 0,
           "delivered": null
         }
       ],
       "aligned": {
         "schema_version": 1,
-        "count": 26,
+        "count": 27,
         "excluded_count": 0,
         "timing_statistic": "median",
         "points": [
@@ -96871,6 +96896,26 @@
               "p50_ms": 0.07169000059366226
             },
             "timing_status": "available"
+          },
+          {
+            "round": 27,
+            "apply": 5,
+            "inner_sequence": 1,
+            "recorded_at": "2026-12-03T09:49:02.926006+00:00",
+            "status": "failed",
+            "counted": true,
+            "accepted": false,
+            "latency_ms": null,
+            "best_ms": 0.06153999827802181,
+            "axes": {
+              "elapsed_s": 6984.405,
+              "tokens": 11275820,
+              "missing_responses": 3,
+              "disputed": false,
+              "tokens_complete": false
+            },
+            "timing": null,
+            "timing_status": "not_measured"
           }
         ]
       }
@@ -122583,17 +122628,42 @@
           "status": "running",
           "started_at": "2026-12-03T04:03:08.027408+00:00",
           "ended_at": null,
-          "elapsed_seconds": null,
+          "elapsed_seconds": 331.314860554412,
           "reused_snapshots": 0,
-          "candidates": [],
-          "evaluations": 0,
+          "candidates": [
+            {
+              "accepted": false,
+              "stage": "performance",
+              "timing": null,
+              "timing_status": "not_measured",
+              "correctness_passed": true,
+              "latency_ms": null,
+              "reference_latency_ms": null,
+              "sequence": 1,
+              "status": "failed",
+              "reused": false,
+              "recorded_at": "2026-12-03T09:48:18.338791+00:00",
+              "job_id": "6bbc07d213da4080ab1350cf735eaaf1",
+              "axes": {
+                "elapsed_s": 22638.707,
+                "tokens": 6785149,
+                "missing_responses": 1,
+                "disputed": false,
+                "tokens_complete": false
+              },
+              "reported_latency_ms": 2.463639974594116,
+              "reported_reference_ms": 1.844849944114685,
+              "reference_ms": null
+            }
+          ],
+          "evaluations": 1,
           "infrastructure_errors": 0,
           "delivered": null
         }
       ],
       "aligned": {
         "schema_version": 1,
-        "count": 7,
+        "count": 8,
         "excluded_count": 0,
         "timing_statistic": "median",
         "points": [
@@ -123426,6 +123496,26 @@
               "p50_ms": 1.987999975681305
             },
             "timing_status": "available"
+          },
+          {
+            "round": 8,
+            "apply": 2,
+            "inner_sequence": 1,
+            "recorded_at": "2026-12-03T09:48:18.338791+00:00",
+            "status": "failed",
+            "counted": true,
+            "accepted": false,
+            "latency_ms": null,
+            "best_ms": 1.987999975681305,
+            "axes": {
+              "elapsed_s": 22638.707,
+              "tokens": 6785149,
+              "missing_responses": 1,
+              "disputed": false,
+              "tokens_complete": false
+            },
+            "timing": null,
+            "timing_status": "not_measured"
           }
         ]
       }
@@ -242746,6 +242836,67 @@
       "max_retries": 3
     },
     {
+      "id": "upload-hel19-ddfddba6a118c627d59f0944",
+      "source_id": "hel19-upload-v1",
+      "dataset": "FlashKDA",
+      "model": "Sol 6.2",
+      "model_id": "gpt-6.2-sol",
+      "method": "KL",
+      "method_version": "KL",
+      "effort": "medium",
+      "budget": 10,
+      "status": "running",
+      "phase": "running",
+      "card_id": "B",
+      "environment_name": "B",
+      "queue_position": null,
+      "workspace_path": null,
+      "started_at": "2026-12-03T09:45:24.740871+00:00",
+      "finished_at": null,
+      "verified_at": null,
+      "independently_complete": false,
+      "edition": "collaborator-v1",
+      "queue_group": "hel19-upload-v1",
+      "external_source": true,
+      "cost": {},
+      "problem_id": "flashkda-forward-sm90",
+      "verification_id": null,
+      "independent_result": null,
+      "applies": [
+        {
+          "native_index": 0,
+          "round": 1,
+          "status": "running",
+          "apply": 1,
+          "ended_at": null,
+          "axes": null,
+          "candidates": [],
+          "delivered": null,
+          "evaluations": 0,
+          "infrastructure_errors": 0,
+          "reused_snapshots": 0
+        }
+      ],
+      "aligned": {
+        "schema_version": 1,
+        "count": 0,
+        "excluded_count": 0,
+        "points": []
+      },
+      "valid_rounds": 0,
+      "reported_attempts": 0,
+      "apply_execution_count": 1,
+      "applies_delivered": 0,
+      "timing_statistic": "device_event",
+      "timing_label": "Device event",
+      "data_quality": {
+        "status": "reported"
+      },
+      "apply_timeout_seconds": null,
+      "evaluation_timeout_seconds": null,
+      "max_retries": null
+    },
+    {
       "id": "upload-hel19-75c5acd2393c0060e42f856d",
       "source_id": "hel19-upload-v1",
       "dataset": "FlashKDA",
@@ -242772,7 +242923,21 @@
       "problem_id": "flashkda-forward-sm90",
       "verification_id": null,
       "independent_result": null,
-      "applies": [],
+      "applies": [
+        {
+          "native_index": 0,
+          "round": 1,
+          "status": "running",
+          "apply": 1,
+          "ended_at": null,
+          "axes": null,
+          "candidates": [],
+          "delivered": null,
+          "evaluations": 0,
+          "infrastructure_errors": 0,
+          "reused_snapshots": 0
+        }
+      ],
       "aligned": {
         "schema_version": 1,
         "count": 0,
@@ -242781,7 +242946,7 @@
       },
       "valid_rounds": 0,
       "reported_attempts": 0,
-      "apply_execution_count": 0,
+      "apply_execution_count": 1,
       "applies_delivered": 0,
       "timing_statistic": "device_event",
       "timing_label": "Device event",
@@ -243144,6 +243309,12 @@
       "at": "2026-12-03T03:22:37.663180+00:00"
     },
     {
+      "id": "upload-hel19-ddfddba6a118c627d59f0944-95971fb03f8e7821",
+      "run_id": "upload-hel19-ddfddba6a118c627d59f0944",
+      "kind": "started",
+      "at": "2026-12-03T09:45:24.740871+00:00"
+    },
+    {
       "id": "upload-hel19-75c5acd2393c0060e42f856d-8cbc420bd993fbbc",
       "run_id": "upload-hel19-75c5acd2393c0060e42f856d",
       "kind": "started",
@@ -243156,7 +243327,7 @@
       "at": "2026-12-03T06:54:43.802368+00:00"
     }
   ],
-  "updated_at": "2026-12-03T09:48:50.457572+00:00",
+  "updated_at": "2026-12-03T09:53:47.627478+00:00",
   "collaborator_measurements": [],
   "registered_sources": [],
   "slots": [
