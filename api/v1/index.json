@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T08:44:37.159513+00:00",
-  "published_at": "2026-12-03T08:44:37.159513+00:00",
+  "updated_at": "2026-12-03T08:48:54.046505+00:00",
+  "published_at": "2026-12-03T08:48:54.046505+00:00",
   "refresh_seconds": 60,
   "counts": {
     "datasets": 10,
@@ -53,8 +53,8 @@
           "id": "kl-20261202-astra-mega",
           "model": "Astra 6.2",
           "effort": "high",
-          "status": "waiting",
-          "phase": "人工审核通过，等待从断点接续",
+          "status": "running",
+          "phase": "优化中",
           "card_id": "imkdG",
           "environment_name": "DevEnvC_imkdG",
           "queue_group": "kl-20261202",
@@ -67,10 +67,10 @@
           "method": "KL",
           "budget": 10,
           "method_version": "KL",
-          "reported_attempts": 1,
-          "current_apply": 2,
+          "reported_attempts": 2,
+          "current_apply": 3,
           "internal_round": 17,
-          "valid_rounds": 1
+          "valid_rounds": 2
         }
       ],
       "reason": "",
@@ -15416,49 +15416,49 @@
       "title": "FA forward",
       "suite": "sonny-mha-forward-rtx3090",
       "url": "sonny.json",
-      "updated_at": "2026-12-03T08:44:37.159513+00:00"
+      "updated_at": "2026-12-03T08:48:54.046505+00:00"
     },
     {
       "id": "GQA",
       "title": "GQA decode",
       "suite": "flashinfer-gqa-decode-a100",
       "url": "gqa.json",
-      "updated_at": "2026-12-03T08:44:37.159513+00:00"
+      "updated_at": "2026-12-03T08:48:54.046505+00:00"
     },
     {
       "id": "FA3",
       "title": "FA3 backward",
       "suite": "fa3-backward-sm90",
       "url": "fa3.json",
-      "updated_at": "2026-12-03T08:44:37.159513+00:00"
+      "updated_at": "2026-12-03T08:48:54.046505+00:00"
     },
     {
       "id": "GDN",
       "title": "GDN prefill",
       "suite": "gdn-prefill-sm100",
       "url": "gdn.json",
-      "updated_at": "2026-12-03T08:44:37.159513+00:00"
+      "updated_at": "2026-12-03T08:48:54.046505+00:00"
     },
     {
       "id": "Based",
       "title": "Based",
       "suite": "thunderkittens-based-h100",
       "url": "based.json",
-      "updated_at": "2026-12-03T08:44:37.159513+00:00"
+      "updated_at": "2026-12-03T08:48:54.046505+00:00"
     },
     {
       "id": "Mega",
       "title": "Mega mHC",
       "suite": "deepgemm-mega-mhc-sm100",
       "url": "mega.json",
-      "updated_at": "2026-12-03T08:44:37.159513+00:00"
+      "updated_at": "2026-12-03T08:48:54.046505+00:00"
     },
     {
       "id": "MQA",
       "title": "MQA",
       "suite": "deepgemm-mqa-h800",
       "url": "mqa.json",
-      "updated_at": "2026-12-03T08:44:37.159513+00:00"
+      "updated_at": "2026-12-03T08:48:54.046505+00:00"
     },
     {
       "id": "FlashMLA",
@@ -15468,21 +15468,21 @@
       "categories": [
         "kl"
       ],
-      "updated_at": "2026-12-03T08:44:37.159513+00:00"
+      "updated_at": "2026-12-03T08:48:54.046505+00:00"
     },
     {
       "id": "HSTU",
       "title": "HSTU",
       "suite": "hstu-silu-forward-sm90",
       "url": "hstu.json",
-      "updated_at": "2026-12-03T08:44:37.159513+00:00"
+      "updated_at": "2026-12-03T08:48:54.046505+00:00"
     },
     {
       "id": "FlashKDA",
       "title": "FlashKDA",
       "suite": "flashkda-forward-sm90",
       "url": "flashkda.json",
-      "updated_at": "2026-12-03T08:44:37.159513+00:00"
+      "updated_at": "2026-12-03T08:48:54.046505+00:00"
     }
   ],
   "running_runs": [],
@@ -15509,8 +15509,31 @@
   "kl": {
     "url": "kl.json",
     "run_count": 20,
-    "source_captured_at": "2026-12-03T08:28:38.600255+00:00",
+    "source_captured_at": "2026-12-03T08:48:54.046505+00:00",
     "running_runs": [
+      {
+        "id": "kl-20261202-astra-mega",
+        "model": "Astra 6.2",
+        "effort": "high",
+        "status": "running",
+        "phase": "优化中",
+        "card_id": "imkdG",
+        "environment_name": "DevEnvC_imkdG",
+        "queue_group": "kl-20261202",
+        "queue_position": 9,
+        "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-Mega/work",
+        "started_at": "2026-12-03T04:03:08.071471+00:00",
+        "finished_at": null,
+        "dataset": "Mega",
+        "category": "kl",
+        "method": "KL",
+        "budget": 10,
+        "method_version": "KL",
+        "reported_attempts": 2,
+        "current_apply": 3,
+        "internal_round": 17,
+        "valid_rounds": 2
+      },
       {
         "id": "upload-hel19-6851b725749cf0f61c562fdf",
         "model": "Astra 6.2",
@@ -15540,29 +15563,6 @@
         "id": "imkdG",
         "label": "imkdG",
         "runs": [
-          {
-            "id": "kl-20261202-astra-mega",
-            "model": "Astra 6.2",
-            "effort": "high",
-            "status": "waiting",
-            "phase": "人工审核通过，等待从断点接续",
-            "card_id": "imkdG",
-            "environment_name": "DevEnvC_imkdG",
-            "queue_group": "kl-20261202",
-            "queue_position": 9,
-            "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-Mega/work",
-            "started_at": "2026-12-03T04:03:08.071471+00:00",
-            "finished_at": null,
-            "dataset": "Mega",
-            "category": "kl",
-            "method": "KL",
-            "budget": 10,
-            "method_version": "KL",
-            "reported_attempts": 1,
-            "current_apply": 2,
-            "internal_round": 17,
-            "valid_rounds": 1
-          },
           {
             "id": "kl-20261202-astra-fa3",
             "model": "Astra 6.2",
@@ -15613,29 +15613,6 @@
       }
     ],
     "waiting_runs": [
-      {
-        "id": "kl-20261202-astra-mega",
-        "model": "Astra 6.2",
-        "effort": "high",
-        "status": "waiting",
-        "phase": "人工审核通过，等待从断点接续",
-        "card_id": "imkdG",
-        "environment_name": "DevEnvC_imkdG",
-        "queue_group": "kl-20261202",
-        "queue_position": 9,
-        "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-Mega/work",
-        "started_at": "2026-12-03T04:03:08.071471+00:00",
-        "finished_at": null,
-        "dataset": "Mega",
-        "category": "kl",
-        "method": "KL",
-        "budget": 10,
-        "method_version": "KL",
-        "reported_attempts": 1,
-        "current_apply": 2,
-        "internal_round": 17,
-        "valid_rounds": 1
-      },
       {
         "id": "kl-20261202-astra-fa3",
         "model": "Astra 6.2",
@@ -15688,8 +15665,8 @@
         "id": "kl-20261202-astra-mega",
         "model": "Astra 6.2",
         "effort": "high",
-        "status": "waiting",
-        "phase": "人工审核通过，等待从断点接续",
+        "status": "running",
+        "phase": "优化中",
         "card_id": "imkdG",
         "environment_name": "DevEnvC_imkdG",
         "queue_group": "kl-20261202",
@@ -15702,10 +15679,10 @@
         "method": "KL",
         "budget": 10,
         "method_version": "KL",
-        "reported_attempts": 1,
-        "current_apply": 2,
+        "reported_attempts": 2,
+        "current_apply": 3,
         "internal_round": 17,
-        "valid_rounds": 1,
+        "valid_rounds": 2,
         "position": 9
       },
       {
@@ -19187,29 +19164,6 @@
       "label": "imkdG",
       "runs": [
         {
-          "id": "kl-20261202-astra-mega",
-          "model": "Astra 6.2",
-          "effort": "high",
-          "status": "waiting",
-          "phase": "人工审核通过，等待从断点接续",
-          "card_id": "imkdG",
-          "environment_name": "DevEnvC_imkdG",
-          "queue_group": "kl-20261202",
-          "queue_position": 9,
-          "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-Mega/work",
-          "started_at": "2026-12-03T04:03:08.071471+00:00",
-          "finished_at": null,
-          "dataset": "Mega",
-          "category": "kl",
-          "method": "KL",
-          "budget": 10,
-          "method_version": "KL",
-          "reported_attempts": 1,
-          "current_apply": 2,
-          "internal_round": 17,
-          "valid_rounds": 1
-        },
-        {
           "id": "kl-20261202-astra-fa3",
           "model": "Astra 6.2",
           "effort": "high",
@@ -19259,29 +19213,6 @@
     }
   ],
   "waiting_runs": [
-    {
-      "id": "kl-20261202-astra-mega",
-      "model": "Astra 6.2",
-      "effort": "high",
-      "status": "waiting",
-      "phase": "人工审核通过，等待从断点接续",
-      "card_id": "imkdG",
-      "environment_name": "DevEnvC_imkdG",
-      "queue_group": "kl-20261202",
-      "queue_position": 9,
-      "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-Mega/work",
-      "started_at": "2026-12-03T04:03:08.071471+00:00",
-      "finished_at": null,
-      "dataset": "Mega",
-      "category": "kl",
-      "method": "KL",
-      "budget": 10,
-      "method_version": "KL",
-      "reported_attempts": 1,
-      "current_apply": 2,
-      "internal_round": 17,
-      "valid_rounds": 1
-    },
     {
       "id": "kl-20261202-astra-fa3",
       "model": "Astra 6.2",
@@ -20930,7 +20861,7 @@
   "frontend_version": "current-layout-20261127",
   "workspaces": {
     "schema_version": 1,
-    "updated_at": "2026-12-03T08:44:37.159513+00:00",
+    "updated_at": "2026-12-03T08:48:54.046505+00:00",
     "rows": [
       {
         "id": "kl-20261202-astra-sonny",
@@ -21059,7 +20990,7 @@
         "method_version": "KL",
         "model": "Astra 6.2",
         "effort": "high",
-        "status": "waiting",
+        "status": "running",
         "started_at": "2026-12-03T04:03:08.071471+00:00",
         "finished_at": null,
         "verified_at": null,
