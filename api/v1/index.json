@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T09:38:43.925593+00:00",
-  "published_at": "2026-12-03T09:38:43.925593+00:00",
+  "updated_at": "2026-12-03T09:46:08.952922+00:00",
+  "published_at": "2026-12-03T09:46:08.952922+00:00",
   "refresh_seconds": 60,
   "counts": {
     "datasets": 10,
     "runs_with_records": 148,
-    "saved_records": 7807,
-    "performance_samples": 612060
+    "saved_records": 7811,
+    "performance_samples": 612260
   },
   "update_cadence_minutes": 5,
   "next_update_estimated_at": null,
@@ -67,10 +67,10 @@
           "method": "KL",
           "budget": 10,
           "method_version": "KL",
-          "reported_attempts": 3,
-          "current_apply": 4,
-          "internal_round": 24,
-          "valid_rounds": 3
+          "reported_attempts": 4,
+          "current_apply": 5,
+          "internal_round": 26,
+          "valid_rounds": 4
         }
       ],
       "reason": "",
@@ -117,8 +117,8 @@
           "id": "kl-20261202-astra-fa3",
           "model": "Astra 6.2",
           "effort": "high",
-          "status": "waiting",
-          "phase": "人工审核通过，等待从断点接续",
+          "status": "paused",
+          "phase": "已暂停",
           "card_id": "TYSDC",
           "environment_name": "DevEnvC_TYSDC",
           "queue_group": "kl-20261202",
@@ -15416,49 +15416,49 @@
       "title": "FA forward",
       "suite": "sonny-mha-forward-rtx3090",
       "url": "sonny.json",
-      "updated_at": "2026-12-03T09:38:43.925593+00:00"
+      "updated_at": "2026-12-03T09:46:08.952922+00:00"
     },
     {
       "id": "GQA",
       "title": "GQA decode",
       "suite": "flashinfer-gqa-decode-a100",
       "url": "gqa.json",
-      "updated_at": "2026-12-03T09:38:43.925593+00:00"
+      "updated_at": "2026-12-03T09:46:08.952922+00:00"
     },
     {
       "id": "FA3",
       "title": "FA3 backward",
       "suite": "fa3-backward-sm90",
       "url": "fa3.json",
-      "updated_at": "2026-12-03T09:38:43.925593+00:00"
+      "updated_at": "2026-12-03T09:46:08.952922+00:00"
     },
     {
       "id": "GDN",
       "title": "GDN prefill",
       "suite": "gdn-prefill-sm100",
       "url": "gdn.json",
-      "updated_at": "2026-12-03T09:38:43.925593+00:00"
+      "updated_at": "2026-12-03T09:46:08.952922+00:00"
     },
     {
       "id": "Based",
       "title": "Based",
       "suite": "thunderkittens-based-h100",
       "url": "based.json",
-      "updated_at": "2026-12-03T09:38:43.925593+00:00"
+      "updated_at": "2026-12-03T09:46:08.952922+00:00"
     },
     {
       "id": "Mega",
       "title": "Mega mHC",
       "suite": "deepgemm-mega-mhc-sm100",
       "url": "mega.json",
-      "updated_at": "2026-12-03T09:38:43.925593+00:00"
+      "updated_at": "2026-12-03T09:46:08.952922+00:00"
     },
     {
       "id": "MQA",
       "title": "MQA",
       "suite": "deepgemm-mqa-h800",
       "url": "mqa.json",
-      "updated_at": "2026-12-03T09:38:43.925593+00:00"
+      "updated_at": "2026-12-03T09:46:08.952922+00:00"
     },
     {
       "id": "FlashMLA",
@@ -15468,21 +15468,21 @@
       "categories": [
         "kl"
       ],
-      "updated_at": "2026-12-03T09:38:43.925593+00:00"
+      "updated_at": "2026-12-03T09:46:08.952922+00:00"
     },
     {
       "id": "HSTU",
       "title": "HSTU",
       "suite": "hstu-silu-forward-sm90",
       "url": "hstu.json",
-      "updated_at": "2026-12-03T09:38:43.925593+00:00"
+      "updated_at": "2026-12-03T09:46:08.952922+00:00"
     },
     {
       "id": "FlashKDA",
       "title": "FlashKDA",
       "suite": "flashkda-forward-sm90",
       "url": "flashkda.json",
-      "updated_at": "2026-12-03T09:38:43.925593+00:00"
+      "updated_at": "2026-12-03T09:46:08.952922+00:00"
     }
   ],
   "running_runs": [],
@@ -15509,7 +15509,7 @@
   "kl": {
     "url": "kl.json",
     "run_count": 20,
-    "source_captured_at": "2026-12-03T09:38:43.925593+00:00",
+    "source_captured_at": "2026-12-03T09:46:08.952922+00:00",
     "running_runs": [
       {
         "id": "kl-20261202-astra-mega",
@@ -15529,42 +15529,13 @@
         "method": "KL",
         "budget": 10,
         "method_version": "KL",
-        "reported_attempts": 3,
-        "current_apply": 4,
-        "internal_round": 24,
-        "valid_rounds": 3
+        "reported_attempts": 4,
+        "current_apply": 5,
+        "internal_round": 26,
+        "valid_rounds": 4
       }
     ],
     "waiting_cards": [
-      {
-        "id": "TYSDC",
-        "label": "TYSDC",
-        "runs": [
-          {
-            "id": "kl-20261202-astra-fa3",
-            "model": "Astra 6.2",
-            "effort": "high",
-            "status": "waiting",
-            "phase": "人工审核通过，等待从断点接续",
-            "card_id": "TYSDC",
-            "environment_name": "DevEnvC_TYSDC",
-            "queue_group": "kl-20261202",
-            "queue_position": 13,
-            "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-FA3/work",
-            "started_at": "2026-12-03T03:32:38.510990+00:00",
-            "finished_at": null,
-            "dataset": "FA3",
-            "category": "kl",
-            "method": "KL",
-            "budget": 10,
-            "method_version": "KL",
-            "reported_attempts": 1,
-            "current_apply": 2,
-            "internal_round": 7,
-            "valid_rounds": 1
-          }
-        ]
-      },
       {
         "id": "imkdG",
         "label": "imkdG",
@@ -15596,29 +15567,6 @@
       }
     ],
     "waiting_runs": [
-      {
-        "id": "kl-20261202-astra-fa3",
-        "model": "Astra 6.2",
-        "effort": "high",
-        "status": "waiting",
-        "phase": "人工审核通过，等待从断点接续",
-        "card_id": "TYSDC",
-        "environment_name": "DevEnvC_TYSDC",
-        "queue_group": "kl-20261202",
-        "queue_position": 13,
-        "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-FA3/work",
-        "started_at": "2026-12-03T03:32:38.510990+00:00",
-        "finished_at": null,
-        "dataset": "FA3",
-        "category": "kl",
-        "method": "KL",
-        "budget": 10,
-        "method_version": "KL",
-        "reported_attempts": 1,
-        "current_apply": 2,
-        "internal_round": 7,
-        "valid_rounds": 1
-      },
       {
         "id": "kl-20261202-sol-fa3",
         "model": "Sol 6.2",
@@ -15662,35 +15610,11 @@
         "method": "KL",
         "budget": 10,
         "method_version": "KL",
-        "reported_attempts": 3,
-        "current_apply": 4,
-        "internal_round": 24,
-        "valid_rounds": 3,
+        "reported_attempts": 4,
+        "current_apply": 5,
+        "internal_round": 26,
+        "valid_rounds": 4,
         "position": 9
-      },
-      {
-        "id": "kl-20261202-astra-fa3",
-        "model": "Astra 6.2",
-        "effort": "high",
-        "status": "waiting",
-        "phase": "人工审核通过，等待从断点接续",
-        "card_id": "TYSDC",
-        "environment_name": "DevEnvC_TYSDC",
-        "queue_group": "kl-20261202",
-        "queue_position": 13,
-        "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-FA3/work",
-        "started_at": "2026-12-03T03:32:38.510990+00:00",
-        "finished_at": null,
-        "dataset": "FA3",
-        "category": "kl",
-        "method": "KL",
-        "budget": 10,
-        "method_version": "KL",
-        "reported_attempts": 1,
-        "current_apply": 2,
-        "internal_round": 7,
-        "valid_rounds": 1,
-        "position": 13
       },
       {
         "id": "kl-20261202-sol-fa3",
@@ -19143,35 +19067,6 @@
   "bv_resources": [],
   "waiting_cards": [
     {
-      "id": "TYSDC",
-      "label": "TYSDC",
-      "runs": [
-        {
-          "id": "kl-20261202-astra-fa3",
-          "model": "Astra 6.2",
-          "effort": "high",
-          "status": "waiting",
-          "phase": "人工审核通过，等待从断点接续",
-          "card_id": "TYSDC",
-          "environment_name": "DevEnvC_TYSDC",
-          "queue_group": "kl-20261202",
-          "queue_position": 13,
-          "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-FA3/work",
-          "started_at": "2026-12-03T03:32:38.510990+00:00",
-          "finished_at": null,
-          "dataset": "FA3",
-          "category": "kl",
-          "method": "KL",
-          "budget": 10,
-          "method_version": "KL",
-          "reported_attempts": 1,
-          "current_apply": 2,
-          "internal_round": 7,
-          "valid_rounds": 1
-        }
-      ]
-    },
-    {
       "id": "imkdG",
       "label": "imkdG",
       "runs": [
@@ -19202,29 +19097,6 @@
     }
   ],
   "waiting_runs": [
-    {
-      "id": "kl-20261202-astra-fa3",
-      "model": "Astra 6.2",
-      "effort": "high",
-      "status": "waiting",
-      "phase": "人工审核通过，等待从断点接续",
-      "card_id": "TYSDC",
-      "environment_name": "DevEnvC_TYSDC",
-      "queue_group": "kl-20261202",
-      "queue_position": 13,
-      "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-FA3/work",
-      "started_at": "2026-12-03T03:32:38.510990+00:00",
-      "finished_at": null,
-      "dataset": "FA3",
-      "category": "kl",
-      "method": "KL",
-      "budget": 10,
-      "method_version": "KL",
-      "reported_attempts": 1,
-      "current_apply": 2,
-      "internal_round": 7,
-      "valid_rounds": 1
-    },
     {
       "id": "kl-20261202-sol-fa3",
       "model": "Sol 6.2",
@@ -19272,6 +19144,29 @@
       "current_apply": 3,
       "internal_round": 9,
       "valid_rounds": 2
+    },
+    {
+      "id": "kl-20261202-astra-fa3",
+      "model": "Astra 6.2",
+      "effort": "high",
+      "status": "paused",
+      "phase": "已暂停",
+      "card_id": "TYSDC",
+      "environment_name": "DevEnvC_TYSDC",
+      "queue_group": "kl-20261202",
+      "queue_position": 13,
+      "workspace_path": "/home/lbh24/codex-workspace/kl-astra-sol-seven-20261202/runs/astra-FA3/work",
+      "started_at": "2026-12-03T03:32:38.510990+00:00",
+      "finished_at": null,
+      "dataset": "FA3",
+      "category": "kl",
+      "method": "KL",
+      "budget": 10,
+      "method_version": "KL",
+      "reported_attempts": 1,
+      "current_apply": 2,
+      "internal_round": 7,
+      "valid_rounds": 1
     },
     {
       "id": "upload-hel19-6851b725749cf0f61c562fdf",
@@ -20873,7 +20768,7 @@
   "frontend_version": "current-layout-20261127",
   "workspaces": {
     "schema_version": 1,
-    "updated_at": "2026-12-03T09:38:43.925593+00:00",
+    "updated_at": "2026-12-03T09:46:08.952922+00:00",
     "rows": [
       {
         "id": "kl-20261202-astra-sonny",
@@ -21062,7 +20957,7 @@
         "method_version": "KL",
         "model": "Astra 6.2",
         "effort": "high",
-        "status": "waiting",
+        "status": "paused",
         "started_at": "2026-12-03T03:32:38.510990+00:00",
         "finished_at": null,
         "verified_at": null,
@@ -24892,7 +24787,7 @@
       "tasks": 19,
       "running": 1,
       "complete": 0,
-      "evaluations": 1184
+      "evaluations": 1186
     },
     "running_runs": [
       {
@@ -24921,7 +24816,7 @@
       }
     ],
     "paused": false,
-    "captured_at": "2026-12-03T09:15:06.061675+00:00",
+    "captured_at": "2026-12-03T09:46:08.952922+00:00",
     "windows_url": "cannbot-windows.json"
   },
   "collaborators": {
