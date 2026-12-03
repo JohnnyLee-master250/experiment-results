@@ -328,7 +328,7 @@ function betaSyncSliders(){
 function betaHighlightCurves(){
 
  const scope=betaPreview?.scope,root=!scope?null:scope==='bv'?$('#bv-panel'):scope==='kl'?$('#kl-body'):$(scope);
- const selector=scope==='kl'?'path[data-chart-key="kl-best"],path[data-chart-key="kl-measurements"],path[data-run]':'path[data-run],path[data-aligned-curve]';
+ const selector=scope==='kl'?'path[data-chart-key="kl-measurements"],path[data-run]':'path[data-run],path[data-aligned-curve]';
  const paths=root?[...root.querySelectorAll(selector)].filter(p=>scope==='kl'?betaPreview.ids.includes(klRun?.id):betaPreview.ids.includes(p.dataset.run||p.dataset.alignedCurve)):[];
  const emphasized=new Set(paths);
  $$('[data-beta-glint]').forEach(e=>{if(!emphasized.has(e._curveSource)||e.parentNode!==e._curveSource?.parentNode)e.remove();});
