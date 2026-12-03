@@ -652,7 +652,7 @@ const ComparisonModel=(()=>{
  const version=r=>r.method==='KL'?'KL':r.method_version||(/^B[0-3]$/.test(r.method)?r.method+'-r1':r.method==='V0'?'V0-r2':r.method);
  const key=r=>[r.model,r.effort||'',version(r)].join('|');
  const supported=r=>r.method==='KL'||r.method==='CAKE'||showBVRun(r);
- const points=r=>r.method==='CAKE'?(r.evaluations||[]).filter(p=>p.counted!==false&&Number.isInteger(p.evaluation_index)&&Number.isInteger(p.round)).map(p=>({round:p.evaluation_index,latency:p.eligible!==false&&p.outcome==='passed'?p.latency_ms:null})):r.method==='KL'?(r.aligned?.points||[]).filter(p=>p.counted).map(p=>({round:p.round,latency:p.accepted&&p.status==='passed'?p.latency_ms:null})): (r.search||[]).map(p=>({round:p.round,latency:p.status==='passed'?p.timing?.p50_ms:null}));
+ const points=r=>r.method==='CAKE'?(r.evaluations||[]).filter(p=>p.counted!==false&&Number.isInteger(p.evaluation_index)&&Number.isInteger(p.round)).map(p=>({round:p.evaluation_index,latency:p.eligible!==false&&p.outcome==='passed'?p.latency_ms:null})):r.method==='KL'?(r.aligned?.points||[]).filter(p=>p.counted).map(p=>({round:p.round,latency:p.budget_reason?klBudgetLatency(p):(p.accepted&&p.status==='passed'?p.latency_ms:null)})): (r.search||[]).map(p=>({round:p.round,latency:p.status==='passed'?p.timing?.p50_ms:null}));
  const display=r=>{const v=version(r);return r.model!=='Astra 6.2'&&/^B\d-r\d+$/.test(v)?v.split('-r')[0]:v;};
  function measure(r,n){
   if(!r)return {value:null,state:'不适用',coverage:0};
@@ -745,9 +745,9 @@ function generationMeasurement(runs,cutoff){
   for(const p of kl?(run.aligned?.points||[]):(run.search||[])){
    if(!Number.isInteger(p.round)||p.round<1||p.round>cutoff||(kl?!p.counted:p.role!=='candidate'))continue;
    coverage=Math.max(coverage,p.round);
-   if(p.status!=='passed'||(kl&&!p.accepted))continue;
+   if(kl&&p.budget_reason?klBudgetLatency(p)==null:(p.status!=='passed'||(kl&&!p.accepted)))continue;
    const t=p.timing||{};
-   let value=t.p50_ms;
+   let value=kl&&p.budget_reason?klBudgetLatency(p):t.p50_ms;
    if(!(Number.isFinite(value)&&value>0)){
     const samples=t.samples_ms||p.samples_ms||[];
     if(!samples.length||!samples.every(x=>Number.isFinite(x)&&x>0))continue;

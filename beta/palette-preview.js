@@ -18,7 +18,7 @@ const palettePreview=(()=>{
      const [bv,kl,cake]=await Promise.all(['gqa','kl','cannbot'].map(json));
      runs=[
        ...bv.runs.filter(r=>r.edition==='bv-20261126').map(r=>series(r.model,r.method,r.search.filter(p=>p.status==='passed').map(p=>[p.round,p.timing?.p50_ms]))),
-       ...kl.runs.filter(r=>r.dataset==='GQA').map(r=>series(r.model,'KL',(r.aligned?.points||[]).filter(p=>p.counted&&p.accepted&&p.status==='passed').map(p=>[p.round,p.latency_ms]))),
+       ...kl.runs.filter(r=>r.dataset==='GQA').map(r=>series(r.model,'KL',(r.aligned?.points||[]).filter(p=>p.counted&&(p.budget_reason?p.budget_reason==='candidate_p50':p.accepted&&p.status==='passed')).map(p=>[p.round,p.latency_ms]))),
        ...cake.runs.filter(r=>r.dataset==='GQA').map(r=>series(r.model,'CAKE',(r.evaluations||[]).filter(p=>p.counted!==false&&p.eligible!==false&&p.outcome==='passed').map(p=>[p.evaluation_index,p.latency_ms])))
      ].filter(r=>r.points.length&&models.includes(r.model)&&methods.includes(r.method));
      status='ready';

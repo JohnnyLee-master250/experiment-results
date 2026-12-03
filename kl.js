@@ -11,6 +11,14 @@ function selectKLRun(id){
  klRunChoices.set(datasetId,id);klApply=klRun.applies.at(-1)?.apply??null;
  const url=new URL(location);url.searchParams.set('run',id);url.searchParams.delete('apply');history.replaceState(null,'',url);renderKL();
 }
+function klBudgetLatency(point){
+ if(point.budget_reason)return point.budget_reason==='candidate_p50'?point.latency_ms:null;
+ return point.accepted&&point.eligible!==false?point.latency_ms:null;
+}
+function klBudgetLabel(point){
+ const labels={candidate_p50:'计入 · 候选 P50',candidate_output_mismatch:'计入 · 候选输出错误',candidate_source_diagnostic:'计入 · 候选源码诊断',infrastructure_error:'排除 · 基础设施错误',attribution_pending:'排除 · 归因未定',reused:'复用，不新增评测'};
+ return labels[point.budget_reason]||(point.reused?'复用，不新增评测':'新记录');
+}
 function klAxisAnnotations(run){
  const applies=new Map(),candidates=new Map();
  if(!run?.aligned)return {applies,candidates};
@@ -21,7 +29,7 @@ function klAxisAnnotations(run){
   if(ordered.length&&ordered.every(c=>c.recorded_at))ordered.sort((a,b)=>Date.parse(a.recorded_at)-Date.parse(b.recorded_at)||a.sequence-b.sequence);
   for(const c of ordered){
    const p=aligned.get(`${a.apply}:${c.sequence}`);
-   if(p?.counted)round=p.round;
+   if(p?.counted)round=Math.max(round,p.round);
    ticks.set(c.sequence,{text:`${c.sequence}(r${round})`,detail:`内部候选 ${c.sequence} · 累计 r${round}${c.reused?' · 复用，不增加轮次':!p?.counted?' · 本条不计轮次':''}`});
   }
   candidates.set(a.apply,ticks);
@@ -145,7 +153,7 @@ function renderKL(){
  let provenance=$('#kl-source-details');if(!provenance){provenance=document.createElement('details');provenance.id='kl-source-details';provenance.className='data-section';$('#kl-body').append(provenance);}provenance.hidden=!r.external_source;if(r.external_source){provenance.innerHTML=`<summary>来源与计时</summary><div class="table-wrap"><p>${esc(r.model_id)} · ${esc(r.method_version)} · ${esc([...new Set((r.aligned?.points||[]).filter(p=>p.accepted).map(p=>p.protocol==='device_event_reported'?'协议未知':p.protocol||'协议未知'))].join(' / '))}</p><p>${r.apply_execution_count} 次执行 · ${r.applies_delivered} 次交付 · ${r.aligned.count} 次有效评测</p><p>Apply 图显示交付结果；候选图保留每次评测。累计时间取自运行成本记录 · ${r.data_quality?.missing_token_calls??"未知"} 次调用缺 token 总量</p><p>${r.independently_complete?'独立验收已记录':'独立验收未记录'} · 卡号映射未核验 · 工作区路径未公开</p><p>${esc(r.comparison_note)}</p></div>`;}
  $('#kl-state').textContent=`${r.model} / ${r.effort} · ${klStatus(r.status)} · ${'P50'}`;
  $('#kl-budget').textContent=`${r.valid_rounds!=null?'有效':'已交付'} ${done} / ${r.budget} Apply · 每 Apply ${r.apply_timeout_seconds==null?'未知':r.apply_timeout_seconds/60} 分钟 · 额外重试 ${r.max_retries??'未知'} · 单次评测/诊断 ${r.evaluation_timeout_seconds==null?'未知':r.evaluation_timeout_seconds/60} 分钟`;
- $('#kl-run-info').textContent=`开始 ${date(r.started_at)} · ${r.independently_complete?'独立完成':'结束'} ${date(r.finished_at)} · 候选评测 ${r.applies.reduce((n,a)=>n+a.evaluations,0)} 次`;
+ $('#kl-run-info').textContent=`开始 ${date(r.started_at)} · ${r.independently_complete?'独立完成':'结束'} ${date(r.finished_at)} · 候选评测 ${r.applies.reduce((n,a)=>n+a.evaluations,0)} 次${r.aligned?.budget_definition?` · 基础设施错误 ${r.aligned.infrastructure_errors} 次 · 归因未定 ${r.aligned.attribution_pending} 次`:''}`;
  $('#kl-apply').innerHTML=r.applies.map(a=>`<option value="${a.apply}" ${a.apply===klApply?'selected':''}>Apply ${a.apply} · ${a.round_outcome==='attribution_pending'?'待归因':klStatus(a.status)}${a.delivery_number?' · 第 '+a.delivery_number+' 次交付':''}</option>`).join('')||'<option value="">暂无 Apply</option>';
  $('#kl-apply').disabled=!r.applies.length;$('#kl-apply').value=klApply==null?'':String(klApply);$('#kl-apply').onchange=e=>selectApply(e.target.value);
  let best=null;const points=r.applies.map(a=>{const v=a.delivered?.accepted?a.delivered.latency_ms:null;if(v!=null)best=best==null?v:Math.min(best,v);return {x:a.apply,y:v,best,protocol:a.delivered?.protocol,status:a.status,timing:a.delivered?.timing,measurement:measurementInfo({...r,method:'KL'},{apply:a.apply,round:Math.max(0,...(r.aligned?.points||[]).filter(p=>p.counted&&p.apply<=a.apply).map(p=>p.round)),y:v,timing:a.delivered?.timing,protocol:a.delivered?.protocol}),axes:a.axes};});
@@ -153,14 +161,17 @@ function renderKL(){
  klChart('#kl-overview',points,r.external_source?'Apply 执行序号':'Apply',Math.max(r.budget||0,...r.applies.map(a=>a.apply)),true,axes.applies);
  for(const which of ['overview','candidates'])chartResetButton($('#kl-'+which),'kl-'+which,()=>{clearCostWindows('kl');if(which==='candidates')klApply=klRun.applies.at(-1)?.apply??null;renderKL();});
  const a=r.applies.find(a=>a.apply===klApply),inner=a?.candidates||[];best=null;
- klChart('#kl-candidates',inner.map(c=>{const v=(r.valid_rounds!=null?c.accepted:c.correctness_passed)?c.latency_ms:null;if(c.accepted&&v!=null)best=best==null?v:Math.min(best,v);return {...c,x:c.sequence,y:v,best,timing:c.timing,measurement:measurementInfo({...r,method:'KL'},{apply:klApply,inner_sequence:c.sequence,round:r.aligned?.points.find(p=>p.apply===klApply&&p.inner_sequence===c.sequence)?.round,y:v,timing:c.timing,protocol:c.protocol}),axes:c.axes,eligible:c.accepted,status:c.status};}),'内部候选序号',Math.max(2,inner.length),false,axes.candidates.get(klApply));
- $('#kl-inner-status').textContent=a?`${a.round_outcome==='attribution_pending'?'待归因':klStatus(a.status)} · 已用 ${(a.elapsed_seconds??a.elapsed_s)==null?'未知':fmt((a.elapsed_seconds??a.elapsed_s)/60,1)+' 分钟'} · ${a.evaluations} 次评测 · ${a.infrastructure_errors??"未知"} 次基础设施异常 · ${a.reused_snapshots??"未知"} 份结果复用快照`:'尚未启动；候选次数没有预设上限，受 Apply 时限约束。';
- $('#kl-candidate-rows').innerHTML=inner.map(c=>`<tr><td>${c.sequence}</td><td>${klStatus(c.status)}</td><td>${({compile:'编译失败',correctness:'正确性失败',performance:'正确，未过性能门槛'})[c.stage]||'—'}</td><td>${c.accepted?'通过':c.correctness_passed?'正确性通过':'—'}</td><td class="num">${fmt(c.latency_ms)}</td><td class="num">${fmt((c.reference_latency_ms??c.reference_ms))}</td><td>${c.reused?'复用，不新增评测':'新记录'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">暂无候选评测记录</td></tr>';
+ const hasBudget=!!r.aligned?.budget_definition;
+ const chartCandidates=hasBudget?inner.filter(c=>c.counted).sort((l,r)=>l.evaluation_round-r.evaluation_round):inner;
+ const budgetTicks=new Map(chartCandidates.map((c,i)=>[i+1,{text:(i+1)+'(r'+c.evaluation_round+')',detail:'累计有效评测 '+c.evaluation_round+' · 原始候选 '+c.sequence}]));
+ klChart('#kl-candidates',chartCandidates.map((c,i)=>{const v=klBudgetLatency(c);return {...c,x:hasBudget?i+1:c.sequence,y:v,best,timing:c.timing,measurement:measurementInfo({...r,method:'KL'},{apply:klApply,inner_sequence:c.sequence,round:r.aligned?.points.find(p=>p.apply===klApply&&p.inner_sequence===c.sequence)?.round,y:v,timing:c.timing,protocol:c.protocol}),axes:c.axes,eligible:v!=null,status:c.status};}),hasBudget?'本次 Apply 有效评测序号':'内部候选序号',Math.max(1,chartCandidates.length),false,hasBudget?budgetTicks:axes.candidates.get(klApply));
+ $('#kl-inner-status').textContent=a?`${a.round_outcome==='attribution_pending'?'待归因':klStatus(a.status)} · 已用 ${(a.elapsed_seconds??a.elapsed_s)==null?'未知':fmt((a.elapsed_seconds??a.elapsed_s)/60,1)+' 分钟'} · ${a.evaluations} 次有效评测 · ${a.infrastructure_errors??"未知"} 次基础设施异常 · ${a.attribution_pending??"未知"} 次归因未定 · ${a.reused_snapshots??"未知"} 份结果复用快照`:'尚未启动；候选次数没有预设上限，受 Apply 时限约束。';
+ $('#kl-candidate-rows').innerHTML=inner.map(c=>`<tr><td>${c.sequence}</td><td>${klStatus(c.status)}</td><td>${({compile:'编译失败',correctness:'正确性失败',performance:'正确，未过性能门槛'})[c.stage]||'—'}</td><td>${c.accepted?'通过':c.correctness_passed?'正确性通过':'—'}</td><td class="num">${fmt(c.latency_ms)}</td><td class="num">${fmt((c.reference_latency_ms??c.reference_ms))}</td><td>${klBudgetLabel(c)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">暂无候选评测记录</td></tr>';
  $('#kl-apply-rows').innerHTML=r.applies.map(a=>`<tr><td><button data-apply-row="${a.apply}">Apply ${a.apply}</button></td><td>${a.round_outcome==='attribution_pending'?'待归因':klStatus(a.status)}</td><td>${a.evaluations}</td><td>${a.infrastructure_errors??"未知"}</td><td class="num">${fmt(a.delivered?.latency_ms)}</td><td class="num">${(a.elapsed_seconds??a.elapsed_s)==null?'—':fmt((a.elapsed_seconds??a.elapsed_s)/60,1)}</td><td>${date(a.ended_at)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">已登记任务，等待正式启动</td></tr>';
  $$('[data-apply-row]').forEach(b=>b.onclick=()=>selectApply(b.dataset.applyRow));
  $('#kl-events').innerHTML=(klData.task_events||[]).filter(e=>e.run_id===r.id).map(e=>`<li class="task-event kl-task-event"><time datetime="${esc(e.at)}">${date(e.at)}</time><span class="event-tag ${esc(e.kind)}">${({started:'开始',paused:'暂停',resumed:'恢复',completed:'独立完成',ended:'已结束'})[e.kind]||'待核对'}</span><p>${esc(e.reason)}</p></li>`).join('')||'<li class="empty">尚未开始，启动后自动记录。</li>';
  $('#kl-json').onclick=()=>download(`kl-${datasetId}.json`,JSON.stringify(r,null,2),'application/json');
- $('#kl-csv').onclick=()=>{const lines=['apply,candidate,status,p50_ms,reference_p50_ms,accepted,reused,elapsed_seconds,reported_tokens,missing_responses,disputed,tokens_complete'];for(const a of r.applies)for(const c of a.candidates)lines.push([a.apply,c.sequence,c.status,c.latency_ms??'',(c.reference_latency_ms??c.reference_ms)??'',c.accepted,c.reused,c.axes?.elapsed_s,c.axes?.tokens,c.axes?.missing_responses,c.axes?.disputed,c.axes?.tokens_complete].join(','));download(`kl-${datasetId}-candidates.csv`,lines.join('\n'),'text/csv');};
+ $('#kl-csv').onclick=()=>{const lines=['apply,candidate,status,p50_ms,reference_p50_ms,accepted,reused,counted,evaluation_round,budget_reason,elapsed_seconds,reported_tokens,missing_responses,disputed,tokens_complete'];for(const a of r.applies)for(const c of a.candidates)lines.push([a.apply,c.sequence,c.status,c.latency_ms??'',(c.reference_latency_ms??c.reference_ms)??'',c.accepted,c.reused,c.counted,c.evaluation_round,c.budget_reason,c.axes?.elapsed_s,c.axes?.tokens,c.axes?.missing_responses,c.axes?.disputed,c.axes?.tokens_complete].join(','));download(`kl-${datasetId}-candidates.csv`,lines.join('\n'),'text/csv');};
 }
 
 // A shared view: only reads published numeric results, never changes experiments.
@@ -179,7 +190,7 @@ function alignedSeries(dataset,run){
   points:r.search.map(p=>({...p,round:p.round,y:value(p),status:p.status,axes:p.axes,recorded_at:p.recorded_at,timing:p.timing,measurement:measurementInfo(r,{...p,y:p.timing?.p50_ms})}))
  }));
  for(const r of alignedPeers(dataset,run))series.push({id:r.id,model:r.model,effort:r.effort,method:'Aligned KL',baseMethod:'KL',available:(r.aligned?.points||[]).some(p=>p.counted),color:comparisonColor({...r,baseMethod:'KL'},dataset.comparison_scope||'aligned'),dash:DASH[r.model]||'',
-  points:(r.aligned?.points||[]).filter(p=>p.counted).map(p=>({...p,y:p.accepted&&p.eligible!==false?p.latency_ms:null,measurement:measurementInfo({...r,method:'KL'},{...p,y:p.latency_ms})}))});
+  points:(r.aligned?.points||[]).filter(p=>p.counted).map(p=>({...p,y:klBudgetLatency(p),eligible:klBudgetLatency(p)!=null,measurement:measurementInfo({...r,method:'KL'},{...p,y:p.latency_ms})}))});
  for(const r of dataset.cakeRuns||[]){
   const line=window.cannbotDashboard.toSeries(r,comparisonColor({...r,baseMethod:'CannBot'},dataset.comparison_scope||'all'));
   series.push({...line,points:line.points.map(p=>({...p,round:p.index}))});
