@@ -1,9 +1,47 @@
 {
   "schema_version": 1,
-  "source_captured_at": "2026-12-04T11:08:56.775803+00:00",
+  "source_captured_at": "2026-12-04T11:14:10.109160+00:00",
   "queue_cards": [],
   "measurement": "per_run",
   "runs": [
+    {
+      "id": "kl-astra-sonny-switch-20261204-astra-sonny",
+      "dataset": "Sonny",
+      "problem_id": "sonny-mha-forward-rtx3090",
+      "model": "Astra 6.2",
+      "effort": "high",
+      "measurement": "p50_of_100_samples",
+      "queue_group": "kl-astra-sonny-switch-20261204",
+      "source_id": "kl-astra-sonny-switch-20261204",
+      "queue_position": 1,
+      "card_id": null,
+      "environment_name": null,
+      "status": "waiting",
+      "phase": "等待调度",
+      "budget": 2,
+      "apply_timeout_seconds": 2700,
+      "max_retries": 3,
+      "evaluation_timeout_seconds": 2700,
+      "valid_rounds": 0,
+      "started_at": null,
+      "finished_at": null,
+      "independently_complete": false,
+      "workspace_path": null,
+      "applies": [],
+      "aligned": {
+        "schema_version": 1,
+        "count": 0,
+        "excluded_count": 0,
+        "timing_statistic": "median",
+        "points": [],
+        "infrastructure_errors": 0,
+        "attribution_pending": 0,
+        "reused_jobs": 0,
+        "budget_definition": "candidate_job_evidence_v1"
+      },
+      "continuation_of": "kl-astra-sonny-20261204-astra-sonny",
+      "method_version": "Sonny · Apply 9–10"
+    },
     {
       "id": "kl-flashkda-20261204-sol-flashkda",
       "dataset": "FlashKDA",
@@ -171090,8 +171128,8 @@
       "queue_position": 1,
       "card_id": "8MZlZ",
       "environment_name": "DevEnvC_8MZlZ",
-      "status": "running",
-      "phase": "优化中",
+      "status": "blocked",
+      "phase": "待对账",
       "budget": 10,
       "apply_timeout_seconds": 2700,
       "max_retries": 3,
@@ -175095,7 +175133,7 @@
           "status": "running",
           "started_at": "2026-12-04T10:34:08.224043+00:00",
           "ended_at": null,
-          "elapsed_seconds": 1776.5320923253894,
+          "elapsed_seconds": 2076.541736708954,
           "reused_snapshots": 1,
           "candidates": [
             {
@@ -301415,6 +301453,72 @@
       "max_retries": null
     },
     {
+      "id": "upload-hel19-64fbfbc004c63c7f2e9f7717",
+      "source_id": "hel19-upload-v1",
+      "dataset": "FlashMLA",
+      "model": "Sol 6.2",
+      "model_id": "gpt-6.2-sol",
+      "method": "KL",
+      "method_version": "KL",
+      "effort": "medium",
+      "budget": 6,
+      "status": "running",
+      "phase": "running",
+      "card_id": "C",
+      "environment_name": "C",
+      "queue_position": null,
+      "workspace_path": "/home/hel19/workspace/projects/agentic-kernel-migration-c/baselines-910C/klineage-910c/workspaces/opt/20261204T111026826401Z-gpt-sol-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal-after-apply-4",
+      "started_at": "2026-12-04T11:10:26.826401+00:00",
+      "finished_at": null,
+      "verified_at": null,
+      "independently_complete": false,
+      "edition": "collaborator-v1",
+      "queue_group": "hel19-upload-v1",
+      "external_source": true,
+      "cost": {},
+      "problem_id": "flashmla-dense-decode-sm90",
+      "verification_id": null,
+      "independent_result": null,
+      "applies": [
+        {
+          "native_index": 0,
+          "round": 1,
+          "status": "running",
+          "apply": 1,
+          "ended_at": null,
+          "axes": null,
+          "candidates": [],
+          "delivered": null,
+          "evaluations": 0,
+          "infrastructure_errors": 0,
+          "reused_snapshots": 0,
+          "attribution_pending": 0
+        }
+      ],
+      "aligned": {
+        "schema_version": 1,
+        "count": 0,
+        "excluded_count": 0,
+        "points": [],
+        "infrastructure_errors": 0,
+        "attribution_pending": 0,
+        "reused_jobs": 0,
+        "budget_definition": "candidate_job_evidence_v1"
+      },
+      "valid_rounds": 0,
+      "reported_attempts": 0,
+      "apply_execution_count": 1,
+      "applies_delivered": 0,
+      "timing_statistic": "device_event",
+      "timing_label": "Device event",
+      "data_quality": {
+        "status": "reported"
+      },
+      "apply_timeout_seconds": 3600,
+      "evaluation_timeout_seconds": 3600,
+      "max_retries": 3
+    },
+    {
       "id": "upload-hel19-3856ca75dc2b1cbf17c5b160",
       "source_id": "hel19-upload-v1",
       "dataset": "FlashMLA",
@@ -321142,6 +321246,12 @@
       "at": "2026-12-03T09:45:24.740871+00:00"
     },
     {
+      "id": "upload-hel19-64fbfbc004c63c7f2e9f7717-ba2f3839bfe6db28",
+      "run_id": "upload-hel19-64fbfbc004c63c7f2e9f7717",
+      "kind": "started",
+      "at": "2026-12-04T11:10:26.826401+00:00"
+    },
+    {
       "id": "upload-hel19-3856ca75dc2b1cbf17c5b160-3b32be8d95fd5ed0",
       "run_id": "upload-hel19-3856ca75dc2b1cbf17c5b160",
       "kind": "started",
@@ -321172,7 +321282,7 @@
       "at": "2026-12-04T09:11:02.349656+00:00"
     }
   ],
-  "updated_at": "2026-12-04T11:08:56.775803+00:00",
+  "updated_at": "2026-12-04T11:14:10.109160+00:00",
   "collaborator_measurements": [],
   "registered_sources": [],
   "slots": [
