@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_captured_at": "2026-12-04T19:49:35.102502+00:00",
+  "source_captured_at": "2026-12-04T19:59:46.170072+00:00",
   "queue_cards": [],
   "measurement": "per_run",
   "runs": [
@@ -5243,37 +5243,78 @@
           "apply": 10,
           "native_index": 7,
           "status": "running",
-          "started_at": null,
+          "started_at": "2026-12-04T19:44:25.949220+00:00",
           "ended_at": null,
-          "elapsed_seconds": null,
-          "reused_snapshots": 0,
+          "elapsed_seconds": 600.0081102177501,
+          "reused_snapshots": 1,
           "candidates": [
             {
+              "accepted": false,
+              "stage": "correctness",
+              "timing": null,
+              "timing_status": "not_measured",
+              "correctness_passed": false,
+              "latency_ms": null,
+              "reference_latency_ms": null,
               "sequence": 1,
+              "status": "failed",
+              "reused": false,
+              "recorded_at": "2026-12-04T19:45:45.038995+00:00",
+              "axes": {
+                "elapsed_s": 13022.283,
+                "tokens": 32793457,
+                "missing_responses": 0,
+                "disputed": false,
+                "tokens_complete": true
+              },
+              "counted": false,
+              "budget_reason": "attribution_pending",
+              "evaluation_round": null,
+              "evaluation_id": "900302cf6d60729ecb298125",
+              "trace_evaluation_id": "a140178ca7a1c549a6be48bb",
+              "reference_ms": null
+            },
+            {
+              "sequence": 2,
               "status": "unknown",
               "accepted": false,
               "reused": false,
-              "recorded_at": "2026-12-04T19:45:45.039958+00:00",
+              "recorded_at": "2026-12-04T19:50:55.420301+00:00",
               "latency_ms": null,
               "timing": null,
               "stage": null,
               "counted": false,
               "budget_reason": "attribution_pending",
               "evaluation_round": null,
-              "evaluation_id": "900302cf6d60729ecb298125",
-              "trace_evaluation_id": "a140178ca7a1c549a6be48bb"
+              "evaluation_id": "e8bb3e9ecc72980e7336963d",
+              "trace_evaluation_id": "a90dd53ec6a7f964cb2df0ec"
+            },
+            {
+              "sequence": 3,
+              "status": "unknown",
+              "accepted": false,
+              "reused": false,
+              "recorded_at": "2026-12-04T19:51:54.094548+00:00",
+              "latency_ms": null,
+              "timing": null,
+              "stage": null,
+              "counted": false,
+              "budget_reason": "attribution_pending",
+              "evaluation_round": null,
+              "evaluation_id": "7b32b4268c33a8e71452870f",
+              "trace_evaluation_id": "1e80039d5530e41ae8107af3"
             }
           ],
           "evaluations": 0,
           "infrastructure_errors": 0,
           "delivered": null,
-          "attribution_pending": 1
+          "attribution_pending": 3
         }
       ],
       "aligned": {
         "schema_version": 1,
         "count": 9,
-        "excluded_count": 25,
+        "excluded_count": 27,
         "timing_statistic": "median",
         "points": [
           {
@@ -7081,11 +7122,41 @@
             "reference_ms": null
           },
           {
+            "round": null,
+            "apply": 10,
+            "inner_sequence": 1,
+            "recorded_at": "2026-12-04T19:45:45.038995+00:00",
+            "status": "failed",
+            "counted": false,
+            "accepted": false,
+            "latency_ms": null,
+            "best_ms": null,
+            "axes": {
+              "elapsed_s": 13022.283,
+              "tokens": 32793457,
+              "missing_responses": 0,
+              "disputed": false,
+              "tokens_complete": true
+            },
+            "timing": null,
+            "timing_status": "not_measured",
+            "stage": "correctness",
+            "correctness_passed": false,
+            "reference_latency_ms": null,
             "sequence": 1,
+            "reused": false,
+            "budget_reason": "attribution_pending",
+            "evaluation_round": null,
+            "evaluation_id": "900302cf6d60729ecb298125",
+            "trace_evaluation_id": "a140178ca7a1c549a6be48bb",
+            "reference_ms": null
+          },
+          {
+            "sequence": 2,
             "status": "unknown",
             "accepted": false,
             "reused": false,
-            "recorded_at": "2026-12-04T19:45:45.039958+00:00",
+            "recorded_at": "2026-12-04T19:50:55.420301+00:00",
             "latency_ms": null,
             "timing": null,
             "stage": null,
@@ -7094,14 +7165,33 @@
             "evaluation_round": null,
             "round": null,
             "apply": 10,
-            "inner_sequence": 1,
+            "inner_sequence": 2,
             "best_ms": null,
-            "evaluation_id": "900302cf6d60729ecb298125",
-            "trace_evaluation_id": "a140178ca7a1c549a6be48bb"
+            "evaluation_id": "e8bb3e9ecc72980e7336963d",
+            "trace_evaluation_id": "a90dd53ec6a7f964cb2df0ec"
+          },
+          {
+            "sequence": 3,
+            "status": "unknown",
+            "accepted": false,
+            "reused": false,
+            "recorded_at": "2026-12-04T19:51:54.094548+00:00",
+            "latency_ms": null,
+            "timing": null,
+            "stage": null,
+            "counted": false,
+            "budget_reason": "attribution_pending",
+            "evaluation_round": null,
+            "round": null,
+            "apply": 10,
+            "inner_sequence": 3,
+            "best_ms": null,
+            "evaluation_id": "7b32b4268c33a8e71452870f",
+            "trace_evaluation_id": "1e80039d5530e41ae8107af3"
           }
         ],
         "infrastructure_errors": 12,
-        "attribution_pending": 13,
+        "attribution_pending": 15,
         "reused_jobs": 0,
         "budget_definition": "candidate_job_evidence_v1"
       },
@@ -354559,7 +354649,7 @@
       "at": "2026-12-04T09:11:02.349656+00:00"
     }
   ],
-  "updated_at": "2026-12-04T19:49:35.102502+00:00",
+  "updated_at": "2026-12-04T19:59:46.170072+00:00",
   "collaborator_measurements": [],
   "registered_sources": [],
   "slots": [
