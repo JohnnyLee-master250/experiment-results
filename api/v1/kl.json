@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_captured_at": "2026-12-04T07:43:53.173451+00:00",
+  "source_captured_at": "2026-12-04T07:48:51.469491+00:00",
   "queue_cards": [],
   "measurement": "per_run",
   "runs": [
@@ -163417,9 +163417,9 @@
           "apply": 5,
           "native_index": 4,
           "status": "running",
-          "started_at": null,
+          "started_at": "2026-12-04T07:39:43.854240+00:00",
           "ended_at": null,
-          "elapsed_seconds": null,
+          "elapsed_seconds": 299.9999962039292,
           "reused_snapshots": 0,
           "candidates": [
             {
@@ -163427,17 +163427,32 @@
               "status": "unknown",
               "accepted": false,
               "reused": false,
-              "recorded_at": "2026-12-04T07:41:34.021894+00:00",
+              "recorded_at": "2026-12-04T07:45:30.201243+00:00",
               "latency_ms": null,
               "timing": null,
               "stage": null,
               "counted": false,
               "budget_reason": "attribution_pending",
               "evaluation_round": null,
+              "evaluation_id": "91dbcfec0292571850b062e1"
+            },
+            {
+              "sequence": 2,
+              "status": "unknown",
+              "accepted": false,
+              "reused": false,
+              "recorded_at": "2026-12-04T07:41:34.021894+00:00",
+              "latency_ms": 40.34836959838867,
+              "timing": null,
+              "stage": null,
+              "counted": true,
+              "budget_reason": "candidate_p50",
+              "evaluation_round": 16,
+              "statistic": "p50",
               "evaluation_id": "840ea6f7a59f2762f81b7bd7"
             }
           ],
-          "evaluations": 0,
+          "evaluations": 1,
           "infrastructure_errors": 0,
           "delivered": null,
           "attribution_pending": 1
@@ -163445,7 +163460,7 @@
       ],
       "aligned": {
         "schema_version": 1,
-        "count": 15,
+        "count": 16,
         "excluded_count": 10,
         "timing_statistic": "median",
         "points": [
@@ -165196,11 +165211,30 @@
             "reference_ms": 19.748940467834473
           },
           {
-            "sequence": 1,
+            "sequence": 2,
             "status": "unknown",
             "accepted": false,
             "reused": false,
             "recorded_at": "2026-12-04T07:41:34.021894+00:00",
+            "latency_ms": 40.34836959838867,
+            "timing": null,
+            "stage": null,
+            "counted": true,
+            "budget_reason": "candidate_p50",
+            "evaluation_round": 16,
+            "statistic": "p50",
+            "round": 16,
+            "apply": 5,
+            "inner_sequence": 2,
+            "best_ms": 19.6358003616333,
+            "evaluation_id": "840ea6f7a59f2762f81b7bd7"
+          },
+          {
+            "sequence": 1,
+            "status": "unknown",
+            "accepted": false,
+            "reused": false,
+            "recorded_at": "2026-12-04T07:45:30.201243+00:00",
             "latency_ms": null,
             "timing": null,
             "stage": null,
@@ -165211,7 +165245,7 @@
             "apply": 5,
             "inner_sequence": 1,
             "best_ms": null,
-            "evaluation_id": "840ea6f7a59f2762f81b7bd7"
+            "evaluation_id": "91dbcfec0292571850b062e1"
           }
         ],
         "infrastructure_errors": 3,
@@ -296735,6 +296769,72 @@
       }
     },
     {
+      "id": "upload-hel19-3856ca75dc2b1cbf17c5b160",
+      "source_id": "hel19-upload-v1",
+      "dataset": "FlashMLA",
+      "model": "Sol 6.2",
+      "model_id": "gpt-6.2-sol",
+      "method": "KL",
+      "method_version": "KL",
+      "effort": "medium",
+      "budget": 8,
+      "status": "running",
+      "phase": "running",
+      "card_id": "C",
+      "environment_name": "C",
+      "queue_position": null,
+      "workspace_path": "/home/hel19/workspace/projects/agentic-kernel-migration-c/baselines-910C/klineage-910c/workspaces/opt/20261204T065210303805Z-gpt-sol-flashmla-dense-decode-sm90-b128-sq2-hq128-kv32768-d576-bf16-causal-after-apply-2",
+      "started_at": "2026-12-04T06:52:10.303805+00:00",
+      "finished_at": null,
+      "verified_at": null,
+      "independently_complete": false,
+      "edition": "collaborator-v1",
+      "queue_group": "hel19-upload-v1",
+      "external_source": true,
+      "cost": {},
+      "problem_id": "flashmla-dense-decode-sm90",
+      "verification_id": null,
+      "independent_result": null,
+      "applies": [
+        {
+          "native_index": 0,
+          "round": 1,
+          "status": "running",
+          "apply": 1,
+          "ended_at": null,
+          "axes": null,
+          "candidates": [],
+          "delivered": null,
+          "evaluations": 0,
+          "infrastructure_errors": 0,
+          "reused_snapshots": 0,
+          "attribution_pending": 0
+        }
+      ],
+      "aligned": {
+        "schema_version": 1,
+        "count": 0,
+        "excluded_count": 0,
+        "points": [],
+        "infrastructure_errors": 0,
+        "attribution_pending": 0,
+        "reused_jobs": 0,
+        "budget_definition": "candidate_job_evidence_v1"
+      },
+      "valid_rounds": 0,
+      "reported_attempts": 0,
+      "apply_execution_count": 1,
+      "applies_delivered": 0,
+      "timing_statistic": "device_event",
+      "timing_label": "Device event",
+      "data_quality": {
+        "status": "reported"
+      },
+      "apply_timeout_seconds": 3600,
+      "evaluation_timeout_seconds": 3600,
+      "max_retries": 3
+    },
+    {
       "id": "upload-hel19-75c5acd2393c0060e42f856d",
       "source_id": "hel19-upload-v1",
       "dataset": "FlashKDA",
@@ -314500,6 +314600,12 @@
       "at": "2026-12-03T09:45:24.740871+00:00"
     },
     {
+      "id": "upload-hel19-3856ca75dc2b1cbf17c5b160-3b32be8d95fd5ed0",
+      "run_id": "upload-hel19-3856ca75dc2b1cbf17c5b160",
+      "kind": "started",
+      "at": "2026-12-04T06:52:10.303805+00:00"
+    },
+    {
       "id": "upload-hel19-75c5acd2393c0060e42f856d-8cbc420bd993fbbc",
       "run_id": "upload-hel19-75c5acd2393c0060e42f856d",
       "kind": "started",
@@ -314518,7 +314624,7 @@
       "at": "2026-12-03T06:54:43.802368+00:00"
     }
   ],
-  "updated_at": "2026-12-04T07:43:53.173451+00:00",
+  "updated_at": "2026-12-04T07:48:51.469491+00:00",
   "collaborator_measurements": [],
   "registered_sources": [],
   "slots": [
