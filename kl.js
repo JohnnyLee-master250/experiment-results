@@ -1,12 +1,75 @@
 'use strict';
 let klData=null,klRun=null,klApply=null,klSequence=0;
 const klRunChoices=new Map();
+// Continuations confirmed by the workspace index or native batch launch records.
+const klTraceSegments=[
+ ['kl-20261202-astra-based','kl-based-plus2-20261204-astra-based'],
+ ['kl-flashkda-20261204-sol-flashkda','kl-flashkda-plus3-20261204-sol-flashkda'],
+ ['kl-astra-sonny-20261204-astra-sonny','kl-astra-sonny-switch-20261204-astra-sonny'],
+ ['kl-20261202-sol-mqa','kl-resume-sol-mqa-20261205-sol-mqa'],
+ ['kl-20261202-sol-fa3','kl-resume-sol-fa3-20261205-sol-fa3'],
+ ['upload-hel19-b1b64104145b4950d85fbd57'],
+ ['upload-hel19-f1e31a8c28b82a4bab6f369c','upload-hel19-3856ca75dc2b1cbf17c5b160','upload-hel19-44d97c4d44922d6aa6ff9688','upload-hel19-64fbfbc004c63c7f2e9f7717']
+];
+const klCasesCache=new WeakMap();
+function joinKLTrace(parts){
+ if(parts.length===1)return parts[0];
+ const applies=[],points=[],seen=new Set();
+ let count=0,best=null,elapsed=0,tokens=0;
+ for(const part of parts){
+  const numbers=new Map(),local=new Map();
+  const axes=a=>a&&({...a,elapsed_s:Number.isFinite(a.elapsed_s)&&elapsed!=null?a.elapsed_s+elapsed:null,tokens:Number.isFinite(a.tokens)&&tokens!=null?a.tokens+tokens:null});
+  for(const a of part.applies)numbers.set(a.apply,applies.length+numbers.size+1);
+  for(const p of part.aligned.points){
+   const identity=p.trace_evaluation_id||p.job_id||p.evaluation_id;
+   if(identity&&seen.has(identity))continue;
+   if(identity)seen.add(identity);
+   const round=p.counted?++count:null;
+   const value=p.counted?klBudgetLatency(p):null;
+   if(value>0)best=Math.min(best??value,value);
+   const q={...p,round,evaluation_round:round,apply:numbers.get(p.apply),best_ms:p.counted?best:null,source_run_id:part.id,axes:axes(p.axes)};
+   points.push(q);local.set(p.apply+':'+p.inner_sequence,q);
+  }
+  for(const a of part.applies){
+   const candidates=a.candidates.map(c=>{
+    const q=local.get(a.apply+':'+c.sequence);
+    return {...c,counted:!!q?.counted,evaluation_round:q?.round??null,axes:axes(c.axes)};
+   });
+   applies.push({...a,apply:numbers.get(a.apply),candidates,evaluations:candidates.filter(c=>c.counted).length,axes:axes(a.axes)});
+  }
+  const end=part.applies.at(-1)?.axes;
+  elapsed=elapsed!=null&&Number.isFinite(end?.elapsed_s)?elapsed+end.elapsed_s:null;
+  tokens=tokens!=null&&Number.isFinite(end?.tokens)?tokens+end.tokens:null;
+ }
+ const first=parts[0],last=parts.filter(r=>r.started_at).at(-1)||first;
+ const delivered=applies.filter(a=>a.delivered?.accepted||a.status==='completed').length;
+ return {...last,id:first.id,started_at:first.started_at,applies,aligned:{...first.aligned,points,count},
+  budget:Math.max(applies.length,...parts.map(r=>r.budget||0)),valid_rounds:last.external_source?delivered:last.valid_rounds,apply_execution_count:applies.length,applies_delivered:delivered,trace_ids:parts.map(r=>r.id)};
+}
+function klCaseRuns(data){
+ if(!data)return [];
+ if(klCasesCache.has(data))return klCasesCache.get(data);
+ const groups=new Map();
+ for(const r of data.runs){
+  const k=[r.dataset,r.model,r.effort].join('|');
+  if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(r);
+ }
+ const cases=[...groups.values()].map(group=>{
+  const chain=data.case_traces?.find(ids=>Array.isArray(ids)&&ids.some(id=>group.some(r=>r.id===id)))||klTraceSegments.find(ids=>group.some(r=>ids.includes(r.id)));
+  if(chain)return joinKLTrace(chain.map(id=>group.find(r=>r.id===id)).filter(Boolean));
+  // Prefer settled, populated traces, then coverage; never pick by latency.
+  const quality=r=>(r.aligned?.count>0?4:0)+(['complete','ended'].includes(r.status)?2:0);
+  return group.sort((a,b)=>quality(b)-quality(a)||(b.aligned?.count||0)-(a.aligned?.count||0)||a.id.localeCompare(b.id))[0];
+ });
+ klCasesCache.set(data,cases);return cases;
+}
 function selectedKL(runs){
  const wanted=new URL(location).searchParams.get('run')||klRunChoices.get(datasetId);
  return runs.find(r=>r.id===wanted)||runs[0];
 }
 function selectKLRun(id){
- klRun=klData.runs.find(r=>r.id===id&&r.dataset===datasetId);
+ klRun=klCaseRuns(klData).find(r=>r.id===id&&r.dataset===datasetId)||klData.runs.find(r=>r.id===id&&r.dataset===datasetId);
  if(!klRun)return;
  klRunChoices.set(datasetId,id);klApply=klRun.applies.at(-1)?.apply??null;
  const url=new URL(location);url.searchParams.set('run',id);url.searchParams.delete('apply');history.replaceState(null,'',url);renderKL();
@@ -62,7 +125,7 @@ async function loadKL(id,focusRun=null,focusModel=null){
   if(seq!==klSequence||category!=='kl')return;
   if(nextKL.updated_at!==manifest.updated_at)throw Error('发布版本尚在同步');
   klData=nextKL;
-  const runs=klData.runs.filter(r=>r.dataset===id);klRun=runs.find(r=>r.id===focusRun)||(focusModel&&runs.find(r=>r.model===focusModel))||selectedKL(runs);if(klRun)klRunChoices.set(id,klRun.id);
+  const runs=klCaseRuns(klData).filter(r=>r.dataset===id);const requested=focusRun||initialRun;klRun=runs.find(r=>r.id===requested||r.trace_ids?.includes(requested))||klData.runs.find(r=>r.dataset===id&&r.id===requested)||(focusModel&&runs.find(r=>r.model===focusModel))||selectedKL(runs);if(klRun)klRunChoices.set(id,klRun.id);
   const wanted=Number(new URL(location).searchParams.get('apply'));
   if(!klRun?.applies.some(a=>a.apply===klApply))klApply=klRun?.applies.at(-1)?.apply??null;
   if(wanted&&klRun?.applies.some(a=>a.apply===wanted))klApply=wanted;
@@ -144,7 +207,7 @@ function renderKL(){
  const queue=$('#kl-queue');if(queue)queue.innerHTML='<table><thead><tr><th>顺序</th><th>测试集</th><th>模型</th><th>状态</th></tr></thead><tbody>'+(manifest.kl.queue||[]).map(q=>`<tr><td>${q.position}</td><td><a href="?category=kl&dataset=${encodeURIComponent(q.dataset)}&run=${encodeURIComponent(q.id)}#kl-panel">${esc(q.dataset)}</a></td><td>${esc(q.model)} / ${esc(q.effort)}</td><td>${klStatus(q.status)}</td></tr>`).join('')+'</tbody></table>';
  if(category!=='kl'||!manifest)return;
  renderNav();
- const options=klData?.runs.filter(r=>r.dataset===datasetId)||[];
+ const options=klCaseRuns(klData).filter(r=>r.dataset===datasetId).map(r=>klRun?.model===r.model&&klRun.effort===r.effort?klRun:r);
  const selector=$('#kl-run-select');if(selector){selector.innerHTML=options.map(r=>`<option value="${esc(r.id)}" data-no-results="${!r.applies.some(a=>a.delivered?.accepted||(a.candidates||[]).length)}" ${r.id===klRun?.id?'selected':''}>${esc(r.model+' / '+r.effort+' · '+klStatus(r.status))}</option>`).join('');selector.value=klRun?.id||'';selector.onchange=e=>selectKLRun(e.target.value);}
  const meta=manifest.datasets.find(d=>d.id===datasetId);$('#kl-name').textContent=(meta?.title||datasetId)+' · KL';
  if(!klData){$('#kl-body').hidden=true;$('#kl-state').textContent='正在读取 KL 数据…';return;}
@@ -183,7 +246,7 @@ function alignedView(dataset,series){
  if(!alignedViews.has(key))alignedViews.set(key,{visible:new Set(series.filter(r=>axisMode!=='round'||r.model.startsWith('Astra 6.2')).map(r=>r.id)),mode:'best',zoom:false,compressed:false,visualScale:1});
  return alignedViews.get(key);
 }
-function alignedPeers(dataset,run){return [...(run?[run]:[]),...(klData?.runs.filter(r=>r.dataset===dataset.id&&r.id!==run?.id)||[])];}
+function alignedPeers(dataset){return klCaseRuns(klData).filter(r=>r.dataset===dataset.id);}
 function alignedSeries(dataset,run){
  const series=dataset.runs.filter(r=>r.method!=='B0'&&showBVRun(r,dataset.comparison_scope)&&(comparisonHasB(dataset.comparison_scope)||isVSeries(r))).map(r=>({
   id:r.id,edition:r.edition,model:r.model,effort:r.effort,method:methodLabel(r),baseMethod:r.method,available:r.search.length>0,color:comparisonColor(r,dataset.comparison_scope||'aligned'),dash:seriesDash(r),
@@ -213,7 +276,7 @@ async function loadAligned(id,focusRun=null,scope=isComparison()?category:'align
   if(d.updated_at!==manifest.updated_at||k.updated_at!==manifest.updated_at||(cake&&cake.updated_at!==manifest.updated_at))throw Error('发布版本尚在同步');
   cache.set(meta.id,d);klData=k;const cakeRows=(cake?.runs||[]).filter(r=>r.dataset===d.id);
   const cakeRuns=cakeRows.filter((r,i)=>!cake.slots?.includes(r)||!cakeRows.some(other=>other.model===r.model&&!cake.slots?.includes(other))&&cakeRows.findIndex(other=>other.model===r.model)===i);
-  alignedDataset={...d,comparison_scope:scope,cakeRuns};alignedRun=k.runs.find(r=>r.dataset===meta.id);needsReload=false;
+  alignedDataset={...d,comparison_scope:scope,cakeRuns};alignedRun=klCaseRuns(k).find(r=>r.dataset===meta.id);needsReload=false;
   const series=alignedSeries(alignedDataset,alignedRun),view=alignedView(alignedDataset,series);
   if(focusRun&&series.some(r=>r.id===focusRun)){view.visible.add(focusRun);focusedRun=focusRun;}else if(focusRun)focusedRun=null;
   const url=new URL(location);url.searchParams.set('category',scope);url.searchParams.set('dataset',meta.id);url.searchParams.delete('apply');url.searchParams.delete('edition');

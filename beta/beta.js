@@ -652,13 +652,11 @@ const ComparisonModel=(()=>{
  const version=r=>r.method==='KL'?'KL':r.method_version||(/^B[0-3]$/.test(r.method)?r.method+'-r1':r.method==='V0'?'V0-r2':r.method);
  const key=r=>[r.model,r.effort||'',version(r)].join('|');
  const supported=r=>r.method==='KL'||r.method==='CAKE'||showBVRun(r);
- const points=r=>r.method==='CAKE'?(r.evaluations||[]).filter(p=>p.counted!==false&&Number.isInteger(p.evaluation_index)&&Number.isInteger(p.round)).map(p=>({round:p.evaluation_index,latency:p.eligible!==false&&p.outcome==='passed'?p.latency_ms:null})):r.method==='KL'?(r.aligned?.points||[]).filter(p=>p.counted).map(p=>({round:p.round,latency:p.budget_reason?klBudgetLatency(p):(p.accepted&&p.status==='passed'?p.latency_ms:null)})): (r.search||[]).map(p=>({round:p.round,latency:p.status==='passed'?p.timing?.p50_ms:null}));
+ const points=r=>r.method==='CAKE'?(r.evaluations||[]).filter(p=>p.counted!==false&&Number.isInteger(p.evaluation_index)&&Number.isInteger(p.round)).map(p=>({round:p.evaluation_index,latency:p.eligible!==false&&p.outcome==='passed'?p.latency_ms:null})):r.method==='KL'?(r.aligned?.points||[]).filter(p=>p.counted).map(p=>({round:p.round,latency:p.budget_reason?klBudgetLatency(p):(p.accepted&&p.status==='passed'?p.latency_ms:null)})): (r.search||[]).filter(p=>p.role==='candidate'&&p.counted!==false).map(p=>({round:p.round,latency:value(p)}));
  const display=r=>{const v=version(r);return r.model!=='Astra 6.2'&&/^B\d-r\d+$/.test(v)?v.split('-r')[0]:v;};
  function measure(r,n){
   if(!r)return {value:null,state:'不适用',coverage:0};
   const ps=points(r),coverage=Math.min(n,Math.max(0,...ps.map(p=>p.round))),active=r.status==='running';
-  const budget=['KL','CAKE'].includes(r.method)?Infinity:Number(r.budget||30);
-  if(n>budget)return {value:null,state:'不适用',reason:'超出原轮次预算',coverage};
   const eligible=ps.filter(p=>Number.isFinite(p.round)&&p.round<=n&&p.round>0&&Number.isFinite(p.latency)&&p.latency>0);
   if(eligible.length){const best=eligible.reduce((a,p)=>p.latency<a.latency?p:a);return {value:best.latency,round:best.round,coverage,state:active?'正在运行':r.status==='complete'?'已完成':r.status==='paused'||r.status==='blocked'?'已暂停':r.status==='waiting'?'等待接续':'已保存'};}
   const state=active?'正在运行':(!r.started_at&&['not_run','waiting','queued','no_data'].includes(r.status))?'待运行':'不适用';
@@ -814,7 +812,7 @@ if(typeof document!=='undefined')(()=>{
    groups.append(group);
   }syncControls();betaScheduleSliders();
  }
- function rowsFor(d){if(state.generations)return generationRows(state,d,color);const runs=[...d.runs,...state.kl.runs.filter(r=>r.dataset===d.id).map(r=>({...r,method:'KL'}))],byKey=new Map(runs.map(r=>[ComparisonModel.key(r),r]));const ref=byKey.get(state.baseline);
+ function rowsFor(d){if(state.generations)return generationRows(state,d,color);const runs=[...d.runs,...klCaseRuns(state.kl).filter(r=>r.dataset===d.id).map(r=>({...r,method:'KL'}))],byKey=new Map(runs.map(r=>[ComparisonModel.key(r),r]));const ref=byKey.get(state.baseline);
   if(state.baseline===optimalKey){
    const models=new Map();
    for(const series of state.catalog){
@@ -909,8 +907,7 @@ if(typeof document!=='undefined')(()=>{
       for(const run of cake.runs.filter(r=>r.dataset===d.id)){
        const key=ComparisonModel.key(run),previous=groups.get(key);
        if(!previous){groups.set(key,run);continue;}
-       const active=previous.status==='running'?previous:run;
-       groups.set(key,{...active,evaluations:[...(previous.evaluations||[]),...(run.evaluations||[])]});
+       if((run.valid_evaluations||0)>(previous.valid_evaluations||0))groups.set(key,run);
       }
       for(const slot of (cake.slots||[]).filter(r=>r.dataset===d.id)){
        if(!groups.has(ComparisonModel.key(slot)))groups.set(ComparisonModel.key(slot),slot);
