@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_captured_at": "2026-12-06T08:08:50.708218+00:00",
+  "source_captured_at": "2026-12-06T08:13:49.599313+00:00",
   "queue_cards": [],
   "measurement": "per_run",
   "runs": [
@@ -16,16 +16,16 @@
       "queue_position": 1,
       "card_id": "TYSDC",
       "environment_name": "DevEnvC_TYSDC",
-      "status": "running",
-      "phase": "优化中",
+      "status": "complete",
+      "phase": "已完成",
       "budget": 15,
       "apply_timeout_seconds": 3600,
       "max_retries": 3,
       "evaluation_timeout_seconds": 3600,
-      "valid_rounds": 14,
+      "valid_rounds": 15,
       "started_at": "2026-12-06T04:24:00.600835+00:00",
-      "finished_at": null,
-      "independently_complete": false,
+      "finished_at": "2026-12-06T08:12:51.868937+00:00",
+      "independently_complete": true,
       "workspace_path": "/home/lbh24/codex-workspace/kl-hstu-astra-recovery-20261206/runs/astra-HSTU/work",
       "applies": [
         {
@@ -534,10 +534,10 @@
         {
           "apply": 15,
           "native_index": 3,
-          "status": "running",
+          "status": "completed",
           "started_at": "2026-12-06T07:15:40.082826+00:00",
-          "ended_at": null,
-          "elapsed_seconds": 2973.7667060904205,
+          "ended_at": "2026-12-06T08:12:25.801748+00:00",
+          "elapsed_seconds": 3379.4363851677626,
           "reused_snapshots": 0,
           "candidates": [
             {
@@ -553,7 +553,7 @@
               "reused": false,
               "recorded_at": "2026-12-06T07:17:59.876079+00:00",
               "axes": {
-                "elapsed_s": 10816.42,
+                "elapsed_s": null,
                 "tokens": 25919691,
                 "missing_responses": 1,
                 "disputed": false,
@@ -580,7 +580,7 @@
               "reused": false,
               "recorded_at": "2026-12-06T07:31:08.580708+00:00",
               "axes": {
-                "elapsed_s": 11607.173,
+                "elapsed_s": null,
                 "tokens": 27841732,
                 "missing_responses": 1,
                 "disputed": false,
@@ -607,7 +607,7 @@
               "reused": false,
               "recorded_at": "2026-12-06T07:41:43.110517+00:00",
               "axes": {
-                "elapsed_s": 11735.199,
+                "elapsed_s": null,
                 "tokens": 28137210,
                 "missing_responses": 1,
                 "disputed": false,
@@ -633,7 +633,7 @@
               "reused": false,
               "recorded_at": "2026-12-06T07:44:06.070721+00:00",
               "axes": {
-                "elapsed_s": 12385.489,
+                "elapsed_s": null,
                 "tokens": 30204731,
                 "missing_responses": 1,
                 "disputed": false,
@@ -660,7 +660,7 @@
               "reused": false,
               "recorded_at": "2026-12-06T07:54:40.932910+00:00",
               "axes": {
-                "elapsed_s": 13020.529,
+                "elapsed_s": null,
                 "tokens": 31317980,
                 "missing_responses": 1,
                 "disputed": false,
@@ -675,31 +675,60 @@
               "reference_ms": 56.79621887207031
             },
             {
-              "sequence": 6,
-              "status": "unknown",
-              "accepted": false,
-              "reused": false,
-              "recorded_at": "2026-12-06T07:55:06.399273+00:00",
-              "latency_ms": null,
-              "timing": null,
+              "accepted": true,
               "stage": null,
-              "counted": false,
-              "budget_reason": "attribution_pending",
-              "evaluation_round": null,
+              "timing": null,
+              "timing_status": "invalid",
+              "correctness_passed": true,
+              "latency_ms": 57.428409576416016,
+              "reference_latency_ms": null,
+              "sequence": 6,
+              "status": "passed",
+              "reused": false,
+              "recorded_at": "2026-12-06T07:55:06.398254+00:00",
+              "axes": {
+                "elapsed_s": null,
+                "tokens": 31792668,
+                "missing_responses": 1,
+                "disputed": false,
+                "tokens_complete": false
+              },
+              "counted": true,
+              "budget_reason": "candidate_p50",
+              "evaluation_round": 20,
+              "statistic": "p50",
               "evaluation_id": "88b5f6951716e343d65ec96b",
-              "trace_evaluation_id": "b78dd0575fa5b60f7e8ab686"
+              "trace_evaluation_id": "b78dd0575fa5b60f7e8ab686",
+              "reference_ms": null
             }
           ],
-          "evaluations": 4,
+          "evaluations": 5,
           "infrastructure_errors": 0,
-          "delivered": null,
-          "attribution_pending": 2
+          "delivered": {
+            "accepted": true,
+            "stage": null,
+            "timing": null,
+            "timing_status": "invalid",
+            "correctness_passed": true,
+            "latency_ms": null,
+            "reference_latency_ms": null,
+            "reported_latency_ms": 57.428409576416016,
+            "reference_ms": null
+          },
+          "axes": {
+            "elapsed_s": 13424.865,
+            "tokens": 31985008,
+            "missing_responses": 1,
+            "disputed": false,
+            "tokens_complete": false
+          },
+          "attribution_pending": 1
         }
       ],
       "aligned": {
         "schema_version": 1,
-        "count": 19,
-        "excluded_count": 2,
+        "count": 20,
+        "excluded_count": 1,
         "timing_statistic": "median",
         "points": [
           {
@@ -1178,7 +1207,7 @@
             "latency_ms": 67.47418212890625,
             "best_ms": 56.671831130981445,
             "axes": {
-              "elapsed_s": 10816.42,
+              "elapsed_s": null,
               "tokens": 25919691,
               "missing_responses": 1,
               "disputed": false,
@@ -1209,7 +1238,7 @@
             "latency_ms": 79.82244873046875,
             "best_ms": 56.671831130981445,
             "axes": {
-              "elapsed_s": 11607.173,
+              "elapsed_s": null,
               "tokens": 27841732,
               "missing_responses": 1,
               "disputed": false,
@@ -1240,7 +1269,7 @@
             "latency_ms": null,
             "best_ms": null,
             "axes": {
-              "elapsed_s": 11735.199,
+              "elapsed_s": null,
               "tokens": 28137210,
               "missing_responses": 1,
               "disputed": false,
@@ -1270,7 +1299,7 @@
             "latency_ms": 69.32537078857422,
             "best_ms": 56.671831130981445,
             "axes": {
-              "elapsed_s": 12385.489,
+              "elapsed_s": null,
               "tokens": 30204731,
               "missing_responses": 1,
               "disputed": false,
@@ -1301,7 +1330,7 @@
             "latency_ms": 73.38286972045898,
             "best_ms": 56.671831130981445,
             "axes": {
-              "elapsed_s": 13020.529,
+              "elapsed_s": null,
               "tokens": 31317980,
               "missing_responses": 1,
               "disputed": false,
@@ -1322,27 +1351,39 @@
             "reference_ms": 56.79621887207031
           },
           {
-            "sequence": 6,
-            "status": "unknown",
-            "accepted": false,
-            "reused": false,
-            "recorded_at": "2026-12-06T07:55:06.399273+00:00",
-            "latency_ms": null,
-            "timing": null,
-            "stage": null,
-            "counted": false,
-            "budget_reason": "attribution_pending",
-            "evaluation_round": null,
-            "round": null,
+            "round": 20,
             "apply": 15,
             "inner_sequence": 6,
-            "best_ms": null,
+            "recorded_at": "2026-12-06T07:55:06.398254+00:00",
+            "status": "passed",
+            "counted": true,
+            "accepted": true,
+            "latency_ms": 57.428409576416016,
+            "best_ms": 56.671831130981445,
+            "axes": {
+              "elapsed_s": null,
+              "tokens": 31792668,
+              "missing_responses": 1,
+              "disputed": false,
+              "tokens_complete": false
+            },
+            "timing": null,
+            "timing_status": "invalid",
+            "stage": null,
+            "correctness_passed": true,
+            "reference_latency_ms": null,
+            "sequence": 6,
+            "reused": false,
+            "budget_reason": "candidate_p50",
+            "evaluation_round": 20,
+            "statistic": "p50",
             "evaluation_id": "88b5f6951716e343d65ec96b",
-            "trace_evaluation_id": "b78dd0575fa5b60f7e8ab686"
+            "trace_evaluation_id": "b78dd0575fa5b60f7e8ab686",
+            "reference_ms": null
           }
         ],
         "infrastructure_errors": 0,
-        "attribution_pending": 2,
+        "attribution_pending": 1,
         "reused_jobs": 0,
         "budget_definition": "candidate_job_evidence_v1"
       },
@@ -1350,7 +1391,7 @@
       "method_version": "HSTU · Apply 12–15",
       "apply_offset": 11,
       "segment_budget": 4,
-      "segment_valid_rounds": 3
+      "segment_valid_rounds": 4
     },
     {
       "id": "kl-sonny-astra-plus4-20261205-astra-sonny",
@@ -370619,6 +370660,13 @@
       "kind": "started"
     },
     {
+      "id": "kl-hstu-astra-recovery-20261206-astra-hstu:completed:2026-12-06T08:12:51.868937+00:00",
+      "run_id": "kl-hstu-astra-recovery-20261206-astra-hstu",
+      "dataset": "HSTU",
+      "at": "2026-12-06T08:12:51.868937+00:00",
+      "kind": "completed"
+    },
+    {
       "id": "kl-sonny-astra-plus4-20261205-astra-sonny:started:2026-12-04T20:18:14.134978+00:00",
       "run_id": "kl-sonny-astra-plus4-20261205-astra-sonny",
       "dataset": "Sonny",
@@ -371120,7 +371168,7 @@
       "at": "2026-12-04T09:11:02.349656+00:00"
     }
   ],
-  "updated_at": "2026-12-06T08:08:50.708218+00:00",
+  "updated_at": "2026-12-06T08:13:49.599313+00:00",
   "collaborator_measurements": [],
   "registered_sources": [],
   "slots": [
