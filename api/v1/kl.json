@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_captured_at": "2026-12-06T04:22:51.316151+00:00",
+  "source_captured_at": "2026-12-06T04:25:58.122012+00:00",
   "queue_cards": [],
   "measurement": "per_run",
   "runs": [
@@ -16,18 +16,33 @@
       "queue_position": 1,
       "card_id": "TYSDC",
       "environment_name": "DevEnvC_TYSDC",
-      "status": "waiting",
-      "phase": "等待调度",
+      "status": "running",
+      "phase": "优化中",
       "budget": 15,
       "apply_timeout_seconds": 3600,
       "max_retries": 3,
       "evaluation_timeout_seconds": 3600,
       "valid_rounds": 11,
-      "started_at": null,
+      "started_at": "2026-12-06T04:24:00.600835+00:00",
       "finished_at": null,
       "independently_complete": false,
-      "workspace_path": null,
-      "applies": [],
+      "workspace_path": "/home/lbh24/codex-workspace/kl-hstu-astra-recovery-20261206/runs/astra-HSTU/work",
+      "applies": [
+        {
+          "apply": 12,
+          "native_index": 0,
+          "status": "running",
+          "started_at": null,
+          "ended_at": null,
+          "elapsed_seconds": null,
+          "reused_snapshots": 0,
+          "candidates": [],
+          "evaluations": 0,
+          "infrastructure_errors": 0,
+          "delivered": null,
+          "attribution_pending": 0
+        }
+      ],
       "aligned": {
         "schema_version": 1,
         "count": 0,
@@ -322831,6 +322846,72 @@
       "max_retries": 3
     },
     {
+      "id": "upload-hel19-5f041d1da0aadaf997fa3629",
+      "source_id": "hel19-upload-v1",
+      "dataset": "MQA",
+      "model": "Sol 6.2",
+      "model_id": "gpt-6.2-sol",
+      "method": "KL",
+      "method_version": "KL",
+      "effort": "medium",
+      "budget": 10,
+      "status": "running",
+      "phase": "running",
+      "card_id": "C",
+      "environment_name": "C",
+      "queue_position": null,
+      "workspace_path": "/home/hel19/workspace/projects/agentic-kernel-migration-c/baselines-910C/klineage-910c/workspaces/opt/20261206T040907498424Z-gpt-sol-deepgemm-mqa-h800-sq2048-sk8192-h32-d64-fp8",
+      "started_at": "2026-12-06T04:09:07.498424+00:00",
+      "finished_at": null,
+      "verified_at": null,
+      "independently_complete": false,
+      "edition": "collaborator-v1",
+      "queue_group": "hel19-upload-v1",
+      "external_source": true,
+      "cost": {},
+      "problem_id": "deepgemm-mqa-h800",
+      "verification_id": null,
+      "independent_result": null,
+      "applies": [
+        {
+          "native_index": 0,
+          "round": 1,
+          "status": "running",
+          "apply": 1,
+          "ended_at": null,
+          "axes": null,
+          "candidates": [],
+          "delivered": null,
+          "evaluations": 0,
+          "infrastructure_errors": 0,
+          "reused_snapshots": 0,
+          "attribution_pending": 0
+        }
+      ],
+      "aligned": {
+        "schema_version": 1,
+        "count": 0,
+        "excluded_count": 0,
+        "points": [],
+        "infrastructure_errors": 0,
+        "attribution_pending": 0,
+        "reused_jobs": 0,
+        "budget_definition": "candidate_job_evidence_v1"
+      },
+      "valid_rounds": 0,
+      "reported_attempts": 0,
+      "apply_execution_count": 1,
+      "applies_delivered": 0,
+      "timing_statistic": "device_event",
+      "timing_label": "Device event",
+      "data_quality": {
+        "status": "reported"
+      },
+      "apply_timeout_seconds": 1800,
+      "evaluation_timeout_seconds": 1800,
+      "max_retries": 3
+    },
+    {
       "id": "upload-hel19-6851b725749cf0f61c562fdf",
       "source_id": "hel19-upload-v1",
       "dataset": "FlashKDA",
@@ -358200,6 +358281,13 @@
   ],
   "task_events": [
     {
+      "id": "kl-hstu-astra-recovery-20261206-astra-hstu:started:2026-12-06T04:24:00.600835+00:00",
+      "run_id": "kl-hstu-astra-recovery-20261206-astra-hstu",
+      "dataset": "HSTU",
+      "at": "2026-12-06T04:24:00.600835+00:00",
+      "kind": "started"
+    },
+    {
       "id": "kl-sonny-astra-plus4-20261205-astra-sonny:started:2026-12-04T20:18:14.134978+00:00",
       "run_id": "kl-sonny-astra-plus4-20261205-astra-sonny",
       "dataset": "Sonny",
@@ -358641,6 +358729,12 @@
       "at": "2026-12-04T05:14:24.227194+00:00"
     },
     {
+      "id": "upload-hel19-5f041d1da0aadaf997fa3629-282a1e4c43f13756",
+      "run_id": "upload-hel19-5f041d1da0aadaf997fa3629",
+      "kind": "started",
+      "at": "2026-12-06T04:09:07.498424+00:00"
+    },
+    {
       "id": "upload-hel19-6851b725749cf0f61c562fdf-e139b22639b8f27b",
       "run_id": "upload-hel19-6851b725749cf0f61c562fdf",
       "kind": "started",
@@ -358695,7 +358789,7 @@
       "at": "2026-12-04T09:11:02.349656+00:00"
     }
   ],
-  "updated_at": "2026-12-06T04:22:51.316151+00:00",
+  "updated_at": "2026-12-06T04:25:58.122012+00:00",
   "collaborator_measurements": [],
   "registered_sources": [],
   "slots": [
@@ -359073,7 +359167,10 @@
       },
       "started_at": null,
       "finished_at": null,
-      "independently_complete": false
+      "independently_complete": false,
+      "method": "KL",
+      "method_version": "KL",
+      "edition": "collaborator-v1"
     },
     {
       "id": "slot-KL-MQA-DeepSeek",
