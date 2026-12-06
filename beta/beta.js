@@ -656,6 +656,13 @@ const ComparisonModel=(()=>{
  const display=r=>{const v=version(r);return r.model!=='Astra 6.2'&&/^B\d-r\d+$/.test(v)?v.split('-r')[0]:v;};
  function measure(r,n){
   if(!r)return {value:null,state:'不适用',coverage:0};
+  const review=r.reviewedResult;
+  if(review && n===50)return {value:review.latency_ms,round:review.best_round??null,coverage:Math.min(50,review.valid),state:'已复核'};
+  if(review?.series){
+   const ps=review.series.slice(0,n).map((latency,i)=>({latency,round:i+1})).filter(p=>Number.isFinite(p.latency)&&p.latency>0);
+   const best=ps.reduce((a,p)=>!a||p.latency<a.latency?p:a,null);
+   return {value:best?.latency??null,round:best?.round??null,coverage:Math.min(n,review.valid),state:'已复核'};
+  }
   const ps=points(r),coverage=Math.min(n,Math.max(0,...ps.map(p=>p.round))),active=r.status==='running';
   const eligible=ps.filter(p=>Number.isFinite(p.round)&&p.round<=n&&p.round>0&&Number.isFinite(p.latency)&&p.latency>0);
   if(eligible.length){const best=eligible.reduce((a,p)=>p.latency<a.latency?p:a);return {value:best.latency,round:best.round,coverage,state:active?'正在运行':r.status==='complete'?'已完成':r.status==='paused'||r.status==='blocked'?'已暂停':r.status==='waiting'?'等待接续':'已保存'};}
@@ -812,7 +819,11 @@ if(typeof document!=='undefined')(()=>{
    groups.append(group);
   }syncControls();betaScheduleSliders();
  }
- function rowsFor(d){if(state.generations)return generationRows(state,d,color);const runs=[...d.runs,...klCaseRuns(state.kl).filter(r=>r.dataset===d.id).map(r=>({...r,method:'KL'}))],byKey=new Map(runs.map(r=>[ComparisonModel.key(r),r]));const ref=byKey.get(state.baseline);
+ function rowsFor(d){if(state.generations)return generationRows(state,d,color);const runs=[...d.runs,...klCaseRuns(state.kl).filter(r=>r.dataset===d.id).map(r=>({...r,method:'KL'}))],byKey=new Map(runs.map(r=>[ComparisonModel.key(r),r]));for(const series of state.catalog){
+   const review=manifest.reviewed_results?.[[d.id,series.model,series.effort,series.version].join('|')];
+   if(review)byKey.set(series.key,{...byKey.get(series.key),reviewedResult:review});
+  }
+  const ref=byKey.get(state.baseline);
   if(state.baseline===optimalKey){
    const models=new Map();
    for(const series of state.catalog){
@@ -872,7 +883,7 @@ if(typeof document!=='undefined')(()=>{
     row.classList.toggle('band-end',Boolean(r.generation||modelBand(r))&&index===rows.length-1);
     row.style.order=index;row.style.setProperty('--bar-color',r.color);row.classList.toggle('is-empty',r.value===null);row.classList.toggle('is-reference',r.isBaseline);
     row.querySelector('.comparison-label').textContent=r.label;row.querySelector('.comparison-values b').textContent=r.value===null?r.state:d.percent?delta(r.value):num(r.value)+' ms';row.querySelector('.comparison-values em').textContent=r.value===null||d.percent?'':r.isBaseline?'基线':delta(r.delta);
-    row.title=r.fullLabel+' · '+(r.value===null?(r.reason||r.state):d.percent?delta(r.value)+' · 已保存 r'+r.coverage+'/'+state.round:num(r.value)+' ms · '+delta(r.delta)+' · 最快 r'+r.round+' · 已保存 r'+r.coverage+'/'+state.round+' · '+r.state);
+    row.title=r.fullLabel+' · '+(r.value===null?(r.reason||r.state):d.percent?delta(r.value)+' · 已保存 r'+r.coverage+'/'+state.round:num(r.value)+' ms · '+delta(r.delta)+(r.round!=null?' · 最快 r'+r.round:'')+' · 已保存 r'+r.coverage+'/'+state.round+' · '+r.state);
     const a=row.querySelector('.comparison-bar-a'),b=row.querySelector('.comparison-bar-b'),br=row.querySelector('.comparison-bar-break'),v=r.value||0,sign=v<0?-1:1,cross=scale.gap&&Math.abs(v)>=scale.gap.high;
     const segment=(el,start,end)=>{el.style.left=Math.min(start,end)*100+'%';el.style.width=Math.abs(end-start)*100+'%';};
     segment(a,origin,cross?project(sign*scale.gap.low):project(v));segment(b,cross?project(sign*scale.gap.high):origin,cross?project(v):origin);
@@ -893,7 +904,7 @@ if(typeof document!=='undefined')(()=>{
   if(!manifest||!['comparison','generations'].includes(betaView))return;
   const generations=betaView==='generations',stamp=manifest.updated_at,version=betaView+'|'+stamp;
   if(state.generations!==generations){
-   state.generations=generations;state.version=null;state.selected=new Set();state.baseline=null;state.catalog=[];
+   state.generations=generations;state.round=generations?maxRound:50;state.version=null;state.selected=new Set();state.baseline=null;state.catalog=[];
    host.querySelector('#comparison-grid').replaceChildren();host.querySelector('#comparison-series').replaceChildren();baseline.replaceChildren();
    host.querySelector('.comparison-caption span[title]').title=generations?'同一 kernel 内按截止轮次取最快候选 P50。百分比为（本组 P50 / 基线 P50 − 1）× 100。设备和采样协议可能不同。':originalHint;
   }if(state.version===version){paint();return;}if(state.pending===version)return;state.pending=version;const seq=++state.load;
@@ -923,7 +934,7 @@ if(typeof document!=='undefined')(()=>{
  }
  let frame;slider.oninput=()=>{state.round=Number(slider.value);host.querySelector('#comparison-round-value').textContent='r'+state.round;cancelAnimationFrame(frame);frame=requestAnimationFrame(paint);};
  baseline.onchange=()=>{state.baseline=baseline.value;paint();};
- host.querySelector('#comparison-reset').onclick=()=>{cancelAnimationFrame(frame);state.round=maxRound;state.baseline=defaultBaseline();state.selected=new Set(state.catalog.map(r=>r.key));controls();paint();};
+ host.querySelector('#comparison-reset').onclick=()=>{cancelAnimationFrame(frame);state.round=state.generations?maxRound:50;state.baseline=defaultBaseline();state.selected=new Set(state.catalog.map(r=>r.key));controls();paint();};
  host.querySelectorAll('[data-bar-group]').forEach(b=>b.onclick=()=>{state.group=b.dataset.barGroup;host.querySelectorAll('[data-bar-group]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});controls();paint();});
  host.querySelector('#comparison-all').onclick=()=>{state.selected=state.selected.size===state.catalog.length?new Set():new Set(state.catalog.map(r=>r.key));syncControls();paint();};
  document.querySelectorAll('[data-generations-preset]').forEach(button=>button.onclick=()=>{state.round=Number(button.dataset.generationsPreset);betaShowView('generations',true);betaCloseMenu();paint();});
