@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T23:03:47.593274+00:00",
-  "published_at": "2026-12-04T23:03:47.593274+00:00",
+  "updated_at": "2026-12-06T04:22:51.316151+00:00",
+  "published_at": "2026-12-06T04:22:51.316151+00:00",
   "refresh_seconds": 60,
   "counts": {
     "datasets": 10,
@@ -16683,49 +16683,49 @@
       "title": "FA forward",
       "suite": "sonny-mha-forward-rtx3090",
       "url": "sonny.json",
-      "updated_at": "2026-12-04T23:03:47.593274+00:00"
+      "updated_at": "2026-12-06T04:22:51.316151+00:00"
     },
     {
       "id": "GQA",
       "title": "GQA decode",
       "suite": "flashinfer-gqa-decode-a100",
       "url": "gqa.json",
-      "updated_at": "2026-12-04T23:03:47.593274+00:00"
+      "updated_at": "2026-12-06T04:22:51.316151+00:00"
     },
     {
       "id": "FA3",
       "title": "FA3 backward",
       "suite": "fa3-backward-sm90",
       "url": "fa3.json",
-      "updated_at": "2026-12-04T23:03:47.593274+00:00"
+      "updated_at": "2026-12-06T04:22:51.316151+00:00"
     },
     {
       "id": "GDN",
       "title": "GDN prefill",
       "suite": "gdn-prefill-sm100",
       "url": "gdn.json",
-      "updated_at": "2026-12-04T23:03:47.593274+00:00"
+      "updated_at": "2026-12-06T04:22:51.316151+00:00"
     },
     {
       "id": "Based",
       "title": "Based",
       "suite": "thunderkittens-based-h100",
       "url": "based.json",
-      "updated_at": "2026-12-04T23:03:47.593274+00:00"
+      "updated_at": "2026-12-06T04:22:51.316151+00:00"
     },
     {
       "id": "Mega",
       "title": "Mega mHC",
       "suite": "deepgemm-mega-mhc-sm100",
       "url": "mega.json",
-      "updated_at": "2026-12-04T23:03:47.593274+00:00"
+      "updated_at": "2026-12-06T04:22:51.316151+00:00"
     },
     {
       "id": "MQA",
       "title": "MQA",
       "suite": "deepgemm-mqa-h800",
       "url": "mqa.json",
-      "updated_at": "2026-12-04T23:03:47.593274+00:00"
+      "updated_at": "2026-12-06T04:22:51.316151+00:00"
     },
     {
       "id": "FlashMLA",
@@ -16735,21 +16735,21 @@
       "categories": [
         "kl"
       ],
-      "updated_at": "2026-12-04T23:03:47.593274+00:00"
+      "updated_at": "2026-12-06T04:22:51.316151+00:00"
     },
     {
       "id": "HSTU",
       "title": "HSTU",
       "suite": "hstu-silu-forward-sm90",
       "url": "hstu.json",
-      "updated_at": "2026-12-04T23:03:47.593274+00:00"
+      "updated_at": "2026-12-06T04:22:51.316151+00:00"
     },
     {
       "id": "FlashKDA",
       "title": "FlashKDA",
       "suite": "flashkda-forward-sm90",
       "url": "flashkda.json",
-      "updated_at": "2026-12-04T23:03:47.593274+00:00"
+      "updated_at": "2026-12-06T04:22:51.316151+00:00"
     }
   ],
   "running_runs": [],
@@ -16775,12 +16775,91 @@
   ],
   "kl": {
     "url": "kl.json",
-    "run_count": 39,
-    "source_captured_at": "2026-12-04T23:03:47.593274+00:00",
+    "run_count": 40,
+    "source_captured_at": "2026-12-06T04:22:51.316151+00:00",
     "running_runs": [],
-    "waiting_cards": [],
-    "waiting_runs": [],
-    "queue": [],
+    "waiting_cards": [
+      {
+        "id": "TYSDC",
+        "label": "TYSDC",
+        "runs": [
+          {
+            "id": "kl-hstu-astra-recovery-20261206-astra-hstu",
+            "model": "Astra 6.2",
+            "effort": "high",
+            "status": "waiting",
+            "phase": "等待调度",
+            "card_id": "TYSDC",
+            "environment_name": "DevEnvC_TYSDC",
+            "queue_group": "kl-hstu-astra-recovery-20261206",
+            "queue_position": 1,
+            "workspace_path": null,
+            "started_at": null,
+            "finished_at": null,
+            "dataset": "HSTU",
+            "category": "kl",
+            "method": "KL",
+            "budget": 15,
+            "method_version": "HSTU · Apply 12–15",
+            "reported_attempts": 11,
+            "current_apply": 0,
+            "internal_round": 0,
+            "valid_rounds": 11
+          }
+        ]
+      }
+    ],
+    "waiting_runs": [
+      {
+        "id": "kl-hstu-astra-recovery-20261206-astra-hstu",
+        "model": "Astra 6.2",
+        "effort": "high",
+        "status": "waiting",
+        "phase": "等待调度",
+        "card_id": "TYSDC",
+        "environment_name": "DevEnvC_TYSDC",
+        "queue_group": "kl-hstu-astra-recovery-20261206",
+        "queue_position": 1,
+        "workspace_path": null,
+        "started_at": null,
+        "finished_at": null,
+        "dataset": "HSTU",
+        "category": "kl",
+        "method": "KL",
+        "budget": 15,
+        "method_version": "HSTU · Apply 12–15",
+        "reported_attempts": 11,
+        "current_apply": 0,
+        "internal_round": 0,
+        "valid_rounds": 11
+      }
+    ],
+    "queue": [
+      {
+        "id": "kl-hstu-astra-recovery-20261206-astra-hstu",
+        "model": "Astra 6.2",
+        "effort": "high",
+        "status": "waiting",
+        "phase": "等待调度",
+        "card_id": "TYSDC",
+        "environment_name": "DevEnvC_TYSDC",
+        "queue_group": "kl-hstu-astra-recovery-20261206",
+        "queue_position": 1,
+        "workspace_path": null,
+        "started_at": null,
+        "finished_at": null,
+        "dataset": "HSTU",
+        "category": "kl",
+        "method": "KL",
+        "budget": 15,
+        "method_version": "HSTU · Apply 12–15",
+        "reported_attempts": 11,
+        "current_apply": 0,
+        "internal_round": 0,
+        "valid_rounds": 11,
+        "position": 1
+      }
+    ],
     "registered_sources": []
   },
   "bv_revisions": {
@@ -20205,8 +20284,62 @@
     ]
   },
   "bv_resources": [],
-  "waiting_cards": [],
-  "waiting_runs": [],
+  "waiting_cards": [
+    {
+      "id": "TYSDC",
+      "label": "TYSDC",
+      "runs": [
+        {
+          "id": "kl-hstu-astra-recovery-20261206-astra-hstu",
+          "model": "Astra 6.2",
+          "effort": "high",
+          "status": "waiting",
+          "phase": "等待调度",
+          "card_id": "TYSDC",
+          "environment_name": "DevEnvC_TYSDC",
+          "queue_group": "kl-hstu-astra-recovery-20261206",
+          "queue_position": 1,
+          "workspace_path": null,
+          "started_at": null,
+          "finished_at": null,
+          "dataset": "HSTU",
+          "category": "kl",
+          "method": "KL",
+          "budget": 15,
+          "method_version": "HSTU · Apply 12–15",
+          "reported_attempts": 11,
+          "current_apply": 0,
+          "internal_round": 0,
+          "valid_rounds": 11
+        }
+      ]
+    }
+  ],
+  "waiting_runs": [
+    {
+      "id": "kl-hstu-astra-recovery-20261206-astra-hstu",
+      "model": "Astra 6.2",
+      "effort": "high",
+      "status": "waiting",
+      "phase": "等待调度",
+      "card_id": "TYSDC",
+      "environment_name": "DevEnvC_TYSDC",
+      "queue_group": "kl-hstu-astra-recovery-20261206",
+      "queue_position": 1,
+      "workspace_path": null,
+      "started_at": null,
+      "finished_at": null,
+      "dataset": "HSTU",
+      "category": "kl",
+      "method": "KL",
+      "budget": 15,
+      "method_version": "HSTU · Apply 12–15",
+      "reported_attempts": 11,
+      "current_apply": 0,
+      "internal_round": 0,
+      "valid_rounds": 11
+    }
+  ],
   "paused_runs": [
     {
       "id": "kl-20261202-astra-mega",
@@ -22084,8 +22217,23 @@
   "frontend_version": "current-layout-20261127",
   "workspaces": {
     "schema_version": 1,
-    "updated_at": "2026-12-04T23:03:47.593274+00:00",
+    "updated_at": "2026-12-06T04:22:51.316151+00:00",
     "rows": [
+      {
+        "id": "kl-hstu-astra-recovery-20261206-astra-hstu",
+        "dataset": "HSTU",
+        "method": "KL",
+        "method_version": "HSTU · Apply 12–15",
+        "model": "Astra 6.2",
+        "effort": "high",
+        "status": "waiting",
+        "started_at": null,
+        "finished_at": null,
+        "verified_at": null,
+        "independently_complete": false,
+        "workspace_path": null,
+        "source_id": "kl-hstu-astra-recovery-20261206"
+      },
       {
         "id": "kl-sonny-astra-plus4-20261205-astra-sonny",
         "dataset": "Sonny",
@@ -26557,6 +26705,7 @@
       "kl-based-plus2-20261204-astra-based",
       "kl-flashkda-20261204-sol-flashkda",
       "kl-flashkda-plus3-20261204-sol-flashkda",
+      "kl-hstu-astra-recovery-20261206-astra-hstu",
       "kl-resume-astra-mega-20261205-astra-mega",
       "kl-resume-sol-fa3-20261205-sol-fa3",
       "kl-resume-sol-mqa-20261205-sol-mqa",
