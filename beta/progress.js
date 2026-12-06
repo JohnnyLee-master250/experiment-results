@@ -52,15 +52,20 @@
   const rows=datasets.map(ds=>'<tr><th scope="row">'+esc(ds.id)+'</th>'+methods.map(method=>{
    const candidates=[...runs.values()].filter(r=>r.dataset===ds.id&&r.model===model&&(r.method==='KL'?'KL':r.method_version||r.method)===method);
    const r=candidates.sort((a,b)=>Number(b.id.startsWith('bv26--'))-Number(a.id.startsWith('bv26--'))||String(b.started_at||'').localeCompare(String(a.started_at||'')))[0];
-   const evidence=manifest.reviewed_results?.[[ds.id,model,r?.effort,method].join('|')]?.closure;
+   const review=manifest.reviewed_results?.[[ds.id,model,r?.effort,method].join('|')];
+   const evidence=review?.closure;
    const closed=Boolean(evidence)&&evidence.run_id===r?.id&&['blocked','paused'].includes(r.status);
-   const state=closed?evidence.status:(r?.status||'not_run'),plannedPause=state==='paused'&&model==='DeepSeek'&&r?.id.startsWith('bv26--'),label=plannedPause?'按计划暂停':state==='blocked'?'受阻':labels[state]||state,tone=plannedPause?'idle':tones[state]||'issue';
+   const lifecycle=closed?evidence.status:(r?.status||'not_run');
+   const belowTarget=Number.isInteger(review?.valid)&&review.valid<50;
+   const state=belowTarget&&['complete','ended'].includes(lifecycle)?'below_target':lifecycle,plannedPause=state==='paused'&&model==='DeepSeek'&&r?.id.startsWith('bv26--'),label=state==='below_target'?'未达标 · 有效评测 '+review.valid+'/50':plannedPause?'按计划暂停':state==='blocked'?'受阻':labels[state]||state,tone=plannedPause?'idle':tones[state]||'issue';
    if(tone==='done')done++;
    const queued=waiting.some(q=>q.id===r?.id);
    const rows=[['状态',label],['开始',r?.started_at?date(r.started_at):'—'],['结束',r?.finished_at?date(r.finished_at):'—']];
    if(!r?.started_at||queued)rows.push(['等待队列',queued?(r.queue_position!=null?'已入队 · #'+r.queue_position:'已入队'):'未列入']);
+   if(review)rows.push(['有效评测',review.valid+' / 50']);
+   if(state==='below_target')rows.push(['执行记录',labels[lifecycle]]);
    if(closed)rows.push(['依据',evidence.note]);
-   if(!closed&&r?.budget&&r.reported_attempts!=null)rows.push(['进度',r.reported_attempts+' / '+r.budget]);
+   if(!closed&&state!=='below_target'&&r?.budget&&r.reported_attempts!=null)rows.push(['进度',r.reported_attempts+' / '+r.budget]);
    if(r?.card_id)rows.push(['设备',r.card_id]);
    const title=ds.id+' · '+model+' · '+method,i=details.push({title,rows})-1;
    const url=new URL(location.pathname,location.origin);
